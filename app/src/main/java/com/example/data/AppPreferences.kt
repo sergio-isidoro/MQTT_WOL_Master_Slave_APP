@@ -788,10 +788,11 @@ class AppPreferences(private val context: Context) {
                 PendingIntent.FLAG_UPDATE_CURRENT
             }
             val pendingIntent = PendingIntent.getActivity(context, pc.id.hashCode() + 999, launchIntent, flags)
+            val strings = com.example.util.AppStrings.get(getLanguage())
             val notif = NotificationCompat.Builder(context, WolApplication.CHANNEL_ALERTS_ID)
                 .setSmallIcon(android.R.drawable.stat_notify_sync)
-                .setContentTitle("${pc.name} Ligado!")
-                .setContentText("Toque para abrir $appName")
+                .setContentTitle("${pc.name} ${strings.notifPcOnlineTitleSuffix}")
+                .setContentText("${strings.notifTapToOpenPrefix} $appName")
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -1089,16 +1090,16 @@ class AppPreferences(private val context: Context) {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-            val isEnglish = getLanguage() == AppLanguage.EN
+            val strings = com.example.util.AppStrings.get(getLanguage())
             val title = if (isOnline) {
-                if (isEnglish) "$pcName is ONLINE!" else "$pcName está LIGADO!"
+                "$pcName ${strings.notifPcOnlineTitleSuffix}"
             } else {
-                if (isEnglish) "$pcName is OFFLINE" else "$pcName DESLIGOU"
+                "$pcName ${strings.notifPcOfflineTitleSuffix}"
             }
             val text = if (isOnline) {
-                if (isEnglish) "The computer responded successfully on the local network." else "O computador respondeu com sucesso aos pings na rede local."
+                strings.notifPcOnlineBody
             } else {
-                if (isEnglish) "The computer stopped responding on the network." else "O computador deixou de responder na rede."
+                strings.notifPcOfflineBody
             }
 
             val notif = NotificationCompat.Builder(context, WolApplication.CHANNEL_ALERTS_ID)

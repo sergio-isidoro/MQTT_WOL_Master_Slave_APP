@@ -154,6 +154,7 @@ fun SettingsDialog(
 
     var backupPasteText by remember { mutableStateOf("") }
     var backupFeedback by remember { mutableStateOf<String?>(null) }
+    var backupIsError by remember { mutableStateOf(false) }
 
     var localKeepScreenOn by remember { mutableStateOf(keepScreenOn) }
     androidx.compose.runtime.LaunchedEffect(keepScreenOn) {
@@ -166,12 +167,16 @@ fun SettingsDialog(
     var selectedTimeoutMs by remember { mutableStateOf(timingConfig.timeoutMs) }
     var isAutoCheckEnabled by remember { mutableStateOf(timingConfig.isAutoCheckEnabled) }
     var selectedLanguage by remember { mutableStateOf(currentLanguage) }
+    androidx.compose.runtime.LaunchedEffect(currentLanguage) {
+        selectedLanguage = currentLanguage
+    }
     var selectedColorTheme by remember { mutableStateOf(currentColorTheme) }
     var localVolumeShortcut by remember { mutableStateOf(volumeShortcutConfig) }
 
     val strings = LocalStrings.current
 
     var testStatus by remember { mutableStateOf<String?>(null) }
+    var testSucceeded by remember { mutableStateOf<Boolean?>(null) }
     var isTesting by remember { mutableStateOf(false) }
 
     val scrollState = rememberScrollState()
@@ -217,7 +222,7 @@ fun SettingsDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Definições",
+                            text = strings.settings,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -228,7 +233,7 @@ fun SettingsDialog(
                         onClick = onDismiss,
                         modifier = Modifier.testTag("close_settings_button")
                     ) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Fechar", tint = Color.LightGray)
+                        Icon(imageVector = Icons.Default.Close, contentDescription = strings.close, tint = Color.LightGray)
                     }
                 }
 
@@ -271,40 +276,49 @@ fun SettingsDialog(
 
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            for (lang in AppLanguage.entries) {
-                                val isSelected = selectedLanguage == lang
-                                Surface(
-                                    onClick = {
-                                        selectedLanguage = lang
-                                        onLanguageChanged(lang)
-                                    },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .testTag("language_option_${lang.code}"),
-                                    shape = RoundedCornerShape(10.dp),
-                                    color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f) else Color.Transparent,
-                                    border = BorderStroke(
-                                        if (isSelected) 1.5.dp else 1.dp,
-                                        if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
-                                    )
+                        val languages = AppLanguage.entries
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            for (i in languages.indices step 2) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Row(
-                                        modifier = Modifier.padding(vertical = 10.dp, horizontal = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.Center
-                                    ) {
-                                        Text(text = lang.flag, fontSize = 16.sp)
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = lang.displayName,
-                                            fontSize = 12.sp,
-                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (isSelected) MaterialTheme.colorScheme.primary else Color.LightGray
-                                        )
+                                    for (j in 0..1) {
+                                        if (i + j < languages.size) {
+                                            val lang = languages[i + j]
+                                            val isSelected = selectedLanguage == lang
+                                            Surface(
+                                                onClick = {
+                                                    selectedLanguage = lang
+                                                    onLanguageChanged(lang)
+                                                },
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .testTag("language_option_${lang.code}"),
+                                                shape = RoundedCornerShape(10.dp),
+                                                color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f) else Color.Transparent,
+                                                border = BorderStroke(
+                                                    if (isSelected) 1.5.dp else 1.dp,
+                                                    if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                                                )
+                                            ) {
+                                                Row(
+                                                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 12.dp),
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.Center
+                                                ) {
+                                                    Text(
+                                                        text = lang.displayName,
+                                                        fontSize = 12.sp,
+                                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                                        color = if (isSelected) MaterialTheme.colorScheme.primary else Color.LightGray,
+                                                        maxLines = 1
+                                                    )
+                                                }
+                                            }
+                                        } else {
+                                            Spacer(modifier = Modifier.weight(1f))
+                                        }
                                     }
                                 }
                             }
@@ -411,7 +425,7 @@ fun SettingsDialog(
                 // ECRÃ E ORIENTAÇÃO (HORIZONTAL / VERTICAL)
                 // ==============================
                 Text(
-                    text = "ECRÃ E ORIENTAÇÃO",
+                    text = strings.displayAndOrientation,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = accent,
@@ -436,8 +450,8 @@ fun SettingsDialog(
                                 Icon(imageVector = Icons.Default.LightMode, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
-                                    Text("Ecrã Sempre Ligado", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                    Text("Impede o telemóvel de bloquear/hibernar", fontSize = 11.sp, color = Color.Gray)
+                                    Text(strings.screenAlwaysOn, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                    Text(strings.keepScreenOnSubtitle, fontSize = 11.sp, color = Color.Gray)
                                 }
                             }
                             Switch(
@@ -466,7 +480,7 @@ fun SettingsDialog(
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
                                     Text(strings.fullScreen, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                    Text("Oculta a barra de notificações superior para ecrã total", fontSize = 11.sp, color = Color.Gray)
+                                    Text(strings.fullScreenSubtitle, fontSize = 11.sp, color = Color.Gray)
                                 }
                             }
                             Switch(
@@ -485,7 +499,7 @@ fun SettingsDialog(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(imageVector = Icons.Default.ScreenRotation, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
                             Spacer(modifier = Modifier.width(10.dp))
-                            Text("Orientação do Ecrã:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                            Text("${strings.screenOrientation}:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -497,7 +511,7 @@ fun SettingsDialog(
                             FilterChip(
                                 selected = localOrientation == ScreenOrientationMode.AUTO,
                                 onClick = { localOrientation = ScreenOrientationMode.AUTO },
-                                label = { Text("Auto (Sensor)", fontSize = 11.sp) },
+                                label = { Text(strings.orientationAutoSensor, fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = accent.copy(alpha = 0.25f),
                                     selectedLabelColor = accent
@@ -506,7 +520,7 @@ fun SettingsDialog(
                             FilterChip(
                                 selected = localOrientation == ScreenOrientationMode.PORTRAIT,
                                 onClick = { localOrientation = ScreenOrientationMode.PORTRAIT },
-                                label = { Text("Vertical", fontSize = 11.sp) },
+                                label = { Text(strings.orientationPortrait, fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = accent.copy(alpha = 0.25f),
                                     selectedLabelColor = accent
@@ -515,7 +529,7 @@ fun SettingsDialog(
                             FilterChip(
                                 selected = localOrientation == ScreenOrientationMode.LANDSCAPE,
                                 onClick = { localOrientation = ScreenOrientationMode.LANDSCAPE },
-                                label = { Text("Horizontal", fontSize = 11.sp) },
+                                label = { Text(strings.orientationLandscape, fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = accent.copy(alpha = 0.25f),
                                     selectedLabelColor = accent
@@ -531,7 +545,7 @@ fun SettingsDialog(
                 // SERVIÇO EM 2º PLANO (BACKGROUND 24/7)
                 // ==============================
                 Text(
-                    text = "SERVIÇO EM 2º PLANO",
+                    text = strings.backgroundServiceSection,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = accent,
@@ -556,12 +570,12 @@ fun SettingsDialog(
                                     Icon(imageVector = Icons.Default.Hub, contentDescription = null, tint = StatusGreen, modifier = Modifier.size(20.dp))
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
-                                        Text("Slave em 2º Plano (24/7)", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                        Text(strings.slaveBgTitle, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
                                         Text(
                                             text = if (isSlaveServiceRunning)
-                                                "Ativo: escuta ordens WoL, liga e desbloqueia o ecrã"
+                                                strings.slaveBgActiveDesc
                                             else
-                                                "Desativado: serviço parado",
+                                                strings.slaveBgStoppedDesc,
                                             fontSize = 11.sp,
                                             color = Color.LightGray
                                         )
@@ -586,12 +600,12 @@ fun SettingsDialog(
                                     Icon(imageVector = Icons.Default.Hub, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
-                                        Text("Master em 2º Plano (Push)", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                        Text(strings.masterBgTitle, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
                                         Text(
                                             text = if (isMasterBgServiceEnabled)
-                                                "Ativo: não perde notificações de estado de PCs (sem polling)"
+                                                strings.masterBgActiveDesc
                                             else
-                                                "Desativado: desliga MQTT ao sair da app",
+                                                strings.masterBgStoppedDesc,
                                             fontSize = 11.sp,
                                             color = Color.LightGray
                                         )
@@ -649,14 +663,14 @@ fun SettingsDialog(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(imageVector = Icons.Default.Hub, contentDescription = null, tint = StatusGreen, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Execução Contínua em 2º Plano", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.sp)
+                            Text(strings.continuousBgTitle, fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.sp)
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = if (isIgnoringBatteryOpt) {
-                                "O sistema operativo confirmou que a aplicação está autorizada para execução contínua sem restrições ou suspensão."
+                                strings.continuousBgAllowedDesc
                             } else {
-                                "Para o serviço escutar ordens WoL 24/7 sem ser suspenso pelo sistema operativo:"
+                                strings.continuousBgPromptDesc
                             },
                             fontSize = 11.sp,
                             color = Color.LightGray
@@ -681,7 +695,7 @@ fun SettingsDialog(
                                     ) {
                                         Icon(Icons.Default.CheckCircle, contentDescription = null, tint = StatusGreen, modifier = Modifier.size(15.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Execução Confirmada (Ativo)", fontSize = 11.sp, color = StatusGreen, fontWeight = FontWeight.Bold)
+                                        Text(strings.continuousBgConfirmedBadge, fontSize = 11.sp, color = StatusGreen, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             } else {
@@ -740,7 +754,7 @@ fun SettingsDialog(
                 // ESTADO LIGADO / DESLIGADO (TIMINGS & NOTIFICAÇÕES)
                 // ==============================
                 Text(
-                    text = "ESTADO LIGADO / DESLIGADO",
+                    text = strings.statusOnlineOfflineSection,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = accent,
@@ -766,8 +780,8 @@ fun SettingsDialog(
                                     Icon(imageVector = Icons.Default.Timer, contentDescription = null, tint = StatusGreen, modifier = Modifier.size(20.dp))
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
-                                        Text("Verificação Automática", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                        Text("O Slave sonda os PCs e envia o estado ao Master", fontSize = 11.sp, color = Color.Gray)
+                                        Text(strings.autoCheckTitle, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                        Text(strings.autoCheckDesc, fontSize = 11.sp, color = Color.Gray)
                                     }
                                 }
                                 Switch(
@@ -782,7 +796,7 @@ fun SettingsDialog(
 
                             if (isAutoCheckEnabled) {
                                 Spacer(modifier = Modifier.height(10.dp))
-                                Text("Intervalo entre verificações:", fontSize = 12.sp, color = Color.LightGray)
+                                Text(strings.checkIntervalLabel, fontSize = 12.sp, color = Color.LightGray)
                                 Spacer(modifier = Modifier.height(6.dp))
 
                                 Row(
@@ -833,8 +847,8 @@ fun SettingsDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Notificar Mudança de Estado", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                Text("Alerta quando o PC liga ou desliga na rede", fontSize = 11.sp, color = Color.Gray)
+                                Text(strings.notifyStatusTitle, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                Text(strings.notifyStatusDesc, fontSize = 11.sp, color = Color.Gray)
                             }
                             Switch(
                                 checked = localNotifyStatusChange,
@@ -864,7 +878,7 @@ fun SettingsDialog(
 
                 // Role Switching Section
                 Text(
-                    text = "PAPEL DO DISPOSITIVO",
+                    text = strings.deviceRoleSection,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = accent,
@@ -887,13 +901,13 @@ fun SettingsDialog(
                     ) {
                         Column {
                             Text(
-                                text = "Modo Atual: ${selectedRole.name}",
+                                text = "${strings.currentModePrefix} ${selectedRole.name}",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
                             )
                             Text(
-                                text = if (selectedRole == AppRole.MASTER) "Envia ordens por nome de PC" else "Associa nome a MAC e envia WoL",
+                                text = if (selectedRole == AppRole.MASTER) strings.masterModeBrief else strings.slaveModeBrief,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color.LightGray
                             )
@@ -912,7 +926,7 @@ fun SettingsDialog(
                         ) {
                             Icon(imageVector = Icons.Default.SwapHoriz, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Alternar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(strings.toggleSwitch, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -931,7 +945,7 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Presets Chips
-                Text("Predefinições Rápidas:", fontSize = 12.sp, color = Color.Gray)
+                Text(strings.quickPresetsLabel, fontSize = 12.sp, color = Color.Gray)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -943,7 +957,7 @@ fun SettingsDialog(
                             brokerPort = "1883"
                             useSsl = false
                         },
-                        label = { Text("EMQX (Público)", fontSize = 11.sp) },
+                        label = { Text("EMQX", fontSize = 11.sp) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = accent.copy(alpha = 0.25f),
                             selectedLabelColor = accent
@@ -982,8 +996,8 @@ fun SettingsDialog(
                 OutlinedTextField(
                     value = brokerHost,
                     onValueChange = { brokerHost = it },
-                    label = { Text("Servidor / Host MQTT") },
-                    placeholder = { Text("ex: broker.emqx.io ou 192.168.1.100") },
+                    label = { Text(strings.brokerHostLabel) },
+                    placeholder = { Text(strings.brokerHostPlaceholder) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1000,7 +1014,7 @@ fun SettingsDialog(
                     OutlinedTextField(
                         value = brokerPort,
                         onValueChange = { brokerPort = it },
-                        label = { Text("Porta") },
+                        label = { Text(strings.portLabel) },
                         singleLine = true,
                         modifier = Modifier
                             .weight(1f)
@@ -1020,7 +1034,7 @@ fun SettingsDialog(
                             IconButton(onClick = {
                                 clientId = "wol_${UUID.randomUUID().toString().substring(0, 6)}"
                             }) {
-                                Icon(imageVector = Icons.Default.Refresh, contentDescription = "Gerar Novo ID", tint = Color.Gray)
+                                Icon(imageVector = Icons.Default.Refresh, contentDescription = strings.generateNewIdDesc, tint = Color.Gray)
                             }
                         },
                         modifier = Modifier
@@ -1039,7 +1053,7 @@ fun SettingsDialog(
                     OutlinedTextField(
                         value = username,
                         onValueChange = { username = it },
-                        label = { Text("Usuário (Opcional)") },
+                        label = { Text(strings.usernameOptionalLabel) },
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -1051,7 +1065,7 @@ fun SettingsDialog(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Senha (Opcional)") },
+                        label = { Text(strings.passwordOptionalLabel) },
                         singleLine = true,
                         visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
                         trailingIcon = {
@@ -1080,8 +1094,8 @@ fun SettingsDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("Usar Conexão Segura SSL/TLS", fontSize = 14.sp, color = Color.White)
-                        Text("Geralmente porta 8883", fontSize = 11.sp, color = Color.Gray)
+                        Text(strings.useSslTitle, fontSize = 14.sp, color = Color.White)
+                        Text(strings.useSslSubtitle, fontSize = 11.sp, color = Color.Gray)
                     }
                     Switch(
                         checked = useSsl,
@@ -1109,7 +1123,7 @@ fun SettingsDialog(
                 ) {
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text(
-                            text = "DISTRIBUIÇÃO DE TÓPICOS (${if (isSlave) "MODO SLAVE" else "MODO MASTER"})",
+                            text = "${strings.topicDistributionHeader} (${if (isSlave) strings.modeSlaveLabel else strings.modeMasterLabel})",
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = accent
@@ -1117,9 +1131,9 @@ fun SettingsDialog(
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = if (isSlave)
-                                "• Tópico de Comando: Escuta ordens do Master\n• Tópico de Status: Publica ACKs e mudanças de estado"
+                                strings.topicDistributionSlaveDesc
                             else
-                                "• Tópico de Comando: Publica ordens para o Slave\n• Tópico de Status: Escuta ACKs e mudanças de estado",
+                                strings.topicDistributionMasterDesc,
                             fontSize = 11.sp,
                             color = Color.LightGray
                         )
@@ -1131,7 +1145,7 @@ fun SettingsDialog(
                 OutlinedTextField(
                     value = commandTopic,
                     onValueChange = { commandTopic = it },
-                    label = { Text(if (isSlave) "Tópico de Comando (Escuta: Master ➔ Slave)" else "Tópico de Comando (Envio: Master ➔ Slave)") },
+                    label = { Text(if (isSlave) strings.cmdTopicSlaveLabel else strings.cmdTopicMasterLabel) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -1145,7 +1159,7 @@ fun SettingsDialog(
                 OutlinedTextField(
                     value = statusTopic,
                     onValueChange = { statusTopic = it },
-                    label = { Text(if (isSlave) "Tópico de Status (Envio: Slave ➔ Master)" else "Tópico de Status (Escuta: Slave ➔ Master)") },
+                    label = { Text(if (isSlave) strings.statusTopicSlaveLabel else strings.statusTopicMasterLabel) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -1181,7 +1195,7 @@ fun SettingsDialog(
                         OutlinedTextField(
                             value = sharedSecret,
                             onValueChange = { sharedSecret = it },
-                            placeholder = { Text("Vazio = sem assinatura HMAC", fontSize = 12.sp) },
+                            placeholder = { Text(strings.sharedSecretPlaceholder, fontSize = 12.sp) },
                             singleLine = true,
                             visualTransformation = if (showSecret) VisualTransformation.None else PasswordVisualTransformation(),
                             trailingIcon = {
@@ -1194,7 +1208,7 @@ fun SettingsDialog(
                                         )
                                     }
                                     IconButton(onClick = { sharedSecret = SecurePrefsHelper.generateRandomToken(20) }) {
-                                        Icon(Icons.Default.Refresh, contentDescription = "Gerar segredo", tint = accent)
+                                        Icon(Icons.Default.Refresh, contentDescription = strings.generateSecretDesc, tint = accent)
                                     }
                                 }
                             },
@@ -1211,7 +1225,7 @@ fun SettingsDialog(
                             value = deviceLabel,
                             onValueChange = { deviceLabel = it },
                             label = { Text(strings.deviceLabelTitle) },
-                            placeholder = { Text("ex: Casa, Escritório", fontSize = 12.sp) },
+                            placeholder = { Text(strings.deviceLabelPlaceholder, fontSize = 12.sp) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -1230,7 +1244,7 @@ fun SettingsDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(strings.requireDeepLinkToken, fontSize = 13.sp, color = Color.White)
                                 Text(
-                                    text = if (requireDeepLinkToken && deepLinkToken.isNotBlank()) "Token: $deepLinkToken" else "Protege links wol://wake?pcName=...&token=...",
+                                    text = if (requireDeepLinkToken && deepLinkToken.isNotBlank()) "Token: $deepLinkToken" else strings.deepLinkProtectDesc,
                                     fontSize = 10.sp,
                                     color = Color.Gray
                                 )
@@ -1257,7 +1271,7 @@ fun SettingsDialog(
                                     onClick = {
                                         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                         cm.setPrimaryClip(ClipData.newPlainText("WoL Token", deepLinkToken))
-                                        Toast.makeText(context, "Token copiado!", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, strings.tokenCopiedToast, Toast.LENGTH_SHORT).show()
                                     },
                                     modifier = Modifier.height(32.dp)
                                 ) {
@@ -1271,7 +1285,7 @@ fun SettingsDialog(
                                 ) {
                                     Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Novo", fontSize = 11.sp)
+                                    Text(strings.newLabel, fontSize = 11.sp)
                                 }
                             }
                         }
@@ -1301,7 +1315,8 @@ fun SettingsDialog(
                                 val json = onExportBackup()
                                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 cm.setPrimaryClip(ClipData.newPlainText("MQTT_WOL_BACKUP", json))
-                                backupFeedback = "Backup JSON copiado para a área de transferência!"
+                                backupFeedback = strings.backupCopiedToast
+                                backupIsError = false
                                 Toast.makeText(context, backupFeedback, Toast.LENGTH_SHORT).show()
                             },
                             modifier = Modifier.fillMaxWidth()
@@ -1314,7 +1329,7 @@ fun SettingsDialog(
                         OutlinedTextField(
                             value = backupPasteText,
                             onValueChange = { backupPasteText = it },
-                            label = { Text("JSON de backup para restaurar") },
+                            label = { Text(strings.backupPasteLabel) },
                             maxLines = 3,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -1324,10 +1339,12 @@ fun SettingsDialog(
                                 val result = onImportBackup(backupPasteText)
                                 result.onSuccess { msg ->
                                     backupFeedback = msg
+                                    backupIsError = false
                                     backupPasteText = ""
                                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                                 }.onFailure { err ->
-                                    backupFeedback = "Erro: ${err.message}"
+                                    backupFeedback = "${strings.errorPrefix}: ${err.message}"
+                                    backupIsError = true
                                 }
                             },
                             enabled = backupPasteText.isNotBlank(),
@@ -1339,27 +1356,32 @@ fun SettingsDialog(
                         }
                         backupFeedback?.let { msg ->
                             Spacer(modifier = Modifier.height(6.dp))
-                            Text(msg, fontSize = 11.sp, color = if (msg.startsWith("Erro")) StatusRed else StatusGreen)
+                            Text(msg, fontSize = 11.sp, color = if (backupIsError) StatusRed else StatusGreen)
                         }
                     }
                 }
 
                 testStatus?.let { status ->
                     Spacer(modifier = Modifier.height(12.dp))
+                    val statusColor = when (testSucceeded) {
+                        true -> StatusGreen
+                        false -> StatusRed
+                        null -> accent
+                    }
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(10.dp),
                         colors = CardDefaults.cardColors(
-                            containerColor = if (status.startsWith("OK")) StatusGreen.copy(alpha = 0.15f) else StatusRed.copy(alpha = 0.15f)
+                            containerColor = statusColor.copy(alpha = 0.15f)
                         ),
                         border = BorderStroke(
                             1.dp,
-                            if (status.startsWith("OK")) StatusGreen.copy(alpha = 0.5f) else StatusRed.copy(alpha = 0.5f)
+                            statusColor.copy(alpha = 0.5f)
                         )
                     ) {
                         Text(
                             text = status,
-                            color = if (status.startsWith("OK")) StatusGreen else StatusRed,
+                            color = statusColor,
                             fontSize = 12.sp,
                             modifier = Modifier.padding(10.dp)
                         )
@@ -1372,7 +1394,8 @@ fun SettingsDialog(
                     OutlinedButton(
                         onClick = {
                             isTesting = true
-                            testStatus = "A testar ligação a $brokerHost..."
+                            testSucceeded = null
+                            testStatus = "${strings.testingBrokerPrefix} $brokerHost..."
                             scope.launch {
                                 val testMgr = MqttManager(context)
                                 try {
@@ -1387,13 +1410,16 @@ fun SettingsDialog(
                                     testMgr.connect(testConfig)
                                     delay(2500)
                                     if (testMgr.connectionState.value == com.example.model.MqttConnectionState.CONNECTED) {
-                                        testStatus = "OK: Conexão bem-sucedida ao broker MQTT!"
+                                        testSucceeded = true
+                                        testStatus = strings.testBrokerOk
                                     } else {
-                                        val err = testMgr.lastError.value ?: "Falha ao ligar ao broker"
-                                        testStatus = "ERRO: $err"
+                                        val err = testMgr.lastError.value ?: strings.testBrokerFailed
+                                        testSucceeded = false
+                                        testStatus = "${strings.errorPrefix.uppercase()}: $err"
                                     }
                                 } catch (e: Exception) {
-                                    testStatus = "ERRO: ${e.message}"
+                                    testSucceeded = false
+                                    testStatus = "${strings.errorPrefix.uppercase()}: ${e.message}"
                                 } finally {
                                     testMgr.destroy()
                                     isTesting = false
@@ -1406,7 +1432,7 @@ fun SettingsDialog(
                             .height(48.dp),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text(if (isTesting) "A testar..." else "Testar Broker", fontSize = 12.sp)
+                        Text(if (isTesting) strings.testingEllipsis else strings.testBrokerButton, fontSize = 12.sp)
                     }
 
                     Button(

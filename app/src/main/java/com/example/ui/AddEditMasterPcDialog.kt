@@ -150,7 +150,7 @@ fun AddEditMasterPcDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "No Master basta indicar o Nome do PC. Não precisa de MAC nem IP! O Slave recebe este nome e trata do envio do Magic Packet.",
+                            text = strings.masterPcInfoNote,
                             fontSize = 11.sp,
                             color = Color(0xFFE0F7FA),
                             lineHeight = 16.sp
@@ -167,14 +167,14 @@ fun AddEditMasterPcDialog(
                         errorMsg = null
                     },
                     label = { Text(strings.pcName) },
-                    placeholder = { Text("ex: PC Gamer, Servidor Casa, Desktop Sala") },
+                    placeholder = { Text(strings.masterPcNamePlaceholder) },
                     singleLine = true,
                     isError = errorMsg != null,
                     supportingText = {
                         if (errorMsg != null) {
                             Text(text = errorMsg!!, color = MaterialTheme.colorScheme.error, fontSize = 11.sp)
                         } else {
-                            Text("Este nome tem de coincidir com o configurado no Slave.", color = Color.Gray, fontSize = 11.sp)
+                            Text(strings.mustMatchSlaveName, color = Color.Gray, fontSize = 11.sp)
                         }
                     },
                     modifier = Modifier
@@ -239,7 +239,7 @@ fun AddEditMasterPcDialog(
                 ) {
                     Column {
                         Text(strings.setDefault, fontSize = 14.sp, color = Color.White)
-                        Text("Aparece selecionado no botão principal", fontSize = 11.sp, color = Color.Gray)
+                        Text(strings.defaultPcSubtitle, fontSize = 11.sp, color = Color.Gray)
                     }
                     Switch(
                         checked = isDefault,
@@ -256,7 +256,7 @@ fun AddEditMasterPcDialog(
                 Button(
                     onClick = {
                         if (name.trim().isEmpty()) {
-                            errorMsg = "Por favor, indique o nome do computador."
+                            errorMsg = strings.enterPcNameError
                             return@Button
                         }
 

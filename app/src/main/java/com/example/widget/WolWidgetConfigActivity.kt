@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.AppPreferences
 import com.example.ui.theme.MyApplicationTheme
+import com.example.util.AppStrings
 
 /**
  * Lets the user bind each Home Screen widget instance to a specific Master PC
@@ -66,6 +67,8 @@ class WolWidgetConfigActivity : ComponentActivity() {
 
         setContent {
             val theme by appPrefs.colorThemeFlow.collectAsState()
+            val language by appPrefs.languageFlow.collectAsState()
+            val strings = AppStrings.get(language)
             val pcs by appPrefs.masterPcsFlow.collectAsState()
 
             MyApplicationTheme(appColorTheme = theme) {
@@ -79,14 +82,14 @@ class WolWidgetConfigActivity : ComponentActivity() {
                             .padding(20.dp)
                     ) {
                         Text(
-                            text = "Configurar Widget WoL",
+                            text = strings.widgetConfigTitle,
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "Escolha qual computador este widget deve acordar:",
+                            text = strings.widgetConfigSubtitle,
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color.LightGray
                         )
@@ -112,8 +115,8 @@ class WolWidgetConfigActivity : ComponentActivity() {
                                         Icon(Icons.Default.Star, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                                         Spacer(modifier = Modifier.width(12.dp))
                                         Column {
-                                            Text("PC Principal (Automático)", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                                            Text("Segue sempre o PC marcado como principal na app", color = Color.Gray, fontSize = 11.sp)
+                                            Text(strings.widgetDefaultAutoTitle, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                            Text(strings.widgetDefaultAutoDesc, color = Color.Gray, fontSize = 11.sp)
                                         }
                                     }
                                 }
@@ -137,7 +140,7 @@ class WolWidgetConfigActivity : ComponentActivity() {
                                         Column {
                                             Text(pc.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                             if (pc.isDefault) {
-                                                Text("PC Principal", color = MaterialTheme.colorScheme.primary, fontSize = 11.sp)
+                                                Text(strings.defaultPc, color = MaterialTheme.colorScheme.primary, fontSize = 11.sp)
                                             }
                                         }
                                     }
@@ -150,7 +153,7 @@ class WolWidgetConfigActivity : ComponentActivity() {
                             horizontalArrangement = Arrangement.End
                         ) {
                             TextButton(onClick = { finish() }) {
-                                Text("Cancelar")
+                                Text(strings.cancel)
                             }
                         }
                     }

@@ -17,6 +17,7 @@ import com.example.model.LogLevel
 import com.example.model.MasterPc
 import com.example.mqtt.MqttProtocol
 import com.example.mqtt.SharedMqttHub
+import com.example.util.AppStrings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -49,12 +50,13 @@ class WolMasterWidgetProvider : AppWidgetProvider() {
             )
             val targetPc = resolveWidgetPc(appPrefs, appWidgetId)
 
+            val strings = AppStrings.get(appPrefs.getLanguage())
             if (targetPc == null) {
-                Toast.makeText(context, "Nenhum PC configurado no Master!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, strings.noPcsMaster, Toast.LENGTH_SHORT).show()
                 return
             }
 
-            Toast.makeText(context, "A enviar Wake para ${targetPc.name}...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "${strings.widgetSendingWakePrefix} ${targetPc.name}...", Toast.LENGTH_SHORT).show()
             appPrefs.addLog(LogLevel.INFO, "Comando Wake disparado via Widget para '${targetPc.name}'", "WIDGET")
             appPrefs.updateMasterPcLastWoken(targetPc.name)
             updateAllWidgets(context)
@@ -124,6 +126,7 @@ class WolMasterWidgetProvider : AppWidgetProvider() {
 
         fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
             val appPrefs = AppPreferences.getInstance(context)
+            val strings = AppStrings.get(appPrefs.getLanguage())
             val targetPc = resolveWidgetPc(appPrefs, appWidgetId)
 
             val views = RemoteViews(context.packageName, R.layout.widget_master_wol)
@@ -132,25 +135,25 @@ class WolMasterWidgetProvider : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_pc_name, targetPc.name)
 
                 val (statusText, statusColor) = when (targetPc.isOnline) {
-                    true -> "● Ligado" to Color.parseColor("#4CAF50")
-                    false -> "● Desligado" to Color.parseColor("#EF5350")
-                    null -> "● Desconhecido" to Color.parseColor("#8D99AE")
+                    true -> "● ${strings.online}" to Color.parseColor("#4CAF50")
+                    false -> "● ${strings.offline}" to Color.parseColor("#EF5350")
+                    null -> "● ${strings.unknown}" to Color.parseColor("#8D99AE")
                 }
                 views.setTextViewText(R.id.widget_status_text, statusText)
                 views.setTextColor(R.id.widget_status_text, statusColor)
 
                 val info = if (targetPc.isChecking) {
-                    "A verificar estado do PC..."
+                    strings.widgetCheckingStatus
                 } else if (targetPc.lastBootDurationSeconds != null) {
-                    "Último boot: ${targetPc.lastBootDurationSeconds}s"
+                    "${strings.widgetLastBootPrefix} ${targetPc.lastBootDurationSeconds}s"
                 } else {
-                    "Toque no botão para acordar"
+                    strings.widgetTapToWake
                 }
                 views.setTextViewText(R.id.widget_info_text, info)
             } else {
-                views.setTextViewText(R.id.widget_pc_name, "Nenhum PC")
+                views.setTextViewText(R.id.widget_pc_name, strings.widgetNoPcTitle)
                 views.setTextViewText(R.id.widget_status_text, "● --")
-                views.setTextViewText(R.id.widget_info_text, "Abra a aplicação para configurar")
+                views.setTextViewText(R.id.widget_info_text, strings.widgetOpenAppToConfigure)
             }
 
             val wakeIntent = Intent(context, WolMasterWidgetProvider::class.java).apply {

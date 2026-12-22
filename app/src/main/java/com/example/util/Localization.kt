@@ -5,389 +5,2975 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.example.model.AppLanguage
 
-data class AppStrings(
-    val appName: String,
-    val masterRole: String,
-    val slaveRole: String,
-    val roleSelection: String,
-    val roleDescription: String,
-    val chooseMasterDesc: String,
-    val chooseSlaveDesc: String,
-    val masterModeTitle: String,
-    val slaveModeTitle: String,
-    val settings: String,
-    val schedules: String,
-    val qrSync: String,
-    val guide: String,
-    val screenAlwaysOn: String,
-    val screenAlwaysOnActive: String,
-    val screenOrientation: String,
-    val orientationAuto: String,
-    val orientationPortrait: String,
-    val orientationLandscape: String,
-    val wakePc: String,
-    val wakeAll: String,
-    val sendOrder: String,
-    val waking: String,
-    val online: String,
-    val offline: String,
-    val unknown: String,
-    val checking: String,
-    val activityHistory: String,
-    val liveTerminal: String,
-    val clear: String,
-    val copy: String,
-    val addPc: String,
-    val editPc: String,
-    val deletePc: String,
-    val pcName: String,
-    val macAddress: String,
-    val ipAddress: String,
-    val broadcastIp: String,
-    val checkPort: String,
-    val wolPort: String,
-    val language: String,
-    val colorTheme: String,
-    val testMagicPacket: String,
-    val statusTiming: String,
-    val brokerConfig: String,
-    val save: String,
-    val cancel: String,
-    val close: String,
-    val serviceActive: String,
-    val serviceStopped: String,
-    val slaveBattery: String,
-    val moreOptions: String,
-    val scanNetwork: String,
-    val stats: String,
-    val bootTime: String,
-    val totalWakes: String,
-    val successRate: String,
-    val lastSeen: String,
-    val defaultPc: String,
-    val setDefault: String,
-    val noPcsMaster: String,
-    val noPcsSlave: String,
-    val selectPcToWake: String,
-    val mqttConnected: String,
-    val mqttConnecting: String,
-    val mqttDisconnected: String,
-    val mqttError: String,
-    val checkNow: String,
-    val manualMode: String,
-    val seconds: String,
-    val notificationsOnStatusChange: String,
-    val quickActions: String,
-    val switchRole: String,
-    val fullScreen: String,
-    val backgroundSupport: String,
-    val backgroundGuide: String,
-    val openBatteryOpt: String,
+interface AppStrings {
+    val appName: String
+    val masterRole: String
+    val slaveRole: String
+    val roleSelection: String
+    val roleDescription: String
+    val chooseMasterDesc: String
+    val chooseSlaveDesc: String
+    val masterModeTitle: String
+    val slaveModeTitle: String
+    val settings: String
+    val schedules: String
+    val qrSync: String
+    val guide: String
+    val screenAlwaysOn: String
+    val screenAlwaysOnActive: String
+    val screenOrientation: String
+    val orientationAuto: String
+    val orientationPortrait: String
+    val orientationLandscape: String
+    val wakePc: String
+    val wakeAll: String
+    val sendOrder: String
+    val waking: String
+    val online: String
+    val offline: String
+    val unknown: String
+    val checking: String
+    val activityHistory: String
+    val liveTerminal: String
+    val clear: String
+    val copy: String
+    val addPc: String
+    val editPc: String
+    val deletePc: String
+    val pcName: String
+    val macAddress: String
+    val ipAddress: String
+    val broadcastIp: String
+    val checkPort: String
+    val wolPort: String
+    val language: String
+    val colorTheme: String
+    val testMagicPacket: String
+    val statusTiming: String
+    val brokerConfig: String
+    val save: String
+    val cancel: String
+    val close: String
+    val serviceActive: String
+    val serviceStopped: String
+    val slaveBattery: String
+    val moreOptions: String
+    val scanNetwork: String
+    val stats: String
+    val bootTime: String
+    val totalWakes: String
+    val successRate: String
+    val lastSeen: String
+    val defaultPc: String
+    val setDefault: String
+    val noPcsMaster: String
+    val noPcsSlave: String
+    val selectPcToWake: String
+    val mqttConnected: String
+    val mqttConnecting: String
+    val mqttDisconnected: String
+    val mqttError: String
+    val checkNow: String
+    val manualMode: String
+    val seconds: String
+    val notificationsOnStatusChange: String
+    val quickActions: String
+    val switchRole: String
+    val fullScreen: String
+    val backgroundSupport: String
+    val backgroundGuide: String
+    val openBatteryOpt: String
     // Extended strings for new features & full i18n
-    val confirmDelete: String,
-    val confirmDeletePcMsg: String,
-    val confirmDeleteScheduleMsg: String,
-    val delete: String,
-    val edit: String,
-    val viewAllLogs: String,
-    val logsTitle: String,
-    val filterAll: String,
-    val noLogsYet: String,
-    val slaveStation: String,
-    val slaveOnline: String,
-    val slaveOffline: String,
-    val slaveWaiting: String,
-    val pingSlave: String,
-    val verify: String,
-    val verifyAll: String,
-    val shortcut: String,
-    val history: String,
-    val securitySection: String,
-    val sharedSecretLabel: String,
-    val deviceLabelTitle: String,
-    val requireDeepLinkToken: String,
-    val backupSection: String,
-    val exportBackup: String,
-    val importBackup: String,
-    val remotePowerSection: String,
-    val shutdown: String,
-    val reboot: String,
-    val sleep: String,
-    val exactAlarmWarning: String,
-    val allowExactAlarms: String,
-    val arpRestrictedNotice: String,
-    val displayAndOrientation: String,
-    val backgroundServiceSection: String,
-    val statusOnlineOfflineSection: String,
-    val deviceRoleSection: String,
-    val confirmPowerActionMsg: String,
-    val confirmRoleMaster: String,
-    val confirmRoleSlave: String,
-    val selectOptionAbove: String,
-    val noPcSelected: String,
-    val includeCredentials: String,
-    val includeFullSlavePcs: String,
-    val timeoutLabel: String,
-    val targetSlaveLabel: String,
+    val confirmDelete: String
+    val confirmDeletePcMsg: String
+    val confirmDeleteScheduleMsg: String
+    val delete: String
+    val edit: String
+    val viewAllLogs: String
+    val logsTitle: String
+    val filterAll: String
+    val noLogsYet: String
+    val slaveStation: String
+    val slaveOnline: String
+    val slaveOffline: String
+    val slaveWaiting: String
+    val pingSlave: String
+    val verify: String
+    val verifyAll: String
+    val shortcut: String
+    val history: String
+    val securitySection: String
+    val sharedSecretLabel: String
+    val deviceLabelTitle: String
+    val requireDeepLinkToken: String
+    val backupSection: String
+    val exportBackup: String
+    val importBackup: String
+    val remotePowerSection: String
+    val shutdown: String
+    val reboot: String
+    val sleep: String
+    val exactAlarmWarning: String
+    val allowExactAlarms: String
+    val arpRestrictedNotice: String
+    val displayAndOrientation: String
+    val backgroundServiceSection: String
+    val statusOnlineOfflineSection: String
+    val deviceRoleSection: String
+    val confirmPowerActionMsg: String
+    val confirmRoleMaster: String
+    val confirmRoleSlave: String
+    val selectOptionAbove: String
+    val noPcSelected: String
+    val includeCredentials: String
+    val includeFullSlavePcs: String
+    val timeoutLabel: String
+    val targetSlaveLabel: String
     val anySlave: String
-) {
+    // Status badges & common labels
+    val uncertain: String
+    val checkingUpper: String
+    val onlineUpper: String
+    val offlineUpper: String
+    val uncertainUpper: String
+    val logsCopiedToast: String
+    val add: String
+    val newLabel: String
+    val toggleSwitch: String
+    val fullScreenActive: String
+    val screenOnShort: String
+    val screenAutoShort: String
+    val fullScreenShort: String
+    val fullScreenOnShort: String
+    // SettingsDialog
+    val keepScreenOnSubtitle: String
+    val fullScreenSubtitle: String
+    val orientationAutoSensor: String
+    val slaveBgTitle: String
+    val slaveBgActiveDesc: String
+    val slaveBgStoppedDesc: String
+    val masterBgTitle: String
+    val masterBgActiveDesc: String
+    val masterBgStoppedDesc: String
+    val continuousBgTitle: String
+    val continuousBgAllowedDesc: String
+    val continuousBgPromptDesc: String
+    val continuousBgConfirmedBadge: String
+    val autoCheckTitle: String
+    val autoCheckDesc: String
+    val checkIntervalLabel: String
+    val notifyStatusTitle: String
+    val notifyStatusDesc: String
+    val currentModePrefix: String
+    val masterModeBrief: String
+    val slaveModeBrief: String
+    val quickPresetsLabel: String
+    val brokerHostLabel: String
+    val brokerHostPlaceholder: String
+    val portLabel: String
+    val generateNewIdDesc: String
+    val usernameOptionalLabel: String
+    val passwordOptionalLabel: String
+    val useSslTitle: String
+    val useSslSubtitle: String
+    val topicDistributionHeader: String
+    val modeSlaveLabel: String
+    val modeMasterLabel: String
+    val topicDistributionSlaveDesc: String
+    val topicDistributionMasterDesc: String
+    val cmdTopicSlaveLabel: String
+    val cmdTopicMasterLabel: String
+    val statusTopicSlaveLabel: String
+    val statusTopicMasterLabel: String
+    val sharedSecretPlaceholder: String
+    val generateSecretDesc: String
+    val deviceLabelPlaceholder: String
+    val deepLinkProtectDesc: String
+    val tokenCopiedToast: String
+    val backupCopiedToast: String
+    val backupPasteLabel: String
+    val errorPrefix: String
+    val testingBrokerPrefix: String
+    val testBrokerOk: String
+    val testBrokerFailed: String
+    val testingEllipsis: String
+    val testBrokerButton: String
+    // SlaveScreen
+    val slavePcsSection: String
+    val slavePcsShortSection: String
+    val scanShort: String
+    val noPcsSlaveHint: String
+    val registerPcOnSlave: String
+    val addPcShort: String
+    val slaveMqttChannel: String
+    val cmdTopicListenLabel: String
+    val statusTopicAckLabel: String
+    val bgActiveShort: String
+    val stoppedShort: String
+    val testWolAllPcs: String
+    val slaveConsoleTitle: String
+    val pcCheckStatusPrefix: String
+    val everyPrefix: String
+    val sendsUpdatesToMasterSuffix: String
+    val wifiConnectedTitle: String
+    val wifiDisconnectedWarning: String
+    val refreshWifiDesc: String
+    val phoneLocalIpLabel: String
+    val wolEventsTitle: String
+    val slaveChannelStatusTitle: String
+    val waitingMasterCommands: String
+    val probeIpLabel: String
+    val autoOpenOnWakePrefix: String
+    val selectedForVolumePrefix: String
+    val tapToIncludeVolumePrefix: String
+    val screenOffTag: String
+    val probeIpButton: String
+    val firingEllipsis: String
+    val testWolButton: String
+    val waitingMqttOrders: String
+    val copyLogsDesc: String
+    val clearLogsDesc: String
+    // MasterScreen
+    val pingSentToast: String
+    val wakeAllSentToast: String
+    val devicesSection: String
+    val devicesListSection: String
+    val noPcsMasterShortHint: String
+    val noPcsMasterTitle: String
+    val noPcsMasterHint: String
+    val noPcsHeroHint: String
+    val addComputerButton: String
+    val waitingEvents: String
+    val wakeCommandPrefix: String
+    val bootShortPrefix: String
+    val viewHistoryShort: String
+    val slaveWarningTitle: String
+    val realtimeResponseTitle: String
+    val checkingRealStatus: String
+    val offlineOnLan: String
+    val tapToSelect: String
+    val createShortcutDesc: String
+    val wakeShort: String
+    // VolumeShortcutCard
+    val volumeShortcutTitle: String
+    val volumeShortcutSubtitle: String
+    val triggerKeyLabel: String
+    val volumeUp: String
+    val volumeDown: String
+    val volumeBoth: String
+    val selectedDevicesLabel: String
+    val ofConnector: String
+    val addOnePcOnSlaveHint: String
+    val selectAtLeastOneDeviceHint: String
+    val slaveServiceStoppedForVol: String
+    val startButton: String
+    val screenOffVolActive: String
+    val fullScreenIntentNotice: String
+    val allowOpenLockScreenBtn: String
+    val accessibilityActiveNotice: String
+    val accessibilityOptionalNotice: String
+    val enableAccessibilityBtn: String
+    val testWolSelectedPcsPrefix: String
+    val testWolSelectedPcsSuffix: String
+    // InitRoleScreen
+    val architectureTitle: String
+    val homeWifiSub: String
+    val targetPcLabel: String
+    val changeRoleNote: String
+    val masterFeature1: String
+    val masterFeature2: String
+    val masterFeature3: String
+    val masterFeature4: String
+    val slaveFeature1: String
+    val slaveFeature2: String
+    val slaveFeature3: String
+    val slaveFeature4: String
+    // AddEditMasterPcDialog & AddEditSlavePcDialog & AppSelectorDialog
+    val masterPcInfoNote: String
+    val masterPcNamePlaceholder: String
+    val mustMatchSlaveName: String
+    val defaultPcSubtitle: String
+    val enterPcNameError: String
+    val configurePcSlaveTitle: String
+    val editPcSlaveTitle: String
+    val slavePcInfoNote: String
+    val exactPcNameLabel: String
+    val slavePcNamePlaceholder: String
+    val nicMacAddressLabel: String
+    val macHexHint: String
+    val formatMacBtn: String
+    val exampleBtn: String
+    val localPcIpLabel: String
+    val localPcIpHint: String
+    val wolBroadcastLabel: String
+    val wolPortShortLabel: String
+    val remotePowerDesc: String
+    val remotePowerUrlLabel: String
+    val bearerTokenOptionalLabel: String
+    val autoLaunchTitle: String
+    val autoLaunchDesc: String
+    val noneNoLaunch: String
+    val chooseAppBtn: String
+    val changeBtn: String
+    val removeAppDesc: String
+    val invalidMacError: String
+    val saveOnSlaveBtn: String
+    val chooseAppTitle: String
+    val searchInstalledAppPlaceholder: String
+    val noneNoLaunchDesc: String
+    val noOtherAppsFound: String
+    val noAppsMatchPrefix: String
+    // ScheduleDialog & WakeSchedule
+    val scheduleDialogTitle: String
+    val scheduleDialogSubtitle: String
+    val newScheduleTitle: String
+    val selectPcLabel: String
+    val pcNameSameAsSlaveLabel: String
+    val pcNameExamplePlaceholder: String
+    val timeLabel: String
+    val repeatLabel: String
+    val saveScheduleBtn: String
+    val activeSchedulesTitle: String
+    val enterPcNameScheduleToast: String
+    val scheduleSavedToastPrefix: String
+    val scheduleOnce: String
+    val scheduleEveryDay: String
+    val scheduleWeekdays: String
+    val scheduleWeekends: String
+    val daySun: String
+    val dayMon: String
+    val dayTue: String
+    val dayWed: String
+    val dayThu: String
+    val dayFri: String
+    val daySat: String
+    // QrSyncDialog
+    val qrSyncTitle: String
+    val qrTabGenerate: String
+    val qrTabScanPaste: String
+    val qrExportDesc: String
+    val pcsIncludedLabel: String
+    val copyTextCodeBtn: String
+    val codeCopiedToast: String
+    val pointCameraToQr: String
+    val cameraPermissionNeeded: String
+    val allowCameraBtn: String
+    val orPasteSyncCode: String
+    val copiedJsonCodeLabel: String
+    val pasteDesc: String
+    val pasteBeforeImportToast: String
+    val importConfigBtn: String
+    val qrNoPcsToast: String
+    val qrSyncSuccessPrefix: String
+    val qrSyncSuccessSuffix: String
+    val qrInvalidFormatPrefix: String
+    // NetworkScannerDialog
+    val networkScannerTitle: String
+    val networkScannerDesc: String
+    val scanningSubnet: String
+    val devicesFoundSuffix: String
+    val rescanBtn: String
+    val noDevicesDetected: String
+    val deviceIpPrefix: String
+    val waitingArp: String
+    val alreadyConfiguredDesc: String
+    val addedLabel: String
+    val useBtn: String
+    val scanErrorPrefix: String
+    // PcStatsDialog
+    val pcStatsTitle: String
+    val onlineFullUpper: String
+    val notMeasuredYet: String
+    val latencyLabel: String
+    val unavailable: String
+    val wolSuccessRateLabel: String
+    val requestsSuffix: String
+    val zeroWakes: String
+    val lastSeenOnlineLabel: String
+    val neverSeenOnline: String
+    val lastWakeSentLabel: String
+    val neverSent: String
+    // WolGuideDialog
+    val guideTitle: String
+    val guideIntro: String
+    val guideStep1Title: String
+    val guideStep1Body: String
+    val guideStep2Title: String
+    val guideStep2Body: String
+    val guideStep3Title: String
+    val guideStep3Body: String
+    val guideStep4Title: String
+    val guideStep4Body: String
+    val guideTip: String
+    // Widget, Quick Tile & Notifications
+    val widgetConfigTitle: String
+    val widgetConfigSubtitle: String
+    val widgetDefaultAutoTitle: String
+    val widgetDefaultAutoDesc: String
+    val widgetNoPcTitle: String
+    val widgetOpenAppToConfigure: String
+    val widgetTapToWake: String
+    val widgetLastBootPrefix: String
+    val widgetCheckingStatus: String
+    val widgetSendingWakePrefix: String
+    val tileSending: String
+    val tileNoPc: String
+    val tileSent: String
+    val tileMqttFailed: String
+    val tileWolError: String
+    val tileConfigure: String
+    val notifPcOnlineTitleSuffix: String
+    val notifPcOfflineTitleSuffix: String
+    val notifPcOnlineBody: String
+    val notifPcOfflineBody: String
+    val notifTapToOpenPrefix: String
     companion object {
-        val PT = AppStrings(
-            appName = "MQTT WoL",
-            masterRole = "MASTER",
-            slaveRole = "SLAVE",
-            roleSelection = "Configuração Inicial do Dispositivo",
-            roleDescription = "Escolha como este dispositivo irá funcionar na sua rede WoL:",
-            chooseMasterDesc = "Dispositivo de controlo: envia ordens remotas de ligar e monitoriza o estado dos PCs.",
-            chooseSlaveDesc = "Dispositivo emissor: fica na rede local dos PCs, recebe ordens via MQTT e dispara Magic Packets.",
-            masterModeTitle = "Painel Master",
-            slaveModeTitle = "Serviço Slave",
-            settings = "Definições",
-            schedules = "Agendamentos",
-            qrSync = "Sincronização QR",
-            guide = "Guia de Ajuda",
-            screenAlwaysOn = "Ecrã Sempre Ligado",
-            screenAlwaysOnActive = "Ecrã Ligado: Ativo",
-            screenOrientation = "Orientação do Ecrã",
-            orientationAuto = "Automática",
-            orientationPortrait = "Vertical",
-            orientationLandscape = "Horizontal",
-            wakePc = "LIGAR COMPUTADOR",
-            wakeAll = "Acordar Todos",
-            sendOrder = "Enviar Ordem WoL",
-            waking = "A ENVIAR ORDEM...",
-            online = "Ligado",
-            offline = "Desligado",
-            unknown = "Desconhecido",
-            checking = "A verificar...",
-            activityHistory = "HISTÓRICO DE ATIVIDADE",
-            liveTerminal = "TERMINAL DE EVENTOS AO VIVO",
-            clear = "Limpar",
-            copy = "Copiar",
-            addPc = "Adicionar Novo PC",
-            editPc = "Editar PC",
-            deletePc = "Eliminar PC",
-            pcName = "Nome do PC",
-            macAddress = "Endereço MAC",
-            ipAddress = "Endereço IP Local",
-            broadcastIp = "IP de Broadcast",
-            checkPort = "Porta de Verificação (0 = Auto)",
-            wolPort = "Porta WoL (Padrão: 9)",
-            language = "Idioma do Aplicativo",
-            colorTheme = "Tema de Cores",
-            testMagicPacket = "Testar Pacote Mágico Local",
-            statusTiming = "Temporização de Verificação",
-            brokerConfig = "Configuração do Broker MQTT",
-            save = "Guardar",
-            cancel = "Cancelar",
-            close = "Fechar",
-            serviceActive = "2º Plano: Ativo (24/7)",
-            serviceStopped = "Serviço Parado",
-            slaveBattery = "Estado do Slave",
-            moreOptions = "Mais Opções",
-            scanNetwork = "Escanear Rede",
-            stats = "Estatísticas de Boot",
-            bootTime = "Tempo de Inicialização",
-            totalWakes = "Total de Disparos",
-            successRate = "Taxa de Sucesso",
-            lastSeen = "Visto por último",
-            defaultPc = "PC Principal",
-            setDefault = "Definir como Principal",
-            noPcsMaster = "Nenhum computador registado no Master",
-            noPcsSlave = "Nenhum computador configurado no Slave",
-            selectPcToWake = "Selecione o PC pretendido e prima o botão para disparar o Magic Packet.",
-            mqttConnected = "MQTT Conetado",
-            mqttConnecting = "A ligar ao Broker...",
-            mqttDisconnected = "MQTT Desconetado",
-            mqttError = "Erro na ligação MQTT",
-            checkNow = "Verificar Agora",
-            manualMode = "Apenas Manual",
-            seconds = "segundos",
-            notificationsOnStatusChange = "Notificar quando o estado mudar",
-            quickActions = "Ações Rápidas",
-            switchRole = "Alternar Papel (Master / Slave)",
-            fullScreen = "Ecrã Inteiro (Ocultar Barra)",
-            backgroundSupport = "Otimização de Segundo Plano",
-            backgroundGuide = "Início Automático",
-            openBatteryOpt = "Permitir 2º Plano",
-            confirmDelete = "Confirmar Eliminação",
-            confirmDeletePcMsg = "Tem a certeza que pretende eliminar este computador?",
-            confirmDeleteScheduleMsg = "Tem a certeza que pretende eliminar este agendamento?",
-            delete = "Eliminar",
-            edit = "Editar",
-            viewAllLogs = "Ver Todos",
-            logsTitle = "Registo de Eventos",
-            filterAll = "Todos",
-            noLogsYet = "Nenhuma atividade registada ainda.",
-            slaveStation = "ESTAÇÃO SLAVE",
-            slaveOnline = "Online",
-            slaveOffline = "Offline",
-            slaveWaiting = "A aguardar",
-            pingSlave = "Ping Slave",
-            verify = "Verificar",
-            verifyAll = "Verificar Todos",
-            shortcut = "Atalho",
-            history = "Histórico",
-            securitySection = "SEGURANÇA & MULTI-SLAVE",
-            sharedSecretLabel = "Segredo Partilhado HMAC (Opcional)",
-            deviceLabelTitle = "Nome deste Dispositivo Slave (ex: Casa)",
-            requireDeepLinkToken = "Exigir Token em Deep Links",
-            backupSection = "BACKUP & RESTAURO",
-            exportBackup = "Copiar Backup JSON",
-            importBackup = "Restaurar Backup",
-            remotePowerSection = "Controlo Remoto de Energia (Opcional)",
-            shutdown = "Desligar",
-            reboot = "Reiniciar",
-            sleep = "Suspender",
-            exactAlarmWarning = "Ative a permissão de Alarmes Exatos para que os agendamentos disparem à hora exata no modo Doze.",
-            allowExactAlarms = "Permitir Alarmes Exatos",
-            arpRestrictedNotice = "Aviso: O Android 10+ restringe a leitura automática de endereços MAC. Pode selecionar o IP detetado e preencher o MAC manualmente.",
-            displayAndOrientation = "ECRÃ E ORIENTAÇÃO",
-            backgroundServiceSection = "SERVIÇO EM 2º PLANO",
-            statusOnlineOfflineSection = "ESTADO LIGADO / DESLIGADO",
-            deviceRoleSection = "PAPEL DO DISPOSITIVO",
-            confirmPowerActionMsg = "Enviar comando remoto para este computador?",
-            confirmRoleMaster = "Confirmar e Iniciar como MASTER",
-            confirmRoleSlave = "Confirmar e Iniciar como SLAVE",
-            selectOptionAbove = "Selecione uma opção acima",
-            noPcSelected = "Nenhum PC configurado",
-            includeCredentials = "Incluir credenciais MQTT (utilizador/senha)",
-            includeFullSlavePcs = "Incluir configuração completa dos PCs (MAC/IP)",
-            timeoutLabel = "Timeout por sondagem:",
-            targetSlaveLabel = "Slave de Destino (Opcional)",
-            anySlave = "Qualquer Slave"
-        )
+        val PT: AppStrings = object : AppStrings {
+            override val appName = "MQTT WoL"
+            override val masterRole = "MASTER"
+            override val slaveRole = "SLAVE"
+            override val roleSelection = "Configuração Inicial do Dispositivo"
+            override val roleDescription = "Escolha como este dispositivo irá funcionar na sua rede WoL:"
+            override val chooseMasterDesc = "Dispositivo de controlo: envia ordens remotas de ligar e monitoriza o estado dos PCs."
+            override val chooseSlaveDesc = "Dispositivo emissor: fica na rede local dos PCs, recebe ordens via MQTT e dispara Magic Packets."
+            override val masterModeTitle = "Painel Master"
+            override val slaveModeTitle = "Serviço Slave"
+            override val settings = "Definições"
+            override val schedules = "Agendamentos"
+            override val qrSync = "Sincronização QR"
+            override val guide = "Guia de Ajuda"
+            override val screenAlwaysOn = "Ecrã Sempre Ligado"
+            override val screenAlwaysOnActive = "Ecrã Ligado: Ativo"
+            override val screenOrientation = "Orientação do Ecrã"
+            override val orientationAuto = "Automática"
+            override val orientationPortrait = "Vertical"
+            override val orientationLandscape = "Horizontal"
+            override val wakePc = "LIGAR COMPUTADOR"
+            override val wakeAll = "Acordar Todos"
+            override val sendOrder = "Enviar Ordem WoL"
+            override val waking = "A ENVIAR ORDEM..."
+            override val online = "Ligado"
+            override val offline = "Desligado"
+            override val unknown = "Desconhecido"
+            override val checking = "A verificar..."
+            override val activityHistory = "HISTÓRICO DE ATIVIDADE"
+            override val liveTerminal = "TERMINAL DE EVENTOS AO VIVO"
+            override val clear = "Limpar"
+            override val copy = "Copiar"
+            override val addPc = "Adicionar Novo PC"
+            override val editPc = "Editar PC"
+            override val deletePc = "Eliminar PC"
+            override val pcName = "Nome do PC"
+            override val macAddress = "Endereço MAC"
+            override val ipAddress = "Endereço IP Local"
+            override val broadcastIp = "IP de Broadcast"
+            override val checkPort = "Porta de Verificação (0 = Auto)"
+            override val wolPort = "Porta WoL (Padrão: 9)"
+            override val language = "Idioma do Aplicativo"
+            override val colorTheme = "Tema de Cores"
+            override val testMagicPacket = "Testar Pacote Mágico Local"
+            override val statusTiming = "Temporização de Verificação"
+            override val brokerConfig = "Configuração do Broker MQTT"
+            override val save = "Guardar"
+            override val cancel = "Cancelar"
+            override val close = "Fechar"
+            override val serviceActive = "2º Plano: Ativo (24/7)"
+            override val serviceStopped = "Serviço Parado"
+            override val slaveBattery = "Estado do Slave"
+            override val moreOptions = "Mais Opções"
+            override val scanNetwork = "Escanear Rede"
+            override val stats = "Estatísticas de Boot"
+            override val bootTime = "Tempo de Inicialização"
+            override val totalWakes = "Total de Disparos"
+            override val successRate = "Taxa de Sucesso"
+            override val lastSeen = "Visto por último"
+            override val defaultPc = "PC Principal"
+            override val setDefault = "Definir como Principal"
+            override val noPcsMaster = "Nenhum computador registado no Master"
+            override val noPcsSlave = "Nenhum computador configurado no Slave"
+            override val selectPcToWake = "Selecione o PC pretendido e prima o botão para disparar o Magic Packet."
+            override val mqttConnected = "MQTT Conetado"
+            override val mqttConnecting = "A ligar ao Broker..."
+            override val mqttDisconnected = "MQTT Desconetado"
+            override val mqttError = "Erro na ligação MQTT"
+            override val checkNow = "Verificar Agora"
+            override val manualMode = "Apenas Manual"
+            override val seconds = "segundos"
+            override val notificationsOnStatusChange = "Notificar quando o estado mudar"
+            override val quickActions = "Ações Rápidas"
+            override val switchRole = "Alternar Papel (Master / Slave)"
+            override val fullScreen = "Ecrã Inteiro (Ocultar Barra)"
+            override val backgroundSupport = "Otimização de Segundo Plano"
+            override val backgroundGuide = "Início Automático"
+            override val openBatteryOpt = "Permitir 2º Plano"
+            override val confirmDelete = "Confirmar Eliminação"
+            override val confirmDeletePcMsg = "Tem a certeza que pretende eliminar este computador?"
+            override val confirmDeleteScheduleMsg = "Tem a certeza que pretende eliminar este agendamento?"
+            override val delete = "Eliminar"
+            override val edit = "Editar"
+            override val viewAllLogs = "Ver Todos"
+            override val logsTitle = "Registo de Eventos"
+            override val filterAll = "Todos"
+            override val noLogsYet = "Nenhuma atividade registada ainda."
+            override val slaveStation = "ESTAÇÃO SLAVE"
+            override val slaveOnline = "Online"
+            override val slaveOffline = "Offline"
+            override val slaveWaiting = "A aguardar"
+            override val pingSlave = "Ping Slave"
+            override val verify = "Verificar"
+            override val verifyAll = "Verificar Todos"
+            override val shortcut = "Atalho"
+            override val history = "Histórico"
+            override val securitySection = "SEGURANÇA & MULTI-SLAVE"
+            override val sharedSecretLabel = "Segredo Partilhado HMAC (Opcional)"
+            override val deviceLabelTitle = "Nome deste Dispositivo Slave (ex: Casa)"
+            override val requireDeepLinkToken = "Exigir Token em Deep Links"
+            override val backupSection = "BACKUP & RESTAURO"
+            override val exportBackup = "Copiar Backup JSON"
+            override val importBackup = "Restaurar Backup"
+            override val remotePowerSection = "Controlo Remoto de Energia (Opcional)"
+            override val shutdown = "Desligar"
+            override val reboot = "Reiniciar"
+            override val sleep = "Suspender"
+            override val exactAlarmWarning = "Ative a permissão de Alarmes Exatos para que os agendamentos disparem à hora exata no modo Doze."
+            override val allowExactAlarms = "Permitir Alarmes Exatos"
+            override val arpRestrictedNotice = "Aviso: O Android 10+ restringe a leitura automática de endereços MAC. Pode selecionar o IP detetado e preencher o MAC manualmente."
+            override val displayAndOrientation = "ECRÃ E ORIENTAÇÃO"
+            override val backgroundServiceSection = "SERVIÇO EM 2º PLANO"
+            override val statusOnlineOfflineSection = "ESTADO LIGADO / DESLIGADO"
+            override val deviceRoleSection = "PAPEL DO DISPOSITIVO"
+            override val confirmPowerActionMsg = "Enviar comando remoto para este computador?"
+            override val confirmRoleMaster = "Confirmar e Iniciar como MASTER"
+            override val confirmRoleSlave = "Confirmar e Iniciar como SLAVE"
+            override val selectOptionAbove = "Selecione uma opção acima"
+            override val noPcSelected = "Nenhum PC configurado"
+            override val includeCredentials = "Incluir credenciais MQTT (utilizador/senha)"
+            override val includeFullSlavePcs = "Incluir configuração completa dos PCs (MAC/IP)"
+            override val timeoutLabel = "Timeout por sondagem:"
+            override val targetSlaveLabel = "Slave de Destino (Opcional)"
+            override val anySlave = "Qualquer Slave"
+            // Status badges & common labels
+            override val uncertain = "Incerto"
+            override val checkingUpper = "A VERIFICAR"
+            override val onlineUpper = "LIGADO"
+            override val offlineUpper = "DESLIGADO"
+            override val uncertainUpper = "INCERTO"
+            override val logsCopiedToast = "Logs copiados para a área de transferência!"
+            override val add = "Adicionar"
+            override val newLabel = "Novo"
+            override val toggleSwitch = "Alternar"
+            override val fullScreenActive = "Ecrã Total (Ativo)"
+            override val screenOnShort = "Ecrã: ON"
+            override val screenAutoShort = "Ecrã: Auto"
+            override val fullScreenShort = "Ecrã Total"
+            override val fullScreenOnShort = "Ecrã: Total"
+            // SettingsDialog
+            override val keepScreenOnSubtitle = "Impede o telemóvel de bloquear/hibernar"
+            override val fullScreenSubtitle = "Oculta a barra de notificações superior para ecrã total"
+            override val orientationAutoSensor = "Auto (Sensor)"
+            override val slaveBgTitle = "Slave em 2º Plano (24/7)"
+            override val slaveBgActiveDesc = "Ativo: escuta ordens WoL, liga e desbloqueia o ecrã"
+            override val slaveBgStoppedDesc = "Desativado: serviço parado"
+            override val masterBgTitle = "Master em 2º Plano (Push)"
+            override val masterBgActiveDesc = "Ativo: não perde notificações de estado de PCs (sem polling)"
+            override val masterBgStoppedDesc = "Desativado: desliga MQTT ao sair da app"
+            override val continuousBgTitle = "Execução Contínua em 2º Plano"
+            override val continuousBgAllowedDesc = "O sistema operativo confirmou que a aplicação está autorizada para execução contínua sem restrições ou suspensão."
+            override val continuousBgPromptDesc = "Para o serviço escutar ordens WoL 24/7 sem ser suspenso pelo sistema operativo:"
+            override val continuousBgConfirmedBadge = "Execução Confirmada (Ativo)"
+            override val autoCheckTitle = "Verificação Automática"
+            override val autoCheckDesc = "O Slave sonda os PCs e envia o estado ao Master"
+            override val checkIntervalLabel = "Intervalo entre verificações:"
+            override val notifyStatusTitle = "Notificar Mudança de Estado"
+            override val notifyStatusDesc = "Alerta quando o PC liga ou desliga na rede"
+            override val currentModePrefix = "Modo Atual:"
+            override val masterModeBrief = "Envia ordens por nome de PC"
+            override val slaveModeBrief = "Associa nome a MAC e envia WoL"
+            override val quickPresetsLabel = "Predefinições Rápidas:"
+            override val brokerHostLabel = "Servidor / Host MQTT"
+            override val brokerHostPlaceholder = "ex: broker.emqx.io ou 192.168.1.100"
+            override val portLabel = "Porta"
+            override val generateNewIdDesc = "Gerar Novo ID"
+            override val usernameOptionalLabel = "Utilizador (Opcional)"
+            override val passwordOptionalLabel = "Senha (Opcional)"
+            override val useSslTitle = "Usar Ligação Segura SSL/TLS"
+            override val useSslSubtitle = "Geralmente porta 8883"
+            override val topicDistributionHeader = "DISTRIBUIÇÃO DE TÓPICOS"
+            override val modeSlaveLabel = "MODO SLAVE"
+            override val modeMasterLabel = "MODO MASTER"
+            override val topicDistributionSlaveDesc = "• Tópico de Comando: Escuta ordens do Master\n• Tópico de Status: Publica ACKs e mudanças de estado"
+            override val topicDistributionMasterDesc = "• Tópico de Comando: Publica ordens para o Slave\n• Tópico de Status: Escuta ACKs e mudanças de estado"
+            override val cmdTopicSlaveLabel = "Tópico de Comando (Escuta: Master ➔ Slave)"
+            override val cmdTopicMasterLabel = "Tópico de Comando (Envio: Master ➔ Slave)"
+            override val statusTopicSlaveLabel = "Tópico de Status (Envio: Slave ➔ Master)"
+            override val statusTopicMasterLabel = "Tópico de Status (Escuta: Slave ➔ Master)"
+            override val sharedSecretPlaceholder = "Vazio = sem assinatura HMAC"
+            override val generateSecretDesc = "Gerar segredo"
+            override val deviceLabelPlaceholder = "ex: Casa, Escritório"
+            override val deepLinkProtectDesc = "Protege links wol://wake?pcName=...&token=..."
+            override val tokenCopiedToast = "Token copiado!"
+            override val backupCopiedToast = "Backup JSON copiado para a área de transferência!"
+            override val backupPasteLabel = "JSON de backup para restaurar"
+            override val errorPrefix = "Erro"
+            override val testingBrokerPrefix = "A testar ligação a"
+            override val testBrokerOk = "OK: Ligação bem-sucedida ao broker MQTT!"
+            override val testBrokerFailed = "Falha ao ligar ao broker"
+            override val testingEllipsis = "A testar..."
+            override val testBrokerButton = "Testar Broker"
+            // SlaveScreen
+            override val slavePcsSection = "COMPUTADORES NO SLAVE"
+            override val slavePcsShortSection = "PCS NO SLAVE"
+            override val scanShort = "Escanear"
+            override val noPcsSlaveHint = "Adicione um PC com o mesmo nome configurado no Master."
+            override val registerPcOnSlave = "Registar PC no Slave"
+            override val addPcShort = "Adicionar PC"
+            override val slaveMqttChannel = "CANAL MQTT SLAVE"
+            override val cmdTopicListenLabel = "Tópico de Ordens (Escuta):"
+            override val statusTopicAckLabel = "Tópico de Status / ACK:"
+            override val bgActiveShort = "2º Plano Ativo"
+            override val stoppedShort = "Parado"
+            override val testWolAllPcs = "Testar WoL em Todos os PCs"
+            override val slaveConsoleTitle = "CONSOLE DO SLAVE"
+            override val pcCheckStatusPrefix = "Verificação de estado dos PCs:"
+            override val everyPrefix = "A cada"
+            override val sendsUpdatesToMasterSuffix = "(envia atualizações ao Master)"
+            override val wifiConnectedTitle = "Rede Local Wi-Fi Conectada"
+            override val wifiDisconnectedWarning = "Aviso: Sem Ligação Wi-Fi"
+            override val refreshWifiDesc = "Atualizar Wi-Fi"
+            override val phoneLocalIpLabel = "IP Local do Telemóvel:"
+            override val wolEventsTitle = "MENSAGENS & EVENTOS WOL"
+            override val slaveChannelStatusTitle = "ESTADO DO CANAL SLAVE"
+            override val waitingMasterCommands = "A aguardar ordens WoL ou verificações do Master..."
+            override val probeIpLabel = "IP Local de Sondagem:"
+            override val autoOpenOnWakePrefix = "Auto-abrir ao ligar:"
+            override val selectedForVolumePrefix = "Selecionado para"
+            override val tapToIncludeVolumePrefix = "Toque para incluir no atalho"
+            override val screenOffTag = "(Ecrã Desligado)"
+            override val probeIpButton = "Sondar IP"
+            override val firingEllipsis = "A disparar..."
+            override val testWolButton = "Testar WoL"
+            override val waitingMqttOrders = "A aguardar ordens MQTT do Master..."
+            override val copyLogsDesc = "Copiar logs"
+            override val clearLogsDesc = "Limpar logs"
+            // MasterScreen
+            override val pingSentToast = "Ping enviado ao Slave..."
+            override val wakeAllSentToast = "Ordem de Wake enviada a todos os PCs!"
+            override val devicesSection = "DISPOSITIVOS"
+            override val devicesListSection = "LISTA DE DISPOSITIVOS"
+            override val noPcsMasterShortHint = "Nenhum computador registado. Toque em '+' para adicionar."
+            override val noPcsMasterTitle = "Nenhum Computador Registado"
+            override val noPcsMasterHint = "Toque no botão '+' acima para adicionar o computador que o Slave acordará."
+            override val noPcsHeroHint = "Nenhum computador pré-configurado. Adicione o seu PC para enviar ordens Wake-on-LAN via MQTT."
+            override val addComputerButton = "Adicionar Computador"
+            override val waitingEvents = "A aguardar eventos..."
+            override val wakeCommandPrefix = "WAKE:"
+            override val bootShortPrefix = "Boot:"
+            override val viewHistoryShort = "Ver histórico"
+            override val slaveWarningTitle = "Aviso do Slave"
+            override val realtimeResponseTitle = "Resposta em Tempo Real"
+            override val checkingRealStatus = "A verificar estado real..."
+            override val offlineOnLan = "Desligado na rede local"
+            override val tapToSelect = "Toque para selecionar"
+            override val createShortcutDesc = "Criar Atalho"
+            override val wakeShort = "Wake"
+            // VolumeShortcutCard
+            override val volumeShortcutTitle = "Atalho Botão de Volume"
+            override val volumeShortcutSubtitle = "Só com ecrã desligado e bloqueado • Abre app"
+            override val triggerKeyLabel = "Tecla de disparo:"
+            override val volumeUp = "Volume +"
+            override val volumeDown = "Volume -"
+            override val volumeBoth = "Volume + ou -"
+            override val selectedDevicesLabel = "Dispositivo(s) selecionado(s):"
+            override val ofConnector = "de"
+            override val addOnePcOnSlaveHint = "Adicione pelo menos 1 PC no Slave para selecionar aqui."
+            override val selectAtLeastOneDeviceHint = "Selecione pelo menos um dispositivo para despertar."
+            override val slaveServiceStoppedForVol = "Serviço Slave parado (necessário com ecrã desligado)"
+            override val startButton = "Iniciar"
+            override val screenOffVolActive = "Deteção de volume com ecrã desligado ativa"
+            override val fullScreenIntentNotice = "Permita 'Notificações em ecrã inteiro' para abrir a app automaticamente com o ecrã bloqueado."
+            override val allowOpenLockScreenBtn = "Permitir Abrir no Ecrã Bloqueado"
+            override val accessibilityActiveNotice = "Serviço de Teclas (Acessibilidade) ativo"
+            override val accessibilityOptionalNotice = "Opcional: Ative 'MQTT WoL — Atalho Volume' em Acessibilidade para resposta instantânea sobre o ecrã bloqueado."
+            override val enableAccessibilityBtn = "Ativar Acessibilidade"
+            override val testWolSelectedPcsPrefix = "Testar WoL nos"
+            override val testWolSelectedPcsSuffix = "PC(s) selecionados"
+            // InitRoleScreen
+            override val architectureTitle = "Como funciona a arquitetura"
+            override val homeWifiSub = "Wi-Fi Casa"
+            override val targetPcLabel = "PC Alvo"
+            override val changeRoleNote = "Nota: Pode alternar o papel nas Definições a qualquer momento."
+            override val masterFeature1 = "Não precisa de MAC nem IP (apenas Nome do PC)"
+            override val masterFeature2 = "Acionamento com 1 toque por nome"
+            override val masterFeature3 = "Configuração de múltiplos computadores"
+            override val masterFeature4 = "Confirmação (ACK) do Slave em tempo real"
+            override val slaveFeature1 = "Mapeia múltiplos PCs (Nome ➔ MAC / IP / Porta)"
+            override val slaveFeature2 = "Serviço em 2º plano contínuo (Foreground Service)"
+            override val slaveFeature3 = "WakeLock & WifiLock anti-hibernação"
+            override val slaveFeature4 = "Teste direto de Magic Packet na rede local"
+            // AddEditMasterPcDialog & AddEditSlavePcDialog & AppSelectorDialog
+            override val masterPcInfoNote = "No Master basta indicar o Nome do PC. Não precisa de MAC nem IP! O Slave recebe este nome e trata do envio do Magic Packet."
+            override val masterPcNamePlaceholder = "ex: PC Gamer, Servidor Casa, Desktop Sala"
+            override val mustMatchSlaveName = "Este nome tem de coincidir com o configurado no Slave."
+            override val defaultPcSubtitle = "Aparece selecionado no botão principal"
+            override val enterPcNameError = "Por favor, indique o nome do computador."
+            override val configurePcSlaveTitle = "Configurar PC no Slave"
+            override val editPcSlaveTitle = "Editar PC no Slave"
+            override val slavePcInfoNote = "O Nome deve coincidir com o nome no Master. O IP local é usado pelo Slave para verificar se o PC está Ligado ou Desligado."
+            override val exactPcNameLabel = "Nome do Computador (exato)"
+            override val slavePcNamePlaceholder = "ex: PC Gamer, Servidor Casa"
+            override val nicMacAddressLabel = "Endereço MAC da Placa de Rede"
+            override val macHexHint = "12 dígitos hexadecimais para o Magic Packet"
+            override val formatMacBtn = "Formatar MAC"
+            override val exampleBtn = "Exemplo"
+            override val localPcIpLabel = "IP Local do PC (verificação Ligado/Desligado)"
+            override val localPcIpHint = "IP da rede local para o Slave sondar o estado real do PC"
+            override val wolBroadcastLabel = "IP Broadcast (WoL)"
+            override val wolPortShortLabel = "Porta WoL"
+            override val remotePowerDesc = "URL base do agente local (POST /shutdown, /reboot, /sleep). Deixe vazio se não usar."
+            override val remotePowerUrlLabel = "URL Base (ex: http://192.168.1.100:8085)"
+            override val bearerTokenOptionalLabel = "Bearer Token (Opcional)"
+            override val autoLaunchTitle = "Ação ao Ligar PC (Auto-abrir App)"
+            override val autoLaunchDesc = "Se este PC receber ordem Magic Packet e passar de Desligado para Ligado, o Slave abre automaticamente a app escolhida (ou nenhuma)."
+            override val noneNoLaunch = "Nenhuma (não abre nada)"
+            override val chooseAppBtn = "Escolher App"
+            override val changeBtn = "Alterar"
+            override val removeAppDesc = "Remover app"
+            override val invalidMacError = "Endereço MAC inválido. Formato esperado: AA:BB:CC:DD:EE:FF"
+            override val saveOnSlaveBtn = "Guardar no Slave"
+            override val chooseAppTitle = "Escolher Aplicação"
+            override val searchInstalledAppPlaceholder = "Pesquisar app instalada..."
+            override val noneNoLaunchDesc = "Apenas emite o WoL e monitoriza o estado"
+            override val noOtherAppsFound = "Nenhuma outra app detetada no sistema"
+            override val noAppsMatchPrefix = "Nenhuma app coincide com"
+            // ScheduleDialog & WakeSchedule
+            override val scheduleDialogTitle = "Agendamento de Despertar"
+            override val scheduleDialogSubtitle = "Ligue o seu computador automaticamente a horas específicas (ex: dias úteis às 08:30)."
+            override val newScheduleTitle = "Novo Horário"
+            override val selectPcLabel = "Selecione o PC:"
+            override val pcNameSameAsSlaveLabel = "Nome do PC (igual ao Slave)"
+            override val pcNameExamplePlaceholder = "ex: PC Principal"
+            override val timeLabel = "Hora:"
+            override val repeatLabel = "Repetição:"
+            override val saveScheduleBtn = "Guardar Horário"
+            override val activeSchedulesTitle = "Horários Ativos"
+            override val enterPcNameScheduleToast = "Indique o nome do PC para agendar."
+            override val scheduleSavedToastPrefix = "Horário agendado para"
+            override val scheduleOnce = "Uma vez"
+            override val scheduleEveryDay = "Todos os dias"
+            override val scheduleWeekdays = "Dias úteis (Seg-Sex)"
+            override val scheduleWeekends = "Fim de semana (Sáb-Dom)"
+            override val daySun = "Dom"
+            override val dayMon = "Seg"
+            override val dayTue = "Ter"
+            override val dayWed = "Qua"
+            override val dayThu = "Qui"
+            override val dayFri = "Sex"
+            override val daySat = "Sáb"
+            // QrSyncDialog
+            override val qrSyncTitle = "Sincronização QR Code"
+            override val qrTabGenerate = "Gerar QR (Exportar)"
+            override val qrTabScanPaste = "Ler QR / Colar"
+            override val qrExportDesc = "Aponte a câmara do outro dispositivo para sincronizar instantaneamente o broker MQTT e todos os nomes dos PCs."
+            override val pcsIncludedLabel = "PCs incluídos:"
+            override val copyTextCodeBtn = "Copiar Código Texto"
+            override val codeCopiedToast = "Código copiado para a área de transferência!"
+            override val pointCameraToQr = "Aponte a câmara para o QR Code exibido no outro telemóvel"
+            override val cameraPermissionNeeded = "Permissão de câmara necessária para ler o QR Code diretamente."
+            override val allowCameraBtn = "Permitir Câmara"
+            override val orPasteSyncCode = "Ou colar código de sincronização:"
+            override val copiedJsonCodeLabel = "Código JSON copiado"
+            override val pasteDesc = "Colar"
+            override val pasteBeforeImportToast = "Cole o código antes de importar"
+            override val importConfigBtn = "Importar Configurações"
+            override val qrNoPcsToast = "Código lido sem PCs especificados!"
+            override val qrSyncSuccessPrefix = "Sincronizado com sucesso!"
+            override val qrSyncSuccessSuffix = "PCs importados."
+            override val qrInvalidFormatPrefix = "Formato QR inválido:"
+            // NetworkScannerDialog
+            override val networkScannerTitle = "Varredura de Rede (ARP)"
+            override val networkScannerDesc = "Deteta automaticamente computadores na mesma rede Wi-Fi para preencher o MAC e IP sem digitação manual."
+            override val scanningSubnet = "A sondar sub-rede local..."
+            override val devicesFoundSuffix = "dispositivos encontrados na rede"
+            override val rescanBtn = "Reescanear"
+            override val noDevicesDetected = "Nenhum dispositivo detetado na sub-rede."
+            override val deviceIpPrefix = "Dispositivo IP"
+            override val waitingArp = "Aguardar ARP"
+            override val alreadyConfiguredDesc = "Já configurado"
+            override val addedLabel = "Adicionado"
+            override val useBtn = "Usar"
+            override val scanErrorPrefix = "Erro na varredura:"
+            // PcStatsDialog
+            override val pcStatsTitle = "Estatísticas do PC"
+            override val onlineFullUpper = "LIGADO (ONLINE)"
+            override val notMeasuredYet = "Ainda não medido"
+            override val latencyLabel = "Latência / Tempo de Resposta"
+            override val unavailable = "Indisponível"
+            override val wolSuccessRateLabel = "Taxa de Sucesso Wake-on-LAN"
+            override val requestsSuffix = "pedidos"
+            override val zeroWakes = "0 disparos"
+            override val lastSeenOnlineLabel = "Visto Online Pela Última Vez"
+            override val neverSeenOnline = "Nunca visto online"
+            override val lastWakeSentLabel = "Último Wake Enviado"
+            override val neverSent = "Nunca enviado"
+            // WolGuideDialog
+            override val guideTitle = "Guia Wake-on-LAN"
+            override val guideIntro = "Para o seu computador ligar através de Magic Packets, são necessárias estas configurações:"
+            override val guideStep1Title = "BIOS / UEFI da Placa-Mãe"
+            override val guideStep1Body = "• Reinicie o PC e aceda à BIOS (DEL ou F2).\n• Procure por: 'Power Management', 'APM Configuration' ou 'Advanced'.\n• Ative: 'Wake on LAN', 'Power On by PCIe/PCI' ou 'PME Event Wake'.\n• Ative suporte a estados S3/S4/S5 e desative 'EuP / ErP Ready' (para manter a placa de rede energizada quando desligado)."
+            override val guideStep2Title = "Configuração do Windows"
+            override val guideStep2Body = "• Abra o 'Gestor de Dispositivos' -> Adaptadores de Rede -> Placa Ethernet -> Propriedades.\n• Separador 'Gestão de Energia': Marque 'Permitir que este dispositivo reative o computador' e 'Permitir apenas Magic Packet'.\n• Separador 'Avançadas': Ative 'Wake on Magic Packet' e 'Shutdown Wake-On-Lan'.\n• IMPORTANTE: Nas Opções de Energia do Windows, desative o 'Arranque Rápido' (Fast Startup), pois pode impedir o WoL."
+            override val guideStep3Title = "Rede Local & Wi-Fi"
+            override val guideStep3Body = "• O PC alvo deve estar ligado por cabo de rede (Ethernet) ao router para maior fiabilidade.\n• O telemóvel SLAVE deve estar ligado à mesma rede Wi-Fi local.\n• O telemóvel MASTER pode estar em qualquer lugar com Internet (4G, 5G, Wi-Fi externo)."
+            override val guideStep4Title = "Master vs Slave: Como o Nome Funciona"
+            override val guideStep4Body = "• No MASTER: Basta registar o Nome do PC (ex: 'PC Gamer'). Não necessita de MAC nem IP.\n• No SLAVE: Registe o mesmo Nome ('PC Gamer') associado ao respetivo Endereço MAC e IP de Broadcast.\n• Quando toca em 'Wake' no Master, a ordem com o nome é enviada por MQTT. O Slave encontra o PC na sua tabela e envia o Magic Packet!"
+            override val guideTip = "Dica: Teste primeiro o botão 'Testar WoL' no Slave para confirmar que o PC desperta na rede local antes de testar via MQTT."
+            // Widget, Quick Tile & Notifications
+            override val widgetConfigTitle = "Configurar Widget WoL"
+            override val widgetConfigSubtitle = "Escolha qual computador este widget deve acordar:"
+            override val widgetDefaultAutoTitle = "PC Principal (Automático)"
+            override val widgetDefaultAutoDesc = "Segue sempre o PC marcado como principal na app"
+            override val widgetNoPcTitle = "Nenhum PC"
+            override val widgetOpenAppToConfigure = "Abra a aplicação para configurar"
+            override val widgetTapToWake = "Toque no botão para acordar"
+            override val widgetLastBootPrefix = "Último boot:"
+            override val widgetCheckingStatus = "A verificar estado do PC..."
+            override val widgetSendingWakePrefix = "A enviar Wake para"
+            override val tileSending = "A enviar..."
+            override val tileNoPc = "Sem PC"
+            override val tileSent = "Enviado!"
+            override val tileMqttFailed = "Falha MQTT"
+            override val tileWolError = "Erro WoL"
+            override val tileConfigure = "Configurar"
+            override val notifPcOnlineTitleSuffix = "está LIGADO!"
+            override val notifPcOfflineTitleSuffix = "DESLIGOU"
+            override val notifPcOnlineBody = "O computador respondeu com sucesso na rede local."
+            override val notifPcOfflineBody = "O computador deixou de responder na rede."
+            override val notifTapToOpenPrefix = "Toque para abrir"
+        }
 
-        val EN = AppStrings(
-            appName = "MQTT WoL",
-            masterRole = "MASTER",
-            slaveRole = "SLAVE",
-            roleSelection = "Initial Device Setup",
-            roleDescription = "Choose how this device will operate on your WoL network:",
-            chooseMasterDesc = "Control device: sends remote wake commands and monitors PC online/offline status.",
-            chooseSlaveDesc = "Sender device: stays on the local PC network, receives MQTT commands and sends Magic Packets.",
-            masterModeTitle = "Master Dashboard",
-            slaveModeTitle = "Slave Service",
-            settings = "Settings",
-            schedules = "Schedules",
-            qrSync = "QR Sync",
-            guide = "Help Guide",
-            screenAlwaysOn = "Keep Screen On",
-            screenAlwaysOnActive = "Keep Screen On: Active",
-            screenOrientation = "Screen Orientation",
-            orientationAuto = "Automatic",
-            orientationPortrait = "Portrait",
-            orientationLandscape = "Landscape",
-            wakePc = "WAKE COMPUTER",
-            wakeAll = "Wake All",
-            sendOrder = "Send WoL Command",
-            waking = "SENDING COMMAND...",
-            online = "Online",
-            offline = "Offline",
-            unknown = "Unknown",
-            checking = "Checking...",
-            activityHistory = "ACTIVITY HISTORY",
-            liveTerminal = "LIVE EVENT TERMINAL",
-            clear = "Clear",
-            copy = "Copy",
-            addPc = "Add New PC",
-            editPc = "Edit PC",
-            deletePc = "Delete PC",
-            pcName = "PC Name",
-            macAddress = "MAC Address",
-            ipAddress = "Local IP Address",
-            broadcastIp = "Broadcast IP",
-            checkPort = "Check Port (0 = Auto)",
-            wolPort = "WoL Port (Default: 9)",
-            language = "App Language",
-            colorTheme = "Color Theme",
-            testMagicPacket = "Test Local Magic Packet",
-            statusTiming = "Status Check Timing",
-            brokerConfig = "MQTT Broker Configuration",
-            save = "Save",
-            cancel = "Cancel",
-            close = "Close",
-            serviceActive = "Background: Active (24/7)",
-            serviceStopped = "Service Stopped",
-            slaveBattery = "Slave Status",
-            moreOptions = "More Options",
-            scanNetwork = "Scan Network",
-            stats = "Boot Statistics",
-            bootTime = "Boot Duration",
-            totalWakes = "Total Wake Requests",
-            successRate = "Success Rate",
-            lastSeen = "Last Seen Online",
-            defaultPc = "Default PC",
-            setDefault = "Set as Default",
-            noPcsMaster = "No computers registered on Master",
-            noPcsSlave = "No computers configured on Slave",
-            selectPcToWake = "Select target PC and tap button to dispatch Magic Packet.",
-            mqttConnected = "MQTT Connected",
-            mqttConnecting = "Connecting to Broker...",
-            mqttDisconnected = "MQTT Disconnected",
-            mqttError = "MQTT Connection Error",
-            checkNow = "Check Now",
-            manualMode = "Manual Only",
-            seconds = "seconds",
-            notificationsOnStatusChange = "Notify when status changes",
-            quickActions = "Quick Actions",
-            switchRole = "Switch Role (Master / Slave)",
-            fullScreen = "Full Screen (Hide Top Bar)",
-            backgroundSupport = "Background Execution Optimization",
-            backgroundGuide = "Auto-Start Settings",
-            openBatteryOpt = "Allow Background",
-            confirmDelete = "Confirm Delete",
-            confirmDeletePcMsg = "Are you sure you want to delete this computer?",
-            confirmDeleteScheduleMsg = "Are you sure you want to delete this schedule?",
-            delete = "Delete",
-            edit = "Edit",
-            viewAllLogs = "View All",
-            logsTitle = "Event Logs",
-            filterAll = "All",
-            noLogsYet = "No activity recorded yet.",
-            slaveStation = "SLAVE STATION",
-            slaveOnline = "Online",
-            slaveOffline = "Offline",
-            slaveWaiting = "Waiting",
-            pingSlave = "Ping Slave",
-            verify = "Check",
-            verifyAll = "Check All",
-            shortcut = "Shortcut",
-            history = "History",
-            securitySection = "SECURITY & MULTI-SLAVE",
-            sharedSecretLabel = "HMAC Shared Secret (Optional)",
-            deviceLabelTitle = "This Slave Device Name (e.g. Home)",
-            requireDeepLinkToken = "Require Token on Deep Links",
-            backupSection = "BACKUP & RESTORE",
-            exportBackup = "Copy Backup JSON",
-            importBackup = "Restore Backup",
-            remotePowerSection = "Remote Power Control (Optional)",
-            shutdown = "Shutdown",
-            reboot = "Reboot",
-            sleep = "Sleep",
-            exactAlarmWarning = "Enable Exact Alarms permission so scheduled wakes fire precisely during Doze mode.",
-            allowExactAlarms = "Allow Exact Alarms",
-            arpRestrictedNotice = "Notice: Android 10+ restricts automatic MAC address reading. Select a detected IP and enter the MAC manually.",
-            displayAndOrientation = "DISPLAY & ORIENTATION",
-            backgroundServiceSection = "BACKGROUND SERVICE",
-            statusOnlineOfflineSection = "ONLINE / OFFLINE STATUS",
-            deviceRoleSection = "DEVICE ROLE",
-            confirmPowerActionMsg = "Send remote power command to this computer?",
-            confirmRoleMaster = "Confirm & Start as MASTER",
-            confirmRoleSlave = "Confirm & Start as SLAVE",
-            selectOptionAbove = "Select an option above",
-            noPcSelected = "No PC configured",
-            includeCredentials = "Include MQTT credentials (user/pass)",
-            includeFullSlavePcs = "Include full Slave PC config (MAC/IP)",
-            timeoutLabel = "Probe timeout:",
-            targetSlaveLabel = "Target Slave (Optional)",
-            anySlave = "Any Slave"
-        )
+        val EN: AppStrings = object : AppStrings {
+            override val appName = "MQTT WoL"
+            override val masterRole = "MASTER"
+            override val slaveRole = "SLAVE"
+            override val roleSelection = "Initial Device Setup"
+            override val roleDescription = "Choose how this device will operate on your WoL network:"
+            override val chooseMasterDesc = "Control device: sends remote wake commands and monitors PC online/offline status."
+            override val chooseSlaveDesc = "Sender device: stays on the local PC network, receives MQTT commands and sends Magic Packets."
+            override val masterModeTitle = "Master Dashboard"
+            override val slaveModeTitle = "Slave Service"
+            override val settings = "Settings"
+            override val schedules = "Schedules"
+            override val qrSync = "QR Sync"
+            override val guide = "Help Guide"
+            override val screenAlwaysOn = "Keep Screen On"
+            override val screenAlwaysOnActive = "Keep Screen On: Active"
+            override val screenOrientation = "Screen Orientation"
+            override val orientationAuto = "Automatic"
+            override val orientationPortrait = "Portrait"
+            override val orientationLandscape = "Landscape"
+            override val wakePc = "WAKE COMPUTER"
+            override val wakeAll = "Wake All"
+            override val sendOrder = "Send WoL Command"
+            override val waking = "SENDING COMMAND..."
+            override val online = "Online"
+            override val offline = "Offline"
+            override val unknown = "Unknown"
+            override val checking = "Checking..."
+            override val activityHistory = "ACTIVITY HISTORY"
+            override val liveTerminal = "LIVE EVENT TERMINAL"
+            override val clear = "Clear"
+            override val copy = "Copy"
+            override val addPc = "Add New PC"
+            override val editPc = "Edit PC"
+            override val deletePc = "Delete PC"
+            override val pcName = "PC Name"
+            override val macAddress = "MAC Address"
+            override val ipAddress = "Local IP Address"
+            override val broadcastIp = "Broadcast IP"
+            override val checkPort = "Check Port (0 = Auto)"
+            override val wolPort = "WoL Port (Default: 9)"
+            override val language = "App Language"
+            override val colorTheme = "Color Theme"
+            override val testMagicPacket = "Test Local Magic Packet"
+            override val statusTiming = "Status Check Timing"
+            override val brokerConfig = "MQTT Broker Configuration"
+            override val save = "Save"
+            override val cancel = "Cancel"
+            override val close = "Close"
+            override val serviceActive = "Background: Active (24/7)"
+            override val serviceStopped = "Service Stopped"
+            override val slaveBattery = "Slave Status"
+            override val moreOptions = "More Options"
+            override val scanNetwork = "Scan Network"
+            override val stats = "Boot Statistics"
+            override val bootTime = "Boot Duration"
+            override val totalWakes = "Total Wake Requests"
+            override val successRate = "Success Rate"
+            override val lastSeen = "Last Seen Online"
+            override val defaultPc = "Default PC"
+            override val setDefault = "Set as Default"
+            override val noPcsMaster = "No computers registered on Master"
+            override val noPcsSlave = "No computers configured on Slave"
+            override val selectPcToWake = "Select target PC and tap button to dispatch Magic Packet."
+            override val mqttConnected = "MQTT Connected"
+            override val mqttConnecting = "Connecting to Broker..."
+            override val mqttDisconnected = "MQTT Disconnected"
+            override val mqttError = "MQTT Connection Error"
+            override val checkNow = "Check Now"
+            override val manualMode = "Manual Only"
+            override val seconds = "seconds"
+            override val notificationsOnStatusChange = "Notify when status changes"
+            override val quickActions = "Quick Actions"
+            override val switchRole = "Switch Role (Master / Slave)"
+            override val fullScreen = "Full Screen (Hide Top Bar)"
+            override val backgroundSupport = "Background Execution Optimization"
+            override val backgroundGuide = "Auto-Start Settings"
+            override val openBatteryOpt = "Allow Background"
+            override val confirmDelete = "Confirm Delete"
+            override val confirmDeletePcMsg = "Are you sure you want to delete this computer?"
+            override val confirmDeleteScheduleMsg = "Are you sure you want to delete this schedule?"
+            override val delete = "Delete"
+            override val edit = "Edit"
+            override val viewAllLogs = "View All"
+            override val logsTitle = "Event Logs"
+            override val filterAll = "All"
+            override val noLogsYet = "No activity recorded yet."
+            override val slaveStation = "SLAVE STATION"
+            override val slaveOnline = "Online"
+            override val slaveOffline = "Offline"
+            override val slaveWaiting = "Waiting"
+            override val pingSlave = "Ping Slave"
+            override val verify = "Check"
+            override val verifyAll = "Check All"
+            override val shortcut = "Shortcut"
+            override val history = "History"
+            override val securitySection = "SECURITY & MULTI-SLAVE"
+            override val sharedSecretLabel = "HMAC Shared Secret (Optional)"
+            override val deviceLabelTitle = "This Slave Device Name (e.g. Home)"
+            override val requireDeepLinkToken = "Require Token on Deep Links"
+            override val backupSection = "BACKUP & RESTORE"
+            override val exportBackup = "Copy Backup JSON"
+            override val importBackup = "Restore Backup"
+            override val remotePowerSection = "Remote Power Control (Optional)"
+            override val shutdown = "Shutdown"
+            override val reboot = "Reboot"
+            override val sleep = "Sleep"
+            override val exactAlarmWarning = "Enable Exact Alarms permission so scheduled wakes fire precisely during Doze mode."
+            override val allowExactAlarms = "Allow Exact Alarms"
+            override val arpRestrictedNotice = "Notice: Android 10+ restricts automatic MAC address reading. Select a detected IP and enter the MAC manually."
+            override val displayAndOrientation = "DISPLAY & ORIENTATION"
+            override val backgroundServiceSection = "BACKGROUND SERVICE"
+            override val statusOnlineOfflineSection = "ONLINE / OFFLINE STATUS"
+            override val deviceRoleSection = "DEVICE ROLE"
+            override val confirmPowerActionMsg = "Send remote power command to this computer?"
+            override val confirmRoleMaster = "Confirm & Start as MASTER"
+            override val confirmRoleSlave = "Confirm & Start as SLAVE"
+            override val selectOptionAbove = "Select an option above"
+            override val noPcSelected = "No PC configured"
+            override val includeCredentials = "Include MQTT credentials (user/pass)"
+            override val includeFullSlavePcs = "Include full Slave PC config (MAC/IP)"
+            override val timeoutLabel = "Probe timeout:"
+            override val targetSlaveLabel = "Target Slave (Optional)"
+            override val anySlave = "Any Slave"
+            // Status badges & common labels
+            override val uncertain = "Unknown"
+            override val checkingUpper = "CHECKING"
+            override val onlineUpper = "ONLINE"
+            override val offlineUpper = "OFFLINE"
+            override val uncertainUpper = "UNKNOWN"
+            override val logsCopiedToast = "Logs copied to clipboard!"
+            override val add = "Add"
+            override val newLabel = "New"
+            override val toggleSwitch = "Switch"
+            override val fullScreenActive = "Full Screen (Active)"
+            override val screenOnShort = "Screen: ON"
+            override val screenAutoShort = "Screen: Auto"
+            override val fullScreenShort = "Full Screen"
+            override val fullScreenOnShort = "Screen: Full"
+            // SettingsDialog
+            override val keepScreenOnSubtitle = "Prevents the phone from locking or sleeping"
+            override val fullScreenSubtitle = "Hides the top status bar for full screen mode"
+            override val orientationAutoSensor = "Auto (Sensor)"
+            override val slaveBgTitle = "Slave Background (24/7)"
+            override val slaveBgActiveDesc = "Active: listens for WoL commands, wakes and unlocks screen"
+            override val slaveBgStoppedDesc = "Disabled: service stopped"
+            override val masterBgTitle = "Master Background (Push)"
+            override val masterBgActiveDesc = "Active: keeps receiving PC status updates (no polling)"
+            override val masterBgStoppedDesc = "Disabled: disconnects MQTT when leaving the app"
+            override val continuousBgTitle = "Continuous Background Execution"
+            override val continuousBgAllowedDesc = "The operating system confirmed this app is allowed to run continuously without restrictions."
+            override val continuousBgPromptDesc = "To listen for WoL commands 24/7 without being suspended by the system:"
+            override val continuousBgConfirmedBadge = "Execution Confirmed (Active)"
+            override val autoCheckTitle = "Automatic Status Check"
+            override val autoCheckDesc = "Slave probes PCs and reports status to Master"
+            override val checkIntervalLabel = "Check interval:"
+            override val notifyStatusTitle = "Notify Status Changes"
+            override val notifyStatusDesc = "Alert when a PC turns on or off on the network"
+            override val currentModePrefix = "Current Mode:"
+            override val masterModeBrief = "Sends commands by PC name"
+            override val slaveModeBrief = "Maps name to MAC and sends WoL"
+            override val quickPresetsLabel = "Quick Presets:"
+            override val brokerHostLabel = "MQTT Broker / Host"
+            override val brokerHostPlaceholder = "e.g. broker.emqx.io or 192.168.1.100"
+            override val portLabel = "Port"
+            override val generateNewIdDesc = "Generate New ID"
+            override val usernameOptionalLabel = "Username (Optional)"
+            override val passwordOptionalLabel = "Password (Optional)"
+            override val useSslTitle = "Use Secure SSL/TLS Connection"
+            override val useSslSubtitle = "Usually port 8883"
+            override val topicDistributionHeader = "TOPIC DISTRIBUTION"
+            override val modeSlaveLabel = "SLAVE MODE"
+            override val modeMasterLabel = "MASTER MODE"
+            override val topicDistributionSlaveDesc = "• Command Topic: Listens for orders from Master\n• Status Topic: Publishes ACKs and status updates"
+            override val topicDistributionMasterDesc = "• Command Topic: Publishes orders to Slave\n• Status Topic: Listens for ACKs and status updates"
+            override val cmdTopicSlaveLabel = "Command Topic (Listen: Master ➔ Slave)"
+            override val cmdTopicMasterLabel = "Command Topic (Send: Master ➔ Slave)"
+            override val statusTopicSlaveLabel = "Status Topic (Send: Slave ➔ Master)"
+            override val statusTopicMasterLabel = "Status Topic (Listen: Slave ➔ Master)"
+            override val sharedSecretPlaceholder = "Empty = no HMAC signature"
+            override val generateSecretDesc = "Generate secret"
+            override val deviceLabelPlaceholder = "e.g. Home, Office"
+            override val deepLinkProtectDesc = "Protects wol://wake?pcName=...&token=... links"
+            override val tokenCopiedToast = "Token copied!"
+            override val backupCopiedToast = "Backup JSON copied to clipboard!"
+            override val backupPasteLabel = "Backup JSON to restore"
+            override val errorPrefix = "Error"
+            override val testingBrokerPrefix = "Testing connection to"
+            override val testBrokerOk = "OK: Successfully connected to MQTT broker!"
+            override val testBrokerFailed = "Failed to connect to broker"
+            override val testingEllipsis = "Testing..."
+            override val testBrokerButton = "Test Broker"
+            // SlaveScreen
+            override val slavePcsSection = "SLAVE COMPUTERS"
+            override val slavePcsShortSection = "SLAVE PCS"
+            override val scanShort = "Scan"
+            override val noPcsSlaveHint = "Add a PC with the same name configured on Master."
+            override val registerPcOnSlave = "Add PC on Slave"
+            override val addPcShort = "Add PC"
+            override val slaveMqttChannel = "SLAVE MQTT CHANNEL"
+            override val cmdTopicListenLabel = "Command Topic (Listen):"
+            override val statusTopicAckLabel = "Status / ACK Topic:"
+            override val bgActiveShort = "Background Active"
+            override val stoppedShort = "Stopped"
+            override val testWolAllPcs = "Test WoL on All PCs"
+            override val slaveConsoleTitle = "SLAVE CONSOLE"
+            override val pcCheckStatusPrefix = "PC status check:"
+            override val everyPrefix = "Every"
+            override val sendsUpdatesToMasterSuffix = "(sends updates to Master)"
+            override val wifiConnectedTitle = "Local Wi-Fi Network Connected"
+            override val wifiDisconnectedWarning = "Warning: No Wi-Fi Connection"
+            override val refreshWifiDesc = "Refresh Wi-Fi"
+            override val phoneLocalIpLabel = "Phone Local IP:"
+            override val wolEventsTitle = "WOL MESSAGES & EVENTS"
+            override val slaveChannelStatusTitle = "SLAVE CHANNEL STATUS"
+            override val waitingMasterCommands = "Waiting for WoL commands or checks from Master..."
+            override val probeIpLabel = "Local Probe IP:"
+            override val autoOpenOnWakePrefix = "Auto-open on wake:"
+            override val selectedForVolumePrefix = "Selected for"
+            override val tapToIncludeVolumePrefix = "Tap to include in shortcut"
+            override val screenOffTag = "(Screen Off)"
+            override val probeIpButton = "Probe IP"
+            override val firingEllipsis = "Sending..."
+            override val testWolButton = "Test WoL"
+            override val waitingMqttOrders = "Waiting for MQTT commands from Master..."
+            override val copyLogsDesc = "Copy logs"
+            override val clearLogsDesc = "Clear logs"
+            // MasterScreen
+            override val pingSentToast = "Ping sent to Slave..."
+            override val wakeAllSentToast = "Wake command sent to all PCs!"
+            override val devicesSection = "DEVICES"
+            override val devicesListSection = "DEVICE LIST"
+            override val noPcsMasterShortHint = "No computers added. Tap '+' to add one."
+            override val noPcsMasterTitle = "No Computers Added"
+            override val noPcsMasterHint = "Tap '+' above to add the computer that the Slave will wake."
+            override val noPcsHeroHint = "No computer configured yet. Add your PC to send Wake-on-LAN commands via MQTT."
+            override val addComputerButton = "Add Computer"
+            override val waitingEvents = "Waiting for events..."
+            override val wakeCommandPrefix = "WAKE:"
+            override val bootShortPrefix = "Boot:"
+            override val viewHistoryShort = "View stats"
+            override val slaveWarningTitle = "Slave Warning"
+            override val realtimeResponseTitle = "Real-Time Response"
+            override val checkingRealStatus = "Checking real status..."
+            override val offlineOnLan = "Offline on local network"
+            override val tapToSelect = "Tap to select"
+            override val createShortcutDesc = "Create Shortcut"
+            override val wakeShort = "Wake"
+            // VolumeShortcutCard
+            override val volumeShortcutTitle = "Volume Button Shortcut"
+            override val volumeShortcutSubtitle = "Screen off & locked only • Opens app"
+            override val triggerKeyLabel = "Trigger key:"
+            override val volumeUp = "Volume +"
+            override val volumeDown = "Volume -"
+            override val volumeBoth = "Volume + or -"
+            override val selectedDevicesLabel = "Selected device(s):"
+            override val ofConnector = "of"
+            override val addOnePcOnSlaveHint = "Add at least 1 PC on Slave to select it here."
+            override val selectAtLeastOneDeviceHint = "Select at least one device to wake."
+            override val slaveServiceStoppedForVol = "Slave service stopped (required when screen is off)"
+            override val startButton = "Start"
+            override val screenOffVolActive = "Screen-off volume detection active"
+            override val fullScreenIntentNotice = "Allow 'Full-screen notifications' to open the app automatically over the lock screen."
+            override val allowOpenLockScreenBtn = "Allow Open on Lock Screen"
+            override val accessibilityActiveNotice = "Key Service (Accessibility) active"
+            override val accessibilityOptionalNotice = "Optional: Enable 'MQTT WoL — Volume Shortcut' in Accessibility for instant response over the lock screen."
+            override val enableAccessibilityBtn = "Enable Accessibility"
+            override val testWolSelectedPcsPrefix = "Test WoL on"
+            override val testWolSelectedPcsSuffix = "selected PC(s)"
+            // InitRoleScreen
+            override val architectureTitle = "How the architecture works"
+            override val homeWifiSub = "Home Wi-Fi"
+            override val targetPcLabel = "Target PC"
+            override val changeRoleNote = "Note: You can switch the role in Settings at any time."
+            override val masterFeature1 = "No MAC or IP required (PC Name only)"
+            override val masterFeature2 = "1-tap wake by computer name"
+            override val masterFeature3 = "Multiple computer profiles"
+            override val masterFeature4 = "Real-time Slave ACK confirmation"
+            override val slaveFeature1 = "Maps multiple PCs (Name ➔ MAC / IP / Port)"
+            override val slaveFeature2 = "Continuous background Foreground Service"
+            override val slaveFeature3 = "WakeLock & WifiLock anti-sleep protection"
+            override val slaveFeature4 = "Direct local Magic Packet test"
+            // AddEditMasterPcDialog & AddEditSlavePcDialog & AppSelectorDialog
+            override val masterPcInfoNote = "On Master you only need the PC Name. No MAC or IP required! The Slave receives this name and sends the Magic Packet."
+            override val masterPcNamePlaceholder = "e.g. Gaming PC, Home Server, Living Room"
+            override val mustMatchSlaveName = "This name must match the name configured on Slave."
+            override val defaultPcSubtitle = "Pre-selected on the main wake button"
+            override val enterPcNameError = "Please enter the computer name."
+            override val configurePcSlaveTitle = "Add PC on Slave"
+            override val editPcSlaveTitle = "Edit PC on Slave"
+            override val slavePcInfoNote = "The name must match the name on Master. The local IP is used by Slave to check whether the PC is Online or Offline."
+            override val exactPcNameLabel = "Computer Name (exact)"
+            override val slavePcNamePlaceholder = "e.g. Gaming PC, Home Server"
+            override val nicMacAddressLabel = "Network Card MAC Address"
+            override val macHexHint = "12 hex digits for the Magic Packet"
+            override val formatMacBtn = "Format MAC"
+            override val exampleBtn = "Example"
+            override val localPcIpLabel = "PC Local IP (Online/Offline check)"
+            override val localPcIpHint = "Local network IP for Slave to probe real PC status"
+            override val wolBroadcastLabel = "Broadcast IP (WoL)"
+            override val wolPortShortLabel = "WoL Port"
+            override val remotePowerDesc = "Local agent base URL (POST /shutdown, /reboot, /sleep). Leave empty if unused."
+            override val remotePowerUrlLabel = "Base URL (e.g. http://192.168.1.100:8085)"
+            override val bearerTokenOptionalLabel = "Bearer Token (Optional)"
+            override val autoLaunchTitle = "Action on PC Wake (Auto-open App)"
+            override val autoLaunchDesc = "When this PC receives a Magic Packet and transitions from Offline to Online, Slave automatically opens the selected app (or none)."
+            override val noneNoLaunch = "None (do not open any app)"
+            override val chooseAppBtn = "Choose App"
+            override val changeBtn = "Change"
+            override val removeAppDesc = "Remove app"
+            override val invalidMacError = "Invalid MAC address. Expected format: AA:BB:CC:DD:EE:FF"
+            override val saveOnSlaveBtn = "Save on Slave"
+            override val chooseAppTitle = "Choose App"
+            override val searchInstalledAppPlaceholder = "Search installed app..."
+            override val noneNoLaunchDesc = "Only sends WoL and monitors status"
+            override val noOtherAppsFound = "No other apps detected on this device"
+            override val noAppsMatchPrefix = "No app matches"
+            // ScheduleDialog & WakeSchedule
+            override val scheduleDialogTitle = "Wake Schedule"
+            override val scheduleDialogSubtitle = "Turn on your computer automatically at set times (e.g. weekdays at 08:30)."
+            override val newScheduleTitle = "New Schedule"
+            override val selectPcLabel = "Select PC:"
+            override val pcNameSameAsSlaveLabel = "PC Name (same as Slave)"
+            override val pcNameExamplePlaceholder = "e.g. Main PC"
+            override val timeLabel = "Time:"
+            override val repeatLabel = "Repeat:"
+            override val saveScheduleBtn = "Save Schedule"
+            override val activeSchedulesTitle = "Active Schedules"
+            override val enterPcNameScheduleToast = "Enter a PC name to schedule."
+            override val scheduleSavedToastPrefix = "Schedule saved for"
+            override val scheduleOnce = "Once"
+            override val scheduleEveryDay = "Every day"
+            override val scheduleWeekdays = "Weekdays (Mon-Fri)"
+            override val scheduleWeekends = "Weekends (Sat-Sun)"
+            override val daySun = "Sun"
+            override val dayMon = "Mon"
+            override val dayTue = "Tue"
+            override val dayWed = "Wed"
+            override val dayThu = "Thu"
+            override val dayFri = "Fri"
+            override val daySat = "Sat"
+            // QrSyncDialog
+            override val qrSyncTitle = "QR Code Sync"
+            override val qrTabGenerate = "Generate QR (Export)"
+            override val qrTabScanPaste = "Scan QR / Paste"
+            override val qrExportDesc = "Point the other device's camera here to instantly sync the MQTT broker and all PC names."
+            override val pcsIncludedLabel = "Included PCs:"
+            override val copyTextCodeBtn = "Copy Text Code"
+            override val codeCopiedToast = "Code copied to clipboard!"
+            override val pointCameraToQr = "Point the camera at the QR Code shown on the other phone"
+            override val cameraPermissionNeeded = "Camera permission is required to scan the QR Code directly."
+            override val allowCameraBtn = "Allow Camera"
+            override val orPasteSyncCode = "Or paste sync code:"
+            override val copiedJsonCodeLabel = "Copied JSON code"
+            override val pasteDesc = "Paste"
+            override val pasteBeforeImportToast = "Paste the code before importing"
+            override val importConfigBtn = "Import Settings"
+            override val qrNoPcsToast = "Scanned code has no PCs specified!"
+            override val qrSyncSuccessPrefix = "Synced successfully!"
+            override val qrSyncSuccessSuffix = "PCs imported."
+            override val qrInvalidFormatPrefix = "Invalid QR format:"
+            // NetworkScannerDialog
+            override val networkScannerTitle = "Network Scan (ARP)"
+            override val networkScannerDesc = "Automatically detects computers on the same Wi-Fi network to fill IP and MAC without typing."
+            override val scanningSubnet = "Scanning local subnet..."
+            override val devicesFoundSuffix = "devices found on the network"
+            override val rescanBtn = "Rescan"
+            override val noDevicesDetected = "No devices detected on the subnet."
+            override val deviceIpPrefix = "Device IP"
+            override val waitingArp = "Waiting for ARP"
+            override val alreadyConfiguredDesc = "Already configured"
+            override val addedLabel = "Added"
+            override val useBtn = "Use"
+            override val scanErrorPrefix = "Scan error:"
+            // PcStatsDialog
+            override val pcStatsTitle = "PC Statistics"
+            override val onlineFullUpper = "ONLINE"
+            override val notMeasuredYet = "Not measured yet"
+            override val latencyLabel = "Latency / Response Time"
+            override val unavailable = "Unavailable"
+            override val wolSuccessRateLabel = "Wake-on-LAN Success Rate"
+            override val requestsSuffix = "requests"
+            override val zeroWakes = "0 wakes"
+            override val lastSeenOnlineLabel = "Last Seen Online"
+            override val neverSeenOnline = "Never seen online"
+            override val lastWakeSentLabel = "Last Wake Sent"
+            override val neverSent = "Never sent"
+            // WolGuideDialog
+            override val guideTitle = "Wake-on-LAN Guide"
+            override val guideIntro = "For your computer to power on via Magic Packets, these settings are required:"
+            override val guideStep1Title = "Motherboard BIOS / UEFI"
+            override val guideStep1Body = "• Restart the PC and enter BIOS (DEL or F2).\n• Look for: 'Power Management', 'APM Configuration', or 'Advanced'.\n• Enable: 'Wake on LAN', 'Power On by PCIe/PCI', or 'PME Event Wake'.\n• Enable S3/S4/S5 states and disable 'EuP / ErP Ready' so the NIC stays powered when off."
+            override val guideStep2Title = "Windows Configuration"
+            override val guideStep2Body = "• Open 'Device Manager' -> Network Adapters -> Ethernet Adapter -> Properties.\n• 'Power Management' tab: check 'Allow this device to wake the computer' and 'Only allow a magic packet'.\n• 'Advanced' tab: enable 'Wake on Magic Packet' and 'Shutdown Wake-On-Lan'.\n• IMPORTANT: In Windows Power Options, disable 'Fast Startup', as it can block WoL."
+            override val guideStep3Title = "Local Network & Wi-Fi"
+            override val guideStep3Body = "• Connect the target PC to the router via Ethernet cable for best reliability.\n• The SLAVE phone must be connected to the same local Wi-Fi network.\n• The MASTER phone can be anywhere with Internet (4G, 5G, external Wi-Fi)."
+            override val guideStep4Title = "Master vs Slave: How Naming Works"
+            override val guideStep4Body = "• On MASTER: just add the PC Name (e.g. 'Gaming PC'). No MAC or IP needed.\n• On SLAVE: add the exact same Name ('Gaming PC') linked to its MAC Address and Broadcast IP.\n• When you tap 'Wake' on Master, the name is sent over MQTT. Slave matches it and sends the Magic Packet!"
+            override val guideTip = "Tip: Test the 'Test WoL' button on Slave first to confirm the PC wakes locally before testing via MQTT."
+            // Widget, Quick Tile & Notifications
+            override val widgetConfigTitle = "Configure WoL Widget"
+            override val widgetConfigSubtitle = "Choose which computer this widget should wake:"
+            override val widgetDefaultAutoTitle = "Default PC (Automatic)"
+            override val widgetDefaultAutoDesc = "Always follows the PC marked as default in the app"
+            override val widgetNoPcTitle = "No PC"
+            override val widgetOpenAppToConfigure = "Open the app to configure"
+            override val widgetTapToWake = "Tap button to wake"
+            override val widgetLastBootPrefix = "Last boot:"
+            override val widgetCheckingStatus = "Checking PC status..."
+            override val widgetSendingWakePrefix = "Sending Wake to"
+            override val tileSending = "Sending..."
+            override val tileNoPc = "No PC"
+            override val tileSent = "Sent!"
+            override val tileMqttFailed = "MQTT Error"
+            override val tileWolError = "WoL Error"
+            override val tileConfigure = "Configure"
+            override val notifPcOnlineTitleSuffix = "is ONLINE!"
+            override val notifPcOfflineTitleSuffix = "is OFFLINE"
+            override val notifPcOnlineBody = "The computer responded successfully on the local network."
+            override val notifPcOfflineBody = "The computer stopped responding on the network."
+            override val notifTapToOpenPrefix = "Tap to open"
+        }
+
+        val ES: AppStrings = object : AppStrings {
+            override val appName = "MQTT WoL"
+            override val masterRole = "MASTER"
+            override val slaveRole = "SLAVE"
+            override val roleSelection = "Configuración Inicial del Dispositivo"
+            override val roleDescription = "Elige cómo funcionará este dispositivo en tu red WoL:"
+            override val chooseMasterDesc = "Dispositivo de control: envía órdenes remotas de encendido y supervisa el estado de los PCs."
+            override val chooseSlaveDesc = "Dispositivo emisor: permanece en la red local, recibe órdenes por MQTT y envía Magic Packets."
+            override val masterModeTitle = "Panel Master"
+            override val slaveModeTitle = "Servicio Slave"
+            override val settings = "Ajustes"
+            override val schedules = "Horarios"
+            override val qrSync = "Sincronización QR"
+            override val guide = "Guía de Ayuda"
+            override val screenAlwaysOn = "Pantalla Siempre Encendida"
+            override val screenAlwaysOnActive = "Pantalla Encendida: Activa"
+            override val screenOrientation = "Orientación de Pantalla"
+            override val orientationAuto = "Automática"
+            override val orientationPortrait = "Vertical"
+            override val orientationLandscape = "Horizontal"
+            override val wakePc = "ENCENDER EQUIPO"
+            override val wakeAll = "Despertar Todos"
+            override val sendOrder = "Enviar Orden WoL"
+            override val waking = "ENVIANDO ORDEN..."
+            override val online = "En línea"
+            override val offline = "Desconectado"
+            override val unknown = "Desconocido"
+            override val checking = "Comprobando..."
+            override val activityHistory = "HISTORIAL DE ACTIVIDAD"
+            override val liveTerminal = "TERMINAL DE EVENTOS EN VIVO"
+            override val clear = "Limpiar"
+            override val copy = "Copiar"
+            override val addPc = "Añadir Nuevo PC"
+            override val editPc = "Editar PC"
+            override val deletePc = "Eliminar PC"
+            override val pcName = "Nombre del PC"
+            override val macAddress = "Dirección MAC"
+            override val ipAddress = "Dirección IP Local"
+            override val broadcastIp = "IP de Broadcast"
+            override val checkPort = "Puerto de Verificación (0 = Auto)"
+            override val wolPort = "Puerto WoL (Por defecto: 9)"
+            override val language = "Idioma de la App"
+            override val colorTheme = "Tema de Colores"
+            override val testMagicPacket = "Probar Magic Packet Local"
+            override val statusTiming = "Intervalo de Verificación"
+            override val brokerConfig = "Configuración del Broker MQTT"
+            override val save = "Guardar"
+            override val cancel = "Cancelar"
+            override val close = "Cerrar"
+            override val serviceActive = "2º Plano: Activo (24/7)"
+            override val serviceStopped = "Servicio Detenido"
+            override val slaveBattery = "Estado del Slave"
+            override val moreOptions = "Más Opciones"
+            override val scanNetwork = "Escanear Red"
+            override val stats = "Estadísticas de Arranque"
+            override val bootTime = "Tiempo de Arranque"
+            override val totalWakes = "Total de Envíos"
+            override val successRate = "Tasa de Éxito"
+            override val lastSeen = "Visto por última vez"
+            override val defaultPc = "PC Principal"
+            override val setDefault = "Definir como Principal"
+            override val noPcsMaster = "No hay equipos registrados en Master"
+            override val noPcsSlave = "No hay equipos configurados en Slave"
+            override val selectPcToWake = "Selecciona el PC deseado y pulsa el botón para enviar el Magic Packet."
+            override val mqttConnected = "MQTT Conectado"
+            override val mqttConnecting = "Conectando al Broker..."
+            override val mqttDisconnected = "MQTT Desconectado"
+            override val mqttError = "Error de conexión MQTT"
+            override val checkNow = "Comprobar Ahora"
+            override val manualMode = "Solo Manual"
+            override val seconds = "segundos"
+            override val notificationsOnStatusChange = "Notificar al cambiar de estado"
+            override val quickActions = "Acciones Rápidas"
+            override val switchRole = "Cambiar Rol (Master / Slave)"
+            override val fullScreen = "Pantalla Completa (Ocultar Barra)"
+            override val backgroundSupport = "Optimización en Segundo Plano"
+            override val backgroundGuide = "Inicio Automático"
+            override val openBatteryOpt = "Permitir 2º Plano"
+            override val confirmDelete = "Confirmar Eliminación"
+            override val confirmDeletePcMsg = "¿Seguro que deseas eliminar este equipo?"
+            override val confirmDeleteScheduleMsg = "¿Seguro que deseas eliminar este horario?"
+            override val delete = "Eliminar"
+            override val edit = "Editar"
+            override val viewAllLogs = "Ver Todos"
+            override val logsTitle = "Registro de Eventos"
+            override val filterAll = "Todos"
+            override val noLogsYet = "Aún no hay actividad registrada."
+            override val slaveStation = "ESTACIÓN SLAVE"
+            override val slaveOnline = "En línea"
+            override val slaveOffline = "Offline"
+            override val slaveWaiting = "Esperando"
+            override val pingSlave = "Ping Slave"
+            override val verify = "Comprobar"
+            override val verifyAll = "Comprobar Todos"
+            override val shortcut = "Atajo"
+            override val history = "Historial"
+            override val securitySection = "SEGURIDAD Y MULTI-SLAVE"
+            override val sharedSecretLabel = "Secreto Compartido HMAC (Opcional)"
+            override val deviceLabelTitle = "Nombre de este Dispositivo Slave (ej: Casa)"
+            override val requireDeepLinkToken = "Exigir Token en Deep Links"
+            override val backupSection = "COPIA Y RESTAURACIÓN"
+            override val exportBackup = "Copiar Backup JSON"
+            override val importBackup = "Restaurar Backup"
+            override val remotePowerSection = "Control Remoto de Energía (Opcional)"
+            override val shutdown = "Apagar"
+            override val reboot = "Reiniciar"
+            override val sleep = "Suspender"
+            override val exactAlarmWarning = "Activa el permiso de Alarmas Exactas para que los horarios se disparen a tiempo en modo Doze."
+            override val allowExactAlarms = "Permitir Alarmas Exactas"
+            override val arpRestrictedNotice = "Aviso: Android 10+ restringe la lectura automática de direcciones MAC. Selecciona la IP detectada e introduce la MAC manualmente."
+            override val displayAndOrientation = "PANTALLA Y ORIENTACIÓN"
+            override val backgroundServiceSection = "SERVICIO EN 2º PLANO"
+            override val statusOnlineOfflineSection = "ESTADO ONLINE / OFFLINE"
+            override val deviceRoleSection = "ROL DEL DISPOSITIVO"
+            override val confirmPowerActionMsg = "¿Enviar comando remoto a este equipo?"
+            override val confirmRoleMaster = "Confirmar e Iniciar como MASTER"
+            override val confirmRoleSlave = "Confirmar e Iniciar como SLAVE"
+            override val selectOptionAbove = "Selecciona una opción arriba"
+            override val noPcSelected = "Ningún PC configurado"
+            override val includeCredentials = "Incluir credenciales MQTT (usuario/contraseña)"
+            override val includeFullSlavePcs = "Incluir configuración completa de PCs (MAC/IP)"
+            override val timeoutLabel = "Timeout por sondeo:"
+            override val targetSlaveLabel = "Slave de Destino (Opcional)"
+            override val anySlave = "Cualquier Slave"
+            // Status badges & common labels
+            override val uncertain = "Desconocido"
+            override val checkingUpper = "COMPROBANDO"
+            override val onlineUpper = "EN LÍNEA"
+            override val offlineUpper = "DESCONECTADO"
+            override val uncertainUpper = "DESCONOCIDO"
+            override val logsCopiedToast = "¡Logs copiados al portapapeles!"
+            override val add = "Añadir"
+            override val newLabel = "Nuevo"
+            override val toggleSwitch = "Cambiar"
+            override val fullScreenActive = "Pantalla Completa (Activa)"
+            override val screenOnShort = "Pantalla: ON"
+            override val screenAutoShort = "Pantalla: Auto"
+            override val fullScreenShort = "Pant. Completa"
+            override val fullScreenOnShort = "Pant.: Full"
+            // SettingsDialog
+            override val keepScreenOnSubtitle = "Evita que el móvil se bloquee o suspenda"
+            override val fullScreenSubtitle = "Oculta la barra superior para pantalla completa"
+            override val orientationAutoSensor = "Auto (Sensor)"
+            override val slaveBgTitle = "Slave en 2º Plano (24/7)"
+            override val slaveBgActiveDesc = "Activo: escucha órdenes WoL y enciende la pantalla"
+            override val slaveBgStoppedDesc = "Desactivado: servicio detenido"
+            override val masterBgTitle = "Master en 2º Plano (Push)"
+            override val masterBgActiveDesc = "Activo: sigue recibiendo estados de PCs (sin polling)"
+            override val masterBgStoppedDesc = "Desactivado: desconecta MQTT al salir de la app"
+            override val continuousBgTitle = "Ejecución Continua en 2º Plano"
+            override val continuousBgAllowedDesc = "El sistema operativo confirmó que la app puede ejecutarse continuamente sin restricciones."
+            override val continuousBgPromptDesc = "Para escuchar órdenes WoL 24/7 sin que el sistema suspenda la app:"
+            override val continuousBgConfirmedBadge = "Ejecución Confirmada (Activa)"
+            override val autoCheckTitle = "Verificación Automática"
+            override val autoCheckDesc = "El Slave sondea los PCs y envía el estado al Master"
+            override val checkIntervalLabel = "Intervalo entre verificaciones:"
+            override val notifyStatusTitle = "Notificar Cambio de Estado"
+            override val notifyStatusDesc = "Avisa cuando un PC se enciende o apaga en la red"
+            override val currentModePrefix = "Modo Actual:"
+            override val masterModeBrief = "Envía órdenes por nombre de PC"
+            override val slaveModeBrief = "Asocia nombre a MAC y envía WoL"
+            override val quickPresetsLabel = "Ajustes Rápidos:"
+            override val brokerHostLabel = "Servidor / Host MQTT"
+            override val brokerHostPlaceholder = "ej: broker.emqx.io o 192.168.1.100"
+            override val portLabel = "Puerto"
+            override val generateNewIdDesc = "Generar Nuevo ID"
+            override val usernameOptionalLabel = "Usuario (Opcional)"
+            override val passwordOptionalLabel = "Contraseña (Opcional)"
+            override val useSslTitle = "Usar Conexión Segura SSL/TLS"
+            override val useSslSubtitle = "Normalmente puerto 8883"
+            override val topicDistributionHeader = "DISTRIBUCIÓN DE TÓPICOS"
+            override val modeSlaveLabel = "MODO SLAVE"
+            override val modeMasterLabel = "MODO MASTER"
+            override val topicDistributionSlaveDesc = "• Tópico de Comando: Escucha órdenes del Master\n• Tópico de Estado: Publica ACKs y cambios de estado"
+            override val topicDistributionMasterDesc = "• Tópico de Comando: Publica órdenes al Slave\n• Tópico de Estado: Escucha ACKs y cambios de estado"
+            override val cmdTopicSlaveLabel = "Tópico de Comando (Escucha: Master ➔ Slave)"
+            override val cmdTopicMasterLabel = "Tópico de Comando (Envío: Master ➔ Slave)"
+            override val statusTopicSlaveLabel = "Tópico de Estado (Envío: Slave ➔ Master)"
+            override val statusTopicMasterLabel = "Tópico de Estado (Escucha: Slave ➔ Master)"
+            override val sharedSecretPlaceholder = "Vacío = sin firma HMAC"
+            override val generateSecretDesc = "Generar secreto"
+            override val deviceLabelPlaceholder = "ej: Casa, Oficina"
+            override val deepLinkProtectDesc = "Protege enlaces wol://wake?pcName=...&token=..."
+            override val tokenCopiedToast = "¡Token copiado!"
+            override val backupCopiedToast = "¡Backup JSON copiado al portapapeles!"
+            override val backupPasteLabel = "JSON de backup para restaurar"
+            override val errorPrefix = "Error"
+            override val testingBrokerPrefix = "Probando conexión a"
+            override val testBrokerOk = "OK: ¡Conexión exitosa al broker MQTT!"
+            override val testBrokerFailed = "Error al conectar al broker"
+            override val testingEllipsis = "Probando..."
+            override val testBrokerButton = "Probar Broker"
+            // SlaveScreen
+            override val slavePcsSection = "EQUIPOS EN SLAVE"
+            override val slavePcsShortSection = "PCS EN SLAVE"
+            override val scanShort = "Escanear"
+            override val noPcsSlaveHint = "Añade un PC con el mismo nombre configurado en Master."
+            override val registerPcOnSlave = "Añadir PC en Slave"
+            override val addPcShort = "Añadir PC"
+            override val slaveMqttChannel = "CANAL MQTT SLAVE"
+            override val cmdTopicListenLabel = "Tópico de Órdenes (Escucha):"
+            override val statusTopicAckLabel = "Tópico de Estado / ACK:"
+            override val bgActiveShort = "2º Plano Activo"
+            override val stoppedShort = "Detenido"
+            override val testWolAllPcs = "Probar WoL en Todos los PCs"
+            override val slaveConsoleTitle = "CONSOLA DEL SLAVE"
+            override val pcCheckStatusPrefix = "Comprobación de estado:"
+            override val everyPrefix = "Cada"
+            override val sendsUpdatesToMasterSuffix = "(envía cambios al Master)"
+            override val wifiConnectedTitle = "Red Wi-Fi Local Conectada"
+            override val wifiDisconnectedWarning = "Aviso: Sin Conexión Wi-Fi"
+            override val refreshWifiDesc = "Actualizar Wi-Fi"
+            override val phoneLocalIpLabel = "IP Local del Móvil:"
+            override val wolEventsTitle = "MENSAJES Y EVENTOS WOL"
+            override val slaveChannelStatusTitle = "ESTADO DEL CANAL SLAVE"
+            override val waitingMasterCommands = "Esperando órdenes WoL o comprobaciones del Master..."
+            override val probeIpLabel = "IP Local de Sondeo:"
+            override val autoOpenOnWakePrefix = "Auto-abrir al encender:"
+            override val selectedForVolumePrefix = "Seleccionado para"
+            override val tapToIncludeVolumePrefix = "Toca para incluir en atajo"
+            override val screenOffTag = "(Pantalla Apagada)"
+            override val probeIpButton = "Sondear IP"
+            override val firingEllipsis = "Enviando..."
+            override val testWolButton = "Probar WoL"
+            override val waitingMqttOrders = "Esperando órdenes MQTT del Master..."
+            override val copyLogsDesc = "Copiar logs"
+            override val clearLogsDesc = "Limpiar logs"
+            // MasterScreen
+            override val pingSentToast = "Ping enviado al Slave..."
+            override val wakeAllSentToast = "¡Orden de Wake enviada a todos los PCs!"
+            override val devicesSection = "DISPOSITIVOS"
+            override val devicesListSection = "LISTA DE DISPOSITIVOS"
+            override val noPcsMasterShortHint = "No hay equipos. Toca '+' para añadir uno."
+            override val noPcsMasterTitle = "No Hay Equipos Registrados"
+            override val noPcsMasterHint = "Toca '+' arriba para añadir el equipo que despertará el Slave."
+            override val noPcsHeroHint = "Ningún equipo configurado aún. Añade tu PC para enviar Wake-on-LAN vía MQTT."
+            override val addComputerButton = "Añadir Equipo"
+            override val waitingEvents = "Esperando eventos..."
+            override val wakeCommandPrefix = "WAKE:"
+            override val bootShortPrefix = "Boot:"
+            override val viewHistoryShort = "Ver historial"
+            override val slaveWarningTitle = "Aviso del Slave"
+            override val realtimeResponseTitle = "Respuesta en Tiempo Real"
+            override val checkingRealStatus = "Comprobando estado real..."
+            override val offlineOnLan = "Desconectado en red local"
+            override val tapToSelect = "Toca para seleccionar"
+            override val createShortcutDesc = "Crear Atajo"
+            override val wakeShort = "Wake"
+            // VolumeShortcutCard
+            override val volumeShortcutTitle = "Atajo Botón de Volumen"
+            override val volumeShortcutSubtitle = "Solo pantalla apagada y bloqueada • Abre app"
+            override val triggerKeyLabel = "Tecla de disparo:"
+            override val volumeUp = "Volumen +"
+            override val volumeDown = "Volumen -"
+            override val volumeBoth = "Volumen + o -"
+            override val selectedDevicesLabel = "Dispositivo(s) seleccionado(s):"
+            override val ofConnector = "de"
+            override val addOnePcOnSlaveHint = "Añade al menos 1 PC en Slave para seleccionarlo aquí."
+            override val selectAtLeastOneDeviceHint = "Selecciona al menos un dispositivo para despertar."
+            override val slaveServiceStoppedForVol = "Servicio Slave detenido (necesario con pantalla apagada)"
+            override val startButton = "Iniciar"
+            override val screenOffVolActive = "Detección de volumen con pantalla apagada activa"
+            override val fullScreenIntentNotice = "Permite 'Notificaciones en pantalla completa' para abrir la app automáticamente sobre el bloqueo."
+            override val allowOpenLockScreenBtn = "Permitir Abrir en Bloqueo"
+            override val accessibilityActiveNotice = "Servicio de Teclas (Accesibilidad) activo"
+            override val accessibilityOptionalNotice = "Opcional: Activa 'MQTT WoL — Atajo Volumen' en Accesibilidad para respuesta instantánea sobre el bloqueo."
+            override val enableAccessibilityBtn = "Activar Accesibilidad"
+            override val testWolSelectedPcsPrefix = "Probar WoL en"
+            override val testWolSelectedPcsSuffix = "PC(s) seleccionados"
+            // InitRoleScreen
+            override val architectureTitle = "Cómo funciona la arquitectura"
+            override val homeWifiSub = "Wi-Fi Casa"
+            override val targetPcLabel = "PC Destino"
+            override val changeRoleNote = "Nota: Puedes cambiar el rol en Ajustes en cualquier momento."
+            override val masterFeature1 = "No necesita MAC ni IP (solo Nombre del PC)"
+            override val masterFeature2 = "Encendido en 1 toque por nombre"
+            override val masterFeature3 = "Perfiles para múltiples equipos"
+            override val masterFeature4 = "Confirmación (ACK) del Slave en tiempo real"
+            override val slaveFeature1 = "Mapea múltiples PCs (Nombre ➔ MAC / IP / Puerto)"
+            override val slaveFeature2 = "Servicio continuo en 2º plano (Foreground Service)"
+            override val slaveFeature3 = "Protección WakeLock y WifiLock"
+            override val slaveFeature4 = "Prueba directa de Magic Packet en red local"
+            // AddEditMasterPcDialog & AddEditSlavePcDialog & AppSelectorDialog
+            override val masterPcInfoNote = "En Master solo necesitas el Nombre del PC. ¡Sin MAC ni IP! El Slave recibe este nombre y envía el Magic Packet."
+            override val masterPcNamePlaceholder = "ej: PC Gaming, Servidor Casa, Salón"
+            override val mustMatchSlaveName = "Este nombre debe coincidir con el configurado en Slave."
+            override val defaultPcSubtitle = "Aparece seleccionado en el botón principal"
+            override val enterPcNameError = "Por favor, introduce el nombre del equipo."
+            override val configurePcSlaveTitle = "Configurar PC en Slave"
+            override val editPcSlaveTitle = "Editar PC en Slave"
+            override val slavePcInfoNote = "El nombre debe coincidir con el de Master. La IP local la usa el Slave para comprobar si el PC está encendido o apagado."
+            override val exactPcNameLabel = "Nombre del Equipo (exacto)"
+            override val slavePcNamePlaceholder = "ej: PC Gaming, Servidor Casa"
+            override val nicMacAddressLabel = "Dirección MAC de la Tarjeta de Red"
+            override val macHexHint = "12 dígitos hexadecimales para el Magic Packet"
+            override val formatMacBtn = "Formatear MAC"
+            override val exampleBtn = "Ejemplo"
+            override val localPcIpLabel = "IP Local del PC (estado Online/Offline)"
+            override val localPcIpHint = "IP local para que el Slave compruebe el estado real del PC"
+            override val wolBroadcastLabel = "IP Broadcast (WoL)"
+            override val wolPortShortLabel = "Puerto WoL"
+            override val remotePowerDesc = "URL base del agente local (POST /shutdown, /reboot, /sleep). Deja vacío si no se usa."
+            override val remotePowerUrlLabel = "URL Base (ej: http://192.168.1.100:8085)"
+            override val bearerTokenOptionalLabel = "Bearer Token (Opcional)"
+            override val autoLaunchTitle = "Acción al Encender (Auto-abrir App)"
+            override val autoLaunchDesc = "Si este PC recibe un Magic Packet y pasa de apagado a encendido, el Slave abre automáticamente la app elegida."
+            override val noneNoLaunch = "Ninguna (no abrir nada)"
+            override val chooseAppBtn = "Elegir App"
+            override val changeBtn = "Cambiar"
+            override val removeAppDesc = "Quitar app"
+            override val invalidMacError = "Dirección MAC inválida. Formato esperado: AA:BB:CC:DD:EE:FF"
+            override val saveOnSlaveBtn = "Guardar en Slave"
+            override val chooseAppTitle = "Elegir Aplicación"
+            override val searchInstalledAppPlaceholder = "Buscar app instalada..."
+            override val noneNoLaunchDesc = "Solo envía WoL y supervisa el estado"
+            override val noOtherAppsFound = "No se detectaron otras apps en el dispositivo"
+            override val noAppsMatchPrefix = "Ninguna app coincide con"
+            // ScheduleDialog & WakeSchedule
+            override val scheduleDialogTitle = "Programación de Encendido"
+            override val scheduleDialogSubtitle = "Enciende tu equipo automáticamente a horas específicas (ej: días laborables a las 08:30)."
+            override val newScheduleTitle = "Nuevo Horario"
+            override val selectPcLabel = "Selecciona el PC:"
+            override val pcNameSameAsSlaveLabel = "Nombre del PC (igual que en Slave)"
+            override val pcNameExamplePlaceholder = "ej: PC Principal"
+            override val timeLabel = "Hora:"
+            override val repeatLabel = "Repetición:"
+            override val saveScheduleBtn = "Guardar Horario"
+            override val activeSchedulesTitle = "Horarios Activos"
+            override val enterPcNameScheduleToast = "Indica el nombre del PC para programar."
+            override val scheduleSavedToastPrefix = "Horario guardado para"
+            override val scheduleOnce = "Una vez"
+            override val scheduleEveryDay = "Todos los días"
+            override val scheduleWeekdays = "Laborables (Lun-Vie)"
+            override val scheduleWeekends = "Fines de semana (Sáb-Dom)"
+            override val daySun = "Dom"
+            override val dayMon = "Lun"
+            override val dayTue = "Mar"
+            override val dayWed = "Mié"
+            override val dayThu = "Jue"
+            override val dayFri = "Vie"
+            override val daySat = "Sáb"
+            // QrSyncDialog
+            override val qrSyncTitle = "Sincronización QR"
+            override val qrTabGenerate = "Generar QR (Exportar)"
+            override val qrTabScanPaste = "Escanear QR / Pegar"
+            override val qrExportDesc = "Apunta la cámara del otro dispositivo para sincronizar el broker MQTT y los nombres de los PCs."
+            override val pcsIncludedLabel = "PCs incluidos:"
+            override val copyTextCodeBtn = "Copiar Código Texto"
+            override val codeCopiedToast = "¡Código copiado al portapapeles!"
+            override val pointCameraToQr = "Apunta la cámara al código QR mostrado en el otro móvil"
+            override val cameraPermissionNeeded = "Se necesita permiso de cámara para escanear el código QR directamente."
+            override val allowCameraBtn = "Permitir Cámara"
+            override val orPasteSyncCode = "O pegar código de sincronización:"
+            override val copiedJsonCodeLabel = "Código JSON copiado"
+            override val pasteDesc = "Pegar"
+            override val pasteBeforeImportToast = "Pega el código antes de importar"
+            override val importConfigBtn = "Importar Configuración"
+            override val qrNoPcsToast = "¡El código escaneado no incluye PCs!"
+            override val qrSyncSuccessPrefix = "¡Sincronizado con éxito!"
+            override val qrSyncSuccessSuffix = "PCs importados."
+            override val qrInvalidFormatPrefix = "Formato QR inválido:"
+            // NetworkScannerDialog
+            override val networkScannerTitle = "Escaneo de Red (ARP)"
+            override val networkScannerDesc = "Detecta automáticamente equipos en la misma red Wi-Fi para rellenar MAC e IP sin escribir."
+            override val scanningSubnet = "Escaneando subred local..."
+            override val devicesFoundSuffix = "dispositivos encontrados en la red"
+            override val rescanBtn = "Reescanear"
+            override val noDevicesDetected = "No se detectaron dispositivos en la subred."
+            override val deviceIpPrefix = "Dispositivo IP"
+            override val waitingArp = "Esperando ARP"
+            override val alreadyConfiguredDesc = "Ya configurado"
+            override val addedLabel = "Añadido"
+            override val useBtn = "Usar"
+            override val scanErrorPrefix = "Error en escaneo:"
+            // PcStatsDialog
+            override val pcStatsTitle = "Estadísticas del PC"
+            override val onlineFullUpper = "EN LÍNEA (ONLINE)"
+            override val notMeasuredYet = "Aún no medido"
+            override val latencyLabel = "Latencia / Tiempo de Respuesta"
+            override val unavailable = "No disponible"
+            override val wolSuccessRateLabel = "Tasa de Éxito Wake-on-LAN"
+            override val requestsSuffix = "solicitudes"
+            override val zeroWakes = "0 envíos"
+            override val lastSeenOnlineLabel = "Visto en Línea por Última Vez"
+            override val neverSeenOnline = "Nunca visto en línea"
+            override val lastWakeSentLabel = "Último Wake Enviado"
+            override val neverSent = "Nunca enviado"
+            // WolGuideDialog
+            override val guideTitle = "Guía Wake-on-LAN"
+            override val guideIntro = "Para encender tu ordenador mediante Magic Packets necesitas estas configuraciones:"
+            override val guideStep1Title = "BIOS / UEFI de la Placa Base"
+            override val guideStep1Body = "• Reinicia el PC y entra en la BIOS (DEL o F2).\n• Busca: 'Power Management', 'APM Configuration' o 'Advanced'.\n• Activa: 'Wake on LAN', 'Power On by PCIe/PCI' o 'PME Event Wake'.\n• Activa estados S3/S4/S5 y desactiva 'EuP / ErP Ready' para mantener la red con energía al apagar."
+            override val guideStep2Title = "Configuración de Windows"
+            override val guideStep2Body = "• Abre el 'Administrador de Dispositivos' -> Adaptadores de Red -> Ethernet -> Propiedades.\n• Pestaña 'Administración de energía': marca 'Permitir que este dispositivo reactive el equipo' y 'Permitir solo un paquete mágico'.\n• Pestaña 'Opciones avanzadas': activa 'Wake on Magic Packet' y 'Shutdown Wake-On-Lan'.\n• IMPORTANTE: Desactiva 'Inicio rápido' (Fast Startup) en Opciones de Energía de Windows."
+            override val guideStep3Title = "Red Local y Wi-Fi"
+            override val guideStep3Body = "• Conecta el PC destino por cable Ethernet al router para mayor fiabilidad.\n• El móvil SLAVE debe estar en la misma red Wi-Fi local.\n• El móvil MASTER puede estar en cualquier lugar con Internet (4G, 5G, Wi-Fi externo)."
+            override val guideStep4Title = "Master vs Slave: Cómo Funciona el Nombre"
+            override val guideStep4Body = "• En MASTER: añade solo el Nombre del PC (ej: 'PC Gaming'). Sin MAC ni IP.\n• En SLAVE: añade el mismo Nombre ('PC Gaming') junto con su dirección MAC e IP de Broadcast.\n• Al pulsar 'Wake' en Master, se envía el nombre por MQTT. El Slave lo encuentra y lanza el Magic Packet."
+            override val guideTip = "Consejo: Prueba primero el botón 'Probar WoL' en Slave para verificar que el PC despierta en red local antes de usar MQTT."
+            // Widget, Quick Tile & Notifications
+            override val widgetConfigTitle = "Configurar Widget WoL"
+            override val widgetConfigSubtitle = "Elige qué equipo debe despertar este widget:"
+            override val widgetDefaultAutoTitle = "PC Principal (Automático)"
+            override val widgetDefaultAutoDesc = "Sigue siempre el PC marcado como principal en la app"
+            override val widgetNoPcTitle = "Sin PC"
+            override val widgetOpenAppToConfigure = "Abre la app para configurar"
+            override val widgetTapToWake = "Toca el botón para despertar"
+            override val widgetLastBootPrefix = "Último boot:"
+            override val widgetCheckingStatus = "Comprobando estado..."
+            override val widgetSendingWakePrefix = "Enviando Wake a"
+            override val tileSending = "Enviando..."
+            override val tileNoPc = "Sin PC"
+            override val tileSent = "¡Enviado!"
+            override val tileMqttFailed = "Error MQTT"
+            override val tileWolError = "Error WoL"
+            override val tileConfigure = "Configurar"
+            override val notifPcOnlineTitleSuffix = "¡está EN LÍNEA!"
+            override val notifPcOfflineTitleSuffix = "se ha APAGADO"
+            override val notifPcOnlineBody = "El equipo respondió correctamente en la red local."
+            override val notifPcOfflineBody = "El equipo dejó de responder en la red."
+            override val notifTapToOpenPrefix = "Toca para abrir"
+        }
+
+        val FR: AppStrings = object : AppStrings {
+            override val appName = "MQTT WoL"
+            override val masterRole = "MASTER"
+            override val slaveRole = "SLAVE"
+            override val roleSelection = "Configuration Initiale"
+            override val roleDescription = "Choisissez le rôle de cet appareil sur votre réseau WoL :"
+            override val chooseMasterDesc = "Appareil de contrôle : envoie des ordres à distance et suit l'état des PC."
+            override val chooseSlaveDesc = "Appareil émetteur : reste sur le réseau local, reçoit les ordres MQTT et envoie les Magic Packets."
+            override val masterModeTitle = "Tableau Master"
+            override val slaveModeTitle = "Service Slave"
+            override val settings = "Paramètres"
+            override val schedules = "Planifications"
+            override val qrSync = "Synchro QR"
+            override val guide = "Guide d'aide"
+            override val screenAlwaysOn = "Écran toujours allumé"
+            override val screenAlwaysOnActive = "Écran allumé : Actif"
+            override val screenOrientation = "Orientation de l'écran"
+            override val orientationAuto = "Automatique"
+            override val orientationPortrait = "Portrait"
+            override val orientationLandscape = "Paysage"
+            override val wakePc = "ALLUMER LE PC"
+            override val wakeAll = "Tout réveiller"
+            override val sendOrder = "Envoyer l'ordre WoL"
+            override val waking = "ENVOI EN COURS..."
+            override val online = "En ligne"
+            override val offline = "Hors ligne"
+            override val unknown = "Inconnu"
+            override val checking = "Vérification..."
+            override val activityHistory = "HISTORIQUE D'ACTIVITÉ"
+            override val liveTerminal = "TERMINAL D'ÉVÉNEMENTS EN DIRECT"
+            override val clear = "Effacer"
+            override val copy = "Copier"
+            override val addPc = "Ajouter un PC"
+            override val editPc = "Modifier le PC"
+            override val deletePc = "Supprimer le PC"
+            override val pcName = "Nom du PC"
+            override val macAddress = "Adresse MAC"
+            override val ipAddress = "Adresse IP locale"
+            override val broadcastIp = "IP de broadcast"
+            override val checkPort = "Port de vérification (0 = Auto)"
+            override val wolPort = "Port WoL (Défaut : 9)"
+            override val language = "Langue de l'application"
+            override val colorTheme = "Thème de couleurs"
+            override val testMagicPacket = "Tester le Magic Packet local"
+            override val statusTiming = "Fréquence de vérification"
+            override val brokerConfig = "Configuration du Broker MQTT"
+            override val save = "Enregistrer"
+            override val cancel = "Annuler"
+            override val close = "Fermer"
+            override val serviceActive = "Arrière-plan : Actif (24/7)"
+            override val serviceStopped = "Service arrêté"
+            override val slaveBattery = "État du Slave"
+            override val moreOptions = "Plus d'options"
+            override val scanNetwork = "Scanner le réseau"
+            override val stats = "Statistiques de démarrage"
+            override val bootTime = "Temps de démarrage"
+            override val totalWakes = "Total des réveils"
+            override val successRate = "Taux de réussite"
+            override val lastSeen = "Vu pour la dernière fois"
+            override val defaultPc = "PC principal"
+            override val setDefault = "Définir par défaut"
+            override val noPcsMaster = "Aucun PC enregistré sur Master"
+            override val noPcsSlave = "Aucun PC configuré sur Slave"
+            override val selectPcToWake = "Sélectionnez le PC cible et appuyez pour envoyer le Magic Packet."
+            override val mqttConnected = "MQTT connecté"
+            override val mqttConnecting = "Connexion au Broker..."
+            override val mqttDisconnected = "MQTT déconnecté"
+            override val mqttError = "Erreur de connexion MQTT"
+            override val checkNow = "Vérifier"
+            override val manualMode = "Manuel uniquement"
+            override val seconds = "secondes"
+            override val notificationsOnStatusChange = "Notifier lors d'un changement d'état"
+            override val quickActions = "Actions rapides"
+            override val switchRole = "Changer de rôle (Master / Slave)"
+            override val fullScreen = "Plein écran (masquer la barre)"
+            override val backgroundSupport = "Optimisation en arrière-plan"
+            override val backgroundGuide = "Démarrage auto"
+            override val openBatteryOpt = "Autoriser arrière-plan"
+            override val confirmDelete = "Confirmer la suppression"
+            override val confirmDeletePcMsg = "Voulez-vous vraiment supprimer cet ordinateur ?"
+            override val confirmDeleteScheduleMsg = "Voulez-vous vraiment supprimer cette planification ?"
+            override val delete = "Supprimer"
+            override val edit = "Modifier"
+            override val viewAllLogs = "Tout voir"
+            override val logsTitle = "Journal d'événements"
+            override val filterAll = "Tous"
+            override val noLogsYet = "Aucune activité enregistrée."
+            override val slaveStation = "STATION SLAVE"
+            override val slaveOnline = "En ligne"
+            override val slaveOffline = "Hors ligne"
+            override val slaveWaiting = "En attente"
+            override val pingSlave = "Ping Slave"
+            override val verify = "Vérifier"
+            override val verifyAll = "Tout vérifier"
+            override val shortcut = "Raccourci"
+            override val history = "Historique"
+            override val securitySection = "SÉCURITÉ & MULTI-SLAVE"
+            override val sharedSecretLabel = "Secret partagé HMAC (Optionnel)"
+            override val deviceLabelTitle = "Nom de ce Slave (ex : Maison)"
+            override val requireDeepLinkToken = "Exiger un token sur les Deep Links"
+            override val backupSection = "SAUVEGARDE & RESTAURATION"
+            override val exportBackup = "Copier la sauvegarde JSON"
+            override val importBackup = "Restaurer la sauvegarde"
+            override val remotePowerSection = "Contrôle d'alimentation à distance (Optionnel)"
+            override val shutdown = "Éteindre"
+            override val reboot = "Redémarrer"
+            override val sleep = "Veille"
+            override val exactAlarmWarning = "Activez les alarmes exactes pour que les planifications se déclenchent à l'heure précise."
+            override val allowExactAlarms = "Autoriser alarmes exactes"
+            override val arpRestrictedNotice = "Avis : Android 10+ limite la lecture automatique des adresses MAC. Choisissez une IP et saisissez la MAC manuellement."
+            override val displayAndOrientation = "ÉCRAN & ORIENTATION"
+            override val backgroundServiceSection = "SERVICE EN ARRIÈRE-PLAN"
+            override val statusOnlineOfflineSection = "ÉTAT EN LIGNE / HORS LIGNE"
+            override val deviceRoleSection = "RÔLE DE L'APPAREIL"
+            override val confirmPowerActionMsg = "Envoyer cette commande à distance à cet ordinateur ?"
+            override val confirmRoleMaster = "Confirmer et démarrer en MASTER"
+            override val confirmRoleSlave = "Confirmer et démarrer en SLAVE"
+            override val selectOptionAbove = "Sélectionnez une option ci-dessus"
+            override val noPcSelected = "Aucun PC configuré"
+            override val includeCredentials = "Inclure les identifiants MQTT (utilisateur/mot de passe)"
+            override val includeFullSlavePcs = "Inclure la configuration complète des PC (MAC/IP)"
+            override val timeoutLabel = "Délai par sonde :"
+            override val targetSlaveLabel = "Slave cible (Optionnel)"
+            override val anySlave = "N'importe quel Slave"
+            // Status badges & common labels
+            override val uncertain = "Inconnu"
+            override val checkingUpper = "VÉRIFICATION"
+            override val onlineUpper = "EN LIGNE"
+            override val offlineUpper = "HORS LIGNE"
+            override val uncertainUpper = "INCONNU"
+            override val logsCopiedToast = "Journaux copiés dans le presse-papiers !"
+            override val add = "Ajouter"
+            override val newLabel = "Nouveau"
+            override val toggleSwitch = "Basculer"
+            override val fullScreenActive = "Plein écran (Actif)"
+            override val screenOnShort = "Écran : ON"
+            override val screenAutoShort = "Écran : Auto"
+            override val fullScreenShort = "Plein écran"
+            override val fullScreenOnShort = "Écran : Plein"
+            // SettingsDialog
+            override val keepScreenOnSubtitle = "Empêche le téléphone de se verrouiller"
+            override val fullScreenSubtitle = "Masque la barre d'état supérieure"
+            override val orientationAutoSensor = "Auto (Capteur)"
+            override val slaveBgTitle = "Slave en arrière-plan (24/7)"
+            override val slaveBgActiveDesc = "Actif : écoute les ordres WoL et réveille l'écran"
+            override val slaveBgStoppedDesc = "Désactivé : service arrêté"
+            override val masterBgTitle = "Master en arrière-plan (Push)"
+            override val masterBgActiveDesc = "Actif : continue de recevoir l'état des PC"
+            override val masterBgStoppedDesc = "Désactivé : coupe MQTT en quittant l'app"
+            override val continuousBgTitle = "Exécution continue en arrière-plan"
+            override val continuousBgAllowedDesc = "Le système confirme que l'application peut tourner en continu sans restrictions."
+            override val continuousBgPromptDesc = "Pour écouter les ordres WoL 24/7 sans interruption :"
+            override val continuousBgConfirmedBadge = "Exécution confirmée (Active)"
+            override val autoCheckTitle = "Vérification automatique"
+            override val autoCheckDesc = "Le Slave sonde les PC et transmet l'état au Master"
+            override val checkIntervalLabel = "Intervalle de vérification :"
+            override val notifyStatusTitle = "Notifier les changements d'état"
+            override val notifyStatusDesc = "Alerte quand un PC s'allume ou s'éteint"
+            override val currentModePrefix = "Mode actuel :"
+            override val masterModeBrief = "Envoie des ordres par nom de PC"
+            override val slaveModeBrief = "Associe le nom à la MAC et envoie le WoL"
+            override val quickPresetsLabel = "Préréglages rapides :"
+            override val brokerHostLabel = "Serveur / Hôte MQTT"
+            override val brokerHostPlaceholder = "ex : broker.emqx.io ou 192.168.1.100"
+            override val portLabel = "Port"
+            override val generateNewIdDesc = "Générer un nouvel ID"
+            override val usernameOptionalLabel = "Utilisateur (Optionnel)"
+            override val passwordOptionalLabel = "Mot de passe (Optionnel)"
+            override val useSslTitle = "Connexion sécurisée SSL/TLS"
+            override val useSslSubtitle = "Généralement port 8883"
+            override val topicDistributionHeader = "RÉPARTITION DES TOPICS"
+            override val modeSlaveLabel = "MODE SLAVE"
+            override val modeMasterLabel = "MODE MASTER"
+            override val topicDistributionSlaveDesc = "• Topic de commande : écoute les ordres du Master\n• Topic d'état : publie les ACK et changements"
+            override val topicDistributionMasterDesc = "• Topic de commande : publie les ordres au Slave\n• Topic d'état : écoute les ACK et changements"
+            override val cmdTopicSlaveLabel = "Topic de commande (Écoute : Master ➔ Slave)"
+            override val cmdTopicMasterLabel = "Topic de commande (Envoi : Master ➔ Slave)"
+            override val statusTopicSlaveLabel = "Topic d'état (Envoi : Slave ➔ Master)"
+            override val statusTopicMasterLabel = "Topic d'état (Écoute : Slave ➔ Master)"
+            override val sharedSecretPlaceholder = "Vide = pas de signature HMAC"
+            override val generateSecretDesc = "Générer un secret"
+            override val deviceLabelPlaceholder = "ex : Maison, Bureau"
+            override val deepLinkProtectDesc = "Protège les liens wol://wake?pcName=...&token=..."
+            override val tokenCopiedToast = "Token copié !"
+            override val backupCopiedToast = "Sauvegarde JSON copiée !"
+            override val backupPasteLabel = "JSON de sauvegarde à restaurer"
+            override val errorPrefix = "Erreur"
+            override val testingBrokerPrefix = "Test de connexion vers"
+            override val testBrokerOk = "OK : Connexion réussie au broker MQTT !"
+            override val testBrokerFailed = "Échec de connexion au broker"
+            override val testingEllipsis = "Test en cours..."
+            override val testBrokerButton = "Tester le Broker"
+            // SlaveScreen
+            override val slavePcsSection = "ORDINATEURS SUR SLAVE"
+            override val slavePcsShortSection = "PC SUR SLAVE"
+            override val scanShort = "Scanner"
+            override val noPcsSlaveHint = "Ajoutez un PC portant le même nom que sur Master."
+            override val registerPcOnSlave = "Ajouter un PC sur Slave"
+            override val addPcShort = "Ajouter PC"
+            override val slaveMqttChannel = "CANAL MQTT SLAVE"
+            override val cmdTopicListenLabel = "Topic d'ordres (Écoute) :"
+            override val statusTopicAckLabel = "Topic d'état / ACK :"
+            override val bgActiveShort = "Arrière-plan actif"
+            override val stoppedShort = "Arrêté"
+            override val testWolAllPcs = "Tester WoL sur tous les PC"
+            override val slaveConsoleTitle = "CONSOLE DU SLAVE"
+            override val pcCheckStatusPrefix = "Vérification d'état :"
+            override val everyPrefix = "Toutes les"
+            override val sendsUpdatesToMasterSuffix = "(notifie le Master)"
+            override val wifiConnectedTitle = "Réseau Wi-Fi local connecté"
+            override val wifiDisconnectedWarning = "Attention : pas de Wi-Fi"
+            override val refreshWifiDesc = "Actualiser Wi-Fi"
+            override val phoneLocalIpLabel = "IP locale du téléphone :"
+            override val wolEventsTitle = "MESSAGES & ÉVÉNEMENTS WOL"
+            override val slaveChannelStatusTitle = "ÉTAT DU CANAL SLAVE"
+            override val waitingMasterCommands = "En attente d'ordres WoL ou de vérifications du Master..."
+            override val probeIpLabel = "IP locale de sonde :"
+            override val autoOpenOnWakePrefix = "Ouverture auto au réveil :"
+            override val selectedForVolumePrefix = "Sélectionné pour"
+            override val tapToIncludeVolumePrefix = "Appuyez pour inclure dans le raccourci"
+            override val screenOffTag = "(Écran éteint)"
+            override val probeIpButton = "Tester IP"
+            override val firingEllipsis = "Envoi..."
+            override val testWolButton = "Tester WoL"
+            override val waitingMqttOrders = "En attente des ordres MQTT du Master..."
+            override val copyLogsDesc = "Copier les logs"
+            override val clearLogsDesc = "Effacer les logs"
+            // MasterScreen
+            override val pingSentToast = "Ping envoyé au Slave..."
+            override val wakeAllSentToast = "Ordre de réveil envoyé à tous les PC !"
+            override val devicesSection = "APPAREILS"
+            override val devicesListSection = "LISTE DES APPAREILS"
+            override val noPcsMasterShortHint = "Aucun ordinateur. Appuyez sur '+' pour ajouter."
+            override val noPcsMasterTitle = "Aucun ordinateur enregistré"
+            override val noPcsMasterHint = "Appuyez sur '+' ci-dessus pour ajouter un PC."
+            override val noPcsHeroHint = "Aucun PC configuré. Ajoutez votre PC pour envoyer des ordres WoL via MQTT."
+            override val addComputerButton = "Ajouter un ordinateur"
+            override val waitingEvents = "En attente d'événements..."
+            override val wakeCommandPrefix = "WAKE :"
+            override val bootShortPrefix = "Boot :"
+            override val viewHistoryShort = "Voir stats"
+            override val slaveWarningTitle = "Avertissement du Slave"
+            override val realtimeResponseTitle = "Réponse en temps réel"
+            override val checkingRealStatus = "Vérification de l'état réel..."
+            override val offlineOnLan = "Hors ligne sur le réseau local"
+            override val tapToSelect = "Appuyez pour sélectionner"
+            override val createShortcutDesc = "Créer un raccourci"
+            override val wakeShort = "Wake"
+            // VolumeShortcutCard
+            override val volumeShortcutTitle = "Raccourci bouton Volume"
+            override val volumeShortcutSubtitle = "Écran éteint & verrouillé • Ouvre l'app"
+            override val triggerKeyLabel = "Touche de déclenchement :"
+            override val volumeUp = "Volume +"
+            override val volumeDown = "Volume -"
+            override val volumeBoth = "Volume + ou -"
+            override val selectedDevicesLabel = "Appareil(s) sélectionné(s) :"
+            override val ofConnector = "sur"
+            override val addOnePcOnSlaveHint = "Ajoutez au moins 1 PC sur Slave pour le sélectionner."
+            override val selectAtLeastOneDeviceHint = "Sélectionnez au moins un appareil à réveiller."
+            override val slaveServiceStoppedForVol = "Service Slave arrêté (requis écran éteint)"
+            override val startButton = "Démarrer"
+            override val screenOffVolActive = "Détection volume écran éteint active"
+            override val fullScreenIntentNotice = "Autorisez les « notifications plein écran » pour ouvrir l'app sur l'écran verrouillé."
+            override val allowOpenLockScreenBtn = "Autoriser sur écran verrouillé"
+            override val accessibilityActiveNotice = "Service de touches (Accessibilité) actif"
+            override val accessibilityOptionalNotice = "Optionnel : activez « MQTT WoL — Raccourci Volume » dans Accessibilité pour une réponse instantanée."
+            override val enableAccessibilityBtn = "Activer Accessibilité"
+            override val testWolSelectedPcsPrefix = "Tester WoL sur"
+            override val testWolSelectedPcsSuffix = "PC sélectionné(s)"
+            // InitRoleScreen
+            override val architectureTitle = "Comment fonctionne l'architecture"
+            override val homeWifiSub = "Wi-Fi Maison"
+            override val targetPcLabel = "PC cible"
+            override val changeRoleNote = "Note : vous pouvez changer de rôle dans les Paramètres à tout moment."
+            override val masterFeature1 = "Sans MAC ni IP (nom du PC uniquement)"
+            override val masterFeature2 = "Réveil en 1 geste par nom"
+            override val masterFeature3 = "Profils multi-ordinateurs"
+            override val masterFeature4 = "Confirmation (ACK) du Slave en temps réel"
+            override val slaveFeature1 = "Associe plusieurs PC (Nom ➔ MAC / IP / Port)"
+            override val slaveFeature2 = "Service continu en arrière-plan (Foreground)"
+            override val slaveFeature3 = "Protection WakeLock & WifiLock"
+            override val slaveFeature4 = "Test direct du Magic Packet en local"
+            // AddEditMasterPcDialog & AddEditSlavePcDialog & AppSelectorDialog
+            override val masterPcInfoNote = "Sur Master, indiquez simplement le nom du PC. Pas besoin de MAC ni d'IP ! Le Slave s'occupe du Magic Packet."
+            override val masterPcNamePlaceholder = "ex : PC Gaming, Serveur, Salon"
+            override val mustMatchSlaveName = "Ce nom doit correspondre à celui configuré sur Slave."
+            override val defaultPcSubtitle = "Présélectionné sur le bouton principal"
+            override val enterPcNameError = "Veuillez saisir le nom de l'ordinateur."
+            override val configurePcSlaveTitle = "Ajouter un PC sur Slave"
+            override val editPcSlaveTitle = "Modifier le PC sur Slave"
+            override val slavePcInfoNote = "Le nom doit correspondre à celui du Master. L'IP locale sert à vérifier si le PC est en ligne."
+            override val exactPcNameLabel = "Nom de l'ordinateur (exact)"
+            override val slavePcNamePlaceholder = "ex : PC Gaming, Serveur"
+            override val nicMacAddressLabel = "Adresse MAC de la carte réseau"
+            override val macHexHint = "12 chiffres hexadécimaux pour le Magic Packet"
+            override val formatMacBtn = "Formater MAC"
+            override val exampleBtn = "Exemple"
+            override val localPcIpLabel = "IP locale du PC (en ligne/hors ligne)"
+            override val localPcIpHint = "IP locale pour sonder l'état réel du PC"
+            override val wolBroadcastLabel = "IP Broadcast (WoL)"
+            override val wolPortShortLabel = "Port WoL"
+            override val remotePowerDesc = "URL de base de l'agent local (POST /shutdown, /reboot, /sleep). Laissez vide si inutilisé."
+            override val remotePowerUrlLabel = "URL de base (ex : http://192.168.1.100:8085)"
+            override val bearerTokenOptionalLabel = "Bearer Token (Optionnel)"
+            override val autoLaunchTitle = "Action au réveil (Ouvrir une app)"
+            override val autoLaunchDesc = "Lorsque ce PC passe de hors ligne à en ligne après un Magic Packet, le Slave ouvre l'app choisie."
+            override val noneNoLaunch = "Aucune (ne rien ouvrir)"
+            override val chooseAppBtn = "Choisir une app"
+            override val changeBtn = "Changer"
+            override val removeAppDesc = "Retirer l'app"
+            override val invalidMacError = "Adresse MAC invalide. Format attendu : AA:BB:CC:DD:EE:FF"
+            override val saveOnSlaveBtn = "Enregistrer sur Slave"
+            override val chooseAppTitle = "Choisir une application"
+            override val searchInstalledAppPlaceholder = "Rechercher une app..."
+            override val noneNoLaunchDesc = "Envoie uniquement le WoL et suit l'état"
+            override val noOtherAppsFound = "Aucune autre application détectée"
+            override val noAppsMatchPrefix = "Aucune app ne correspond à"
+            // ScheduleDialog & WakeSchedule
+            override val scheduleDialogTitle = "Planification de réveil"
+            override val scheduleDialogSubtitle = "Allumez votre PC automatiquement à heures fixes (ex : en semaine à 08:30)."
+            override val newScheduleTitle = "Nouvel horaire"
+            override val selectPcLabel = "Sélectionnez le PC :"
+            override val pcNameSameAsSlaveLabel = "Nom du PC (identique au Slave)"
+            override val pcNameExamplePlaceholder = "ex : PC principal"
+            override val timeLabel = "Heure :"
+            override val repeatLabel = "Répétition :"
+            override val saveScheduleBtn = "Enregistrer l'horaire"
+            override val activeSchedulesTitle = "Horaires actifs"
+            override val enterPcNameScheduleToast = "Saisissez le nom du PC à planifier."
+            override val scheduleSavedToastPrefix = "Horaire enregistré pour"
+            override val scheduleOnce = "Une fois"
+            override val scheduleEveryDay = "Tous les jours"
+            override val scheduleWeekdays = "Semaine (Lun-Ven)"
+            override val scheduleWeekends = "Week-end (Sam-Dim)"
+            override val daySun = "Dim"
+            override val dayMon = "Lun"
+            override val dayTue = "Mar"
+            override val dayWed = "Mer"
+            override val dayThu = "Jeu"
+            override val dayFri = "Ven"
+            override val daySat = "Sam"
+            // QrSyncDialog
+            override val qrSyncTitle = "Synchronisation QR"
+            override val qrTabGenerate = "Générer QR (Exporter)"
+            override val qrTabScanPaste = "Scanner QR / Coller"
+            override val qrExportDesc = "Pointez la caméra de l'autre appareil pour synchroniser le broker MQTT et les noms des PC."
+            override val pcsIncludedLabel = "PC inclus :"
+            override val copyTextCodeBtn = "Copier le code texte"
+            override val codeCopiedToast = "Code copié dans le presse-papiers !"
+            override val pointCameraToQr = "Pointez la caméra vers le QR Code de l'autre téléphone"
+            override val cameraPermissionNeeded = "L'autorisation caméra est requise pour scanner directement le QR Code."
+            override val allowCameraBtn = "Autoriser la caméra"
+            override val orPasteSyncCode = "Ou collez le code de synchro :"
+            override val copiedJsonCodeLabel = "Code JSON copié"
+            override val pasteDesc = "Coller"
+            override val pasteBeforeImportToast = "Collez le code avant d'importer"
+            override val importConfigBtn = "Importer la configuration"
+            override val qrNoPcsToast = "Code scanné sans PC spécifié !"
+            override val qrSyncSuccessPrefix = "Synchronisation réussie !"
+            override val qrSyncSuccessSuffix = "PC importés."
+            override val qrInvalidFormatPrefix = "Format QR invalide :"
+            // NetworkScannerDialog
+            override val networkScannerTitle = "Scan réseau (ARP)"
+            override val networkScannerDesc = "Détecte les ordinateurs sur le même Wi-Fi pour remplir l'IP et la MAC automatiquement."
+            override val scanningSubnet = "Analyse du sous-réseau local..."
+            override val devicesFoundSuffix = "appareils trouvés sur le réseau"
+            override val rescanBtn = "Rescanner"
+            override val noDevicesDetected = "Aucun appareil détecté sur le sous-réseau."
+            override val deviceIpPrefix = "Appareil IP"
+            override val waitingArp = "Attente ARP"
+            override val alreadyConfiguredDesc = "Déjà configuré"
+            override val addedLabel = "Ajouté"
+            override val useBtn = "Utiliser"
+            override val scanErrorPrefix = "Erreur d'analyse :"
+            // PcStatsDialog
+            override val pcStatsTitle = "Statistiques du PC"
+            override val onlineFullUpper = "EN LIGNE"
+            override val notMeasuredYet = "Pas encore mesuré"
+            override val latencyLabel = "Latence / Temps de réponse"
+            override val unavailable = "Indisponible"
+            override val wolSuccessRateLabel = "Taux de réussite WoL"
+            override val requestsSuffix = "requêtes"
+            override val zeroWakes = "0 envoi"
+            override val lastSeenOnlineLabel = "Dernière présence en ligne"
+            override val neverSeenOnline = "Jamais vu en ligne"
+            override val lastWakeSentLabel = "Dernier Wake envoyé"
+            override val neverSent = "Jamais envoyé"
+            // WolGuideDialog
+            override val guideTitle = "Guide Wake-on-LAN"
+            override val guideIntro = "Pour allumer votre PC via Magic Packets, ces réglages sont nécessaires :"
+            override val guideStep1Title = "BIOS / UEFI de la carte mère"
+            override val guideStep1Body = "• Redémarrez le PC et ouvrez le BIOS (DEL ou F2).\n• Cherchez : 'Power Management', 'APM Configuration' ou 'Advanced'.\n• Activez : 'Wake on LAN', 'Power On by PCIe/PCI' ou 'PME Event Wake'.\n• Activez les états S3/S4/S5 et désactivez 'EuP / ErP Ready'."
+            override val guideStep2Title = "Configuration Windows"
+            override val guideStep2Body = "• Ouvrez le Gestionnaire de périphériques -> Cartes réseau -> Ethernet -> Propriétés.\n• Onglet 'Gestion de l'alimentation' : cochez 'Autoriser ce périphérique à sortir l'ordinateur du mode veille' et 'Autoriser uniquement un paquet magique'.\n• Onglet 'Avancé' : activez 'Wake on Magic Packet' et 'Shutdown Wake-On-Lan'.\n• IMPORTANT : désactivez le 'Démarrage rapide' (Fast Startup)."
+            override val guideStep3Title = "Réseau local & Wi-Fi"
+            override val guideStep3Body = "• Reliez le PC cible au routeur par câble Ethernet pour plus de fiabilité.\n• Le téléphone SLAVE doit être sur le même Wi-Fi local.\n• Le téléphone MASTER peut être partout avec Internet (4G, 5G, Wi-Fi externe)."
+            override val guideStep4Title = "Master vs Slave : fonctionnement du nom"
+            override val guideStep4Body = "• Sur MASTER : saisissez seulement le nom du PC (ex : 'PC Gaming').\n• Sur SLAVE : saisissez exactement le même nom avec son adresse MAC et son IP de broadcast.\n• Quand vous appuyez sur 'Wake', le Slave retrouve le PC et envoie le Magic Packet."
+            override val guideTip = "Astuce : testez d'abord 'Tester WoL' sur le Slave pour vérifier le réveil local avant de passer par MQTT."
+            // Widget, Quick Tile & Notifications
+            override val widgetConfigTitle = "Configurer le widget WoL"
+            override val widgetConfigSubtitle = "Choisissez quel PC ce widget doit réveiller :"
+            override val widgetDefaultAutoTitle = "PC principal (Automatique)"
+            override val widgetDefaultAutoDesc = "Suit toujours le PC défini par défaut dans l'app"
+            override val widgetNoPcTitle = "Aucun PC"
+            override val widgetOpenAppToConfigure = "Ouvrez l'application pour configurer"
+            override val widgetTapToWake = "Appuyez pour réveiller"
+            override val widgetLastBootPrefix = "Dernier boot :"
+            override val widgetCheckingStatus = "Vérification de l'état..."
+            override val widgetSendingWakePrefix = "Envoi de Wake à"
+            override val tileSending = "Envoi..."
+            override val tileNoPc = "Aucun PC"
+            override val tileSent = "Envoyé !"
+            override val tileMqttFailed = "Erreur MQTT"
+            override val tileWolError = "Erreur WoL"
+            override val tileConfigure = "Configurer"
+            override val notifPcOnlineTitleSuffix = "est EN LIGNE !"
+            override val notifPcOfflineTitleSuffix = "est HORS LIGNE"
+            override val notifPcOnlineBody = "L'ordinateur a répondu sur le réseau local."
+            override val notifPcOfflineBody = "L'ordinateur ne répond plus sur le réseau."
+            override val notifTapToOpenPrefix = "Appuyez pour ouvrir"
+        }
+
+        val DE: AppStrings = object : AppStrings {
+            override val appName = "MQTT WoL"
+            override val masterRole = "MASTER"
+            override val slaveRole = "SLAVE"
+            override val roleSelection = "Ersteinrichtung"
+            override val roleDescription = "Wähle, wie dieses Gerät in deinem WoL-Netzwerk arbeiten soll:"
+            override val chooseMasterDesc = "Steuergerät: sendet Weckbefehle aus der Ferne und überwacht den PC-Status."
+            override val chooseSlaveDesc = "Sendegerät: bleibt im lokalen Netzwerk, empfängt MQTT-Befehle und sendet Magic Packets."
+            override val masterModeTitle = "Master-Dashboard"
+            override val slaveModeTitle = "Slave-Dienst"
+            override val settings = "Einstellungen"
+            override val schedules = "Zeitpläne"
+            override val qrSync = "QR-Sync"
+            override val guide = "Hilfe-Anleitung"
+            override val screenAlwaysOn = "Bildschirm anlassen"
+            override val screenAlwaysOnActive = "Bildschirm an: Aktiv"
+            override val screenOrientation = "Ausrichtung"
+            override val orientationAuto = "Automatisch"
+            override val orientationPortrait = "Hochformat"
+            override val orientationLandscape = "Querformat"
+            override val wakePc = "PC AUFWECKEN"
+            override val wakeAll = "Alle wecken"
+            override val sendOrder = "WoL-Befehl senden"
+            override val waking = "SENDE BEFEHL..."
+            override val online = "Online"
+            override val offline = "Offline"
+            override val unknown = "Unbekannt"
+            override val checking = "Prüft..."
+            override val activityHistory = "AKTIVITÄTSVERLAUF"
+            override val liveTerminal = "LIVE-EREIGNISKONSOLE"
+            override val clear = "Leeren"
+            override val copy = "Kopieren"
+            override val addPc = "Neuen PC hinzufügen"
+            override val editPc = "PC bearbeiten"
+            override val deletePc = "PC löschen"
+            override val pcName = "PC-Name"
+            override val macAddress = "MAC-Adresse"
+            override val ipAddress = "Lokale IP-Adresse"
+            override val broadcastIp = "Broadcast-IP"
+            override val checkPort = "Prüf-Port (0 = Auto)"
+            override val wolPort = "WoL-Port (Standard: 9)"
+            override val language = "App-Sprache"
+            override val colorTheme = "Farbthema"
+            override val testMagicPacket = "Lokales Magic Packet testen"
+            override val statusTiming = "Prüfintervall"
+            override val brokerConfig = "MQTT-Broker-Konfiguration"
+            override val save = "Speichern"
+            override val cancel = "Abbrechen"
+            override val close = "Schließen"
+            override val serviceActive = "Hintergrund: Aktiv (24/7)"
+            override val serviceStopped = "Dienst gestoppt"
+            override val slaveBattery = "Slave-Status"
+            override val moreOptions = "Weitere Optionen"
+            override val scanNetwork = "Netzwerk scannen"
+            override val stats = "Boot-Statistiken"
+            override val bootTime = "Startzeit"
+            override val totalWakes = "Gesamte Aufweckvorgänge"
+            override val successRate = "Erfolgsrate"
+            override val lastSeen = "Zuletzt gesehen"
+            override val defaultPc = "Standard-PC"
+            override val setDefault = "Als Standard setzen"
+            override val noPcsMaster = "Keine PCs im Master hinterlegt"
+            override val noPcsSlave = "Keine PCs im Slave konfiguriert"
+            override val selectPcToWake = "Wähle einen PC aus und tippe zum Senden des Magic Packets."
+            override val mqttConnected = "MQTT verbunden"
+            override val mqttConnecting = "Verbinde mit Broker..."
+            override val mqttDisconnected = "MQTT getrennt"
+            override val mqttError = "MQTT-Verbindungsfehler"
+            override val checkNow = "Jetzt prüfen"
+            override val manualMode = "Nur manuell"
+            override val seconds = "Sekunden"
+            override val notificationsOnStatusChange = "Bei Statusänderung benachrichtigen"
+            override val quickActions = "Schnellaktionen"
+            override val switchRole = "Rolle wechseln (Master / Slave)"
+            override val fullScreen = "Vollbild (Leiste ausblenden)"
+            override val backgroundSupport = "Hintergrund-Optimierung"
+            override val backgroundGuide = "Autostart-Einstellungen"
+            override val openBatteryOpt = "Hintergrund erlauben"
+            override val confirmDelete = "Löschen bestätigen"
+            override val confirmDeletePcMsg = "Möchtest du diesen Computer wirklich löschen?"
+            override val confirmDeleteScheduleMsg = "Möchtest du diesen Zeitplan wirklich löschen?"
+            override val delete = "Löschen"
+            override val edit = "Bearbeiten"
+            override val viewAllLogs = "Alle anzeigen"
+            override val logsTitle = "Ereignisprotokoll"
+            override val filterAll = "Alle"
+            override val noLogsYet = "Noch keine Aktivität aufgezeichnet."
+            override val slaveStation = "SLAVE-STATION"
+            override val slaveOnline = "Online"
+            override val slaveOffline = "Offline"
+            override val slaveWaiting = "Wartet"
+            override val pingSlave = "Ping Slave"
+            override val verify = "Prüfen"
+            override val verifyAll = "Alle prüfen"
+            override val shortcut = "Verknüpfung"
+            override val history = "Verlauf"
+            override val securitySection = "SICHERHEIT & MULTI-SLAVE"
+            override val sharedSecretLabel = "HMAC Shared Secret (Optional)"
+            override val deviceLabelTitle = "Name dieses Slave-Geräts (z. B. Zuhause)"
+            override val requireDeepLinkToken = "Token für Deep Links verlangen"
+            override val backupSection = "BACKUP & WIEDERHERSTELLUNG"
+            override val exportBackup = "Backup-JSON kopieren"
+            override val importBackup = "Backup wiederherstellen"
+            override val remotePowerSection = "Fernsteuerung Energie (Optional)"
+            override val shutdown = "Herunterfahren"
+            override val reboot = "Neustart"
+            override val sleep = "Ruhezustand"
+            override val exactAlarmWarning = "Erlaube genaue Alarme, damit Zeitpläne im Doze-Modus pünktlich starten."
+            override val allowExactAlarms = "Genaue Alarme erlauben"
+            override val arpRestrictedNotice = "Hinweis: Android 10+ schränkt das automatische Lesen von MAC-Adressen ein. Wähle die IP und gib die MAC manuell ein."
+            override val displayAndOrientation = "BILDSCHIRM & AUSRICHTUNG"
+            override val backgroundServiceSection = "HINTERGRUNDDIENST"
+            override val statusOnlineOfflineSection = "ONLINE / OFFLINE STATUS"
+            override val deviceRoleSection = "GERÄTEROLLE"
+            override val confirmPowerActionMsg = "Diesen Energiebefehl an den Computer senden?"
+            override val confirmRoleMaster = "Bestätigen & als MASTER starten"
+            override val confirmRoleSlave = "Bestätigen & als SLAVE starten"
+            override val selectOptionAbove = "Oben eine Option wählen"
+            override val noPcSelected = "Kein PC konfiguriert"
+            override val includeCredentials = "MQTT-Zugangsdaten einbinden (Benutzer/Passwort)"
+            override val includeFullSlavePcs = "Vollständige Slave-PC-Konfig einbinden (MAC/IP)"
+            override val timeoutLabel = "Zeitlimit pro Prüfung:"
+            override val targetSlaveLabel = "Ziel-Slave (Optional)"
+            override val anySlave = "Beliebiger Slave"
+            // Status badges & common labels
+            override val uncertain = "Unbekannt"
+            override val checkingUpper = "PRÜFT"
+            override val onlineUpper = "ONLINE"
+            override val offlineUpper = "OFFLINE"
+            override val uncertainUpper = "UNBEKANNT"
+            override val logsCopiedToast = "Logs in Zwischenablage kopiert!"
+            override val add = "Hinzufügen"
+            override val newLabel = "Neu"
+            override val toggleSwitch = "Wechseln"
+            override val fullScreenActive = "Vollbild (Aktiv)"
+            override val screenOnShort = "Bildschirm: AN"
+            override val screenAutoShort = "Bildschirm: Auto"
+            override val fullScreenShort = "Vollbild"
+            override val fullScreenOnShort = "Vollbild: AN"
+            // SettingsDialog
+            override val keepScreenOnSubtitle = "Verhindert Sperren oder Abschalten des Bildschirms"
+            override val fullScreenSubtitle = "Blendet die obere Statusleiste aus"
+            override val orientationAutoSensor = "Auto (Sensor)"
+            override val slaveBgTitle = "Slave im Hintergrund (24/7)"
+            override val slaveBgActiveDesc = "Aktiv: hört auf WoL-Befehle und entsperrt den Bildschirm"
+            override val slaveBgStoppedDesc = "Deaktiviert: Dienst gestoppt"
+            override val masterBgTitle = "Master im Hintergrund (Push)"
+            override val masterBgActiveDesc = "Aktiv: empfängt weiter PC-Statusmeldungen"
+            override val masterBgStoppedDesc = "Deaktiviert: trennt MQTT beim Verlassen"
+            override val continuousBgTitle = "Dauerhafte Hintergrundausführung"
+            override val continuousBgAllowedDesc = "Das System bestätigt, dass die App ohne Einschränkungen laufen darf."
+            override val continuousBgPromptDesc = "Damit der Dienst rund um die Uhr auf WoL-Befehle hört:"
+            override val continuousBgConfirmedBadge = "Ausführung bestätigt (Aktiv)"
+            override val autoCheckTitle = "Automatische Statusprüfung"
+            override val autoCheckDesc = "Der Slave prüft PCs und meldet den Status an den Master"
+            override val checkIntervalLabel = "Prüfintervall:"
+            override val notifyStatusTitle = "Statusänderung melden"
+            override val notifyStatusDesc = "Benachrichtigt, wenn ein PC an- oder ausgeht"
+            override val currentModePrefix = "Aktueller Modus:"
+            override val masterModeBrief = "Sendet Befehle nach PC-Name"
+            override val slaveModeBrief = "Ordnet Name einer MAC zu und sendet WoL"
+            override val quickPresetsLabel = "Schnellauswahl:"
+            override val brokerHostLabel = "MQTT-Broker / Host"
+            override val brokerHostPlaceholder = "z. B. broker.emqx.io oder 192.168.1.100"
+            override val portLabel = "Port"
+            override val generateNewIdDesc = "Neue ID generieren"
+            override val usernameOptionalLabel = "Benutzername (Optional)"
+            override val passwordOptionalLabel = "Passwort (Optional)"
+            override val useSslTitle = "Sichere SSL/TLS-Verbindung nutzen"
+            override val useSslSubtitle = "Üblicherweise Port 8883"
+            override val topicDistributionHeader = "TOPIC-VERTEILUNG"
+            override val modeSlaveLabel = "SLAVE-MODUS"
+            override val modeMasterLabel = "MASTER-MODUS"
+            override val topicDistributionSlaveDesc = "• Befehls-Topic: hört auf Master-Befehle\n• Status-Topic: sendet ACKs und Statusänderungen"
+            override val topicDistributionMasterDesc = "• Befehls-Topic: sendet Befehle an Slave\n• Status-Topic: hört auf ACKs und Statusänderungen"
+            override val cmdTopicSlaveLabel = "Befehls-Topic (Empfang: Master ➔ Slave)"
+            override val cmdTopicMasterLabel = "Befehls-Topic (Senden: Master ➔ Slave)"
+            override val statusTopicSlaveLabel = "Status-Topic (Senden: Slave ➔ Master)"
+            override val statusTopicMasterLabel = "Status-Topic (Empfang: Slave ➔ Master)"
+            override val sharedSecretPlaceholder = "Leer = keine HMAC-Signatur"
+            override val generateSecretDesc = "Secret generieren"
+            override val deviceLabelPlaceholder = "z. B. Zuhause, Büro"
+            override val deepLinkProtectDesc = "Schützt wol://wake?pcName=...&token=... Links"
+            override val tokenCopiedToast = "Token kopiert!"
+            override val backupCopiedToast = "Backup-JSON in Zwischenablage kopiert!"
+            override val backupPasteLabel = "Backup-JSON zum Wiederherstellen"
+            override val errorPrefix = "Fehler"
+            override val testingBrokerPrefix = "Teste Verbindung zu"
+            override val testBrokerOk = "OK: Erfolgreich mit MQTT-Broker verbunden!"
+            override val testBrokerFailed = "Verbindung zum Broker fehlgeschlagen"
+            override val testingEllipsis = "Teste..."
+            override val testBrokerButton = "Broker testen"
+            // SlaveScreen
+            override val slavePcsSection = "COMPUTER IM SLAVE"
+            override val slavePcsShortSection = "SLAVE-PCS"
+            override val scanShort = "Scannen"
+            override val noPcsSlaveHint = "Füge einen PC mit demselben Namen wie im Master hinzu."
+            override val registerPcOnSlave = "PC im Slave anlegen"
+            override val addPcShort = "PC hinzufügen"
+            override val slaveMqttChannel = "SLAVE-MQTT-KANAL"
+            override val cmdTopicListenLabel = "Befehls-Topic (Empfang):"
+            override val statusTopicAckLabel = "Status- / ACK-Topic:"
+            override val bgActiveShort = "Hintergrund aktiv"
+            override val stoppedShort = "Gestoppt"
+            override val testWolAllPcs = "WoL an allen PCs testen"
+            override val slaveConsoleTitle = "SLAVE-KONSOLE"
+            override val pcCheckStatusPrefix = "PC-Statusprüfung:"
+            override val everyPrefix = "Alle"
+            override val sendsUpdatesToMasterSuffix = "(meldet Updates an Master)"
+            override val wifiConnectedTitle = "Lokales WLAN verbunden"
+            override val wifiDisconnectedWarning = "Warnung: Kein WLAN"
+            override val refreshWifiDesc = "WLAN aktualisieren"
+            override val phoneLocalIpLabel = "Lokale Handy-IP:"
+            override val wolEventsTitle = "WOL-MELDUNGEN & EREIGNISSE"
+            override val slaveChannelStatusTitle = "SLAVE-KANALSTATUS"
+            override val waitingMasterCommands = "Warte auf WoL-Befehle oder Prüfungen vom Master..."
+            override val probeIpLabel = "Lokale Prüf-IP:"
+            override val autoOpenOnWakePrefix = "Auto-Öffnen beim Start:"
+            override val selectedForVolumePrefix = "Ausgewählt für"
+            override val tapToIncludeVolumePrefix = "Tippen für Verknüpfung"
+            override val screenOffTag = "(Bildschirm aus)"
+            override val probeIpButton = "IP prüfen"
+            override val firingEllipsis = "Sendet..."
+            override val testWolButton = "WoL testen"
+            override val waitingMqttOrders = "Warte auf MQTT-Befehle vom Master..."
+            override val copyLogsDesc = "Logs kopieren"
+            override val clearLogsDesc = "Logs leeren"
+            // MasterScreen
+            override val pingSentToast = "Ping an Slave gesendet..."
+            override val wakeAllSentToast = "Wake-Befehl an alle PCs gesendet!"
+            override val devicesSection = "GERÄTE"
+            override val devicesListSection = "GERÄTELISTE"
+            override val noPcsMasterShortHint = "Keine PCs vorhanden. Tippe auf '+'."
+            override val noPcsMasterTitle = "Keine Computer hinterlegt"
+            override val noPcsMasterHint = "Tippe oben auf '+', um einen PC hinzuzufügen."
+            override val noPcsHeroHint = "Noch kein PC konfiguriert. Füge deinen PC für Wake-on-LAN per MQTT hinzu."
+            override val addComputerButton = "PC hinzufügen"
+            override val waitingEvents = "Warte auf Ereignisse..."
+            override val wakeCommandPrefix = "WAKE:"
+            override val bootShortPrefix = "Boot:"
+            override val viewHistoryShort = "Statistik"
+            override val slaveWarningTitle = "Slave-Warnung"
+            override val realtimeResponseTitle = "Echtzeit-Antwort"
+            override val checkingRealStatus = "Prüfe echten Status..."
+            override val offlineOnLan = "Offline im lokalen Netzwerk"
+            override val tapToSelect = "Zum Auswählen tippen"
+            override val createShortcutDesc = "Verknüpfung erstellen"
+            override val wakeShort = "Wake"
+            // VolumeShortcutCard
+            override val volumeShortcutTitle = "Lautstärketasten-Verknüpfung"
+            override val volumeShortcutSubtitle = "Nur bei gesperrtem, ausgeschaltetem Display"
+            override val triggerKeyLabel = "Auslösetaste:"
+            override val volumeUp = "Lauter +"
+            override val volumeDown = "Leiser -"
+            override val volumeBoth = "Lauter + oder Leiser -"
+            override val selectedDevicesLabel = "Ausgewählte Gerät(e):"
+            override val ofConnector = "von"
+            override val addOnePcOnSlaveHint = "Füge mindestens 1 PC im Slave hinzu."
+            override val selectAtLeastOneDeviceHint = "Wähle mindestens ein Gerät zum Aufwecken."
+            override val slaveServiceStoppedForVol = "Slave-Dienst gestoppt (nötig bei Display aus)"
+            override val startButton = "Starten"
+            override val screenOffVolActive = "Tastenerkennung bei Display aus aktiv"
+            override val fullScreenIntentNotice = "Erlaube „Vollbildbenachrichtigungen“, damit die App über dem Sperrbildschirm öffnet."
+            override val allowOpenLockScreenBtn = "Über Sperrbildschirm erlauben"
+            override val accessibilityActiveNotice = "Tastendienst (Bedienungshilfe) aktiv"
+            override val accessibilityOptionalNotice = "Optional: Aktiviere „MQTT WoL — Lautstärke“ in Bedienungshilfen für sofortige Reaktion."
+            override val enableAccessibilityBtn = "Bedienungshilfe aktivieren"
+            override val testWolSelectedPcsPrefix = "WoL testen für"
+            override val testWolSelectedPcsSuffix = "ausgewählte(n) PC(s)"
+            // InitRoleScreen
+            override val architectureTitle = "So funktioniert die Architektur"
+            override val homeWifiSub = "Heim-WLAN"
+            override val targetPcLabel = "Ziel-PC"
+            override val changeRoleNote = "Hinweis: Die Rolle kann jederzeit in den Einstellungen geändert werden."
+            override val masterFeature1 = "Keine MAC oder IP nötig (nur PC-Name)"
+            override val masterFeature2 = "Aufwecken mit 1 Tipp nach Name"
+            override val masterFeature3 = "Mehrere Computer-Profile"
+            override val masterFeature4 = "Echtzeit-Bestätigung (ACK) vom Slave"
+            override val slaveFeature1 = "Verknüpft mehrere PCs (Name ➔ MAC / IP / Port)"
+            override val slaveFeature2 = "Dauerhafter Hintergrunddienst (Foreground)"
+            override val slaveFeature3 = "WakeLock & WifiLock Schutz"
+            override val slaveFeature4 = "Direkter lokaler Magic-Packet-Test"
+            // AddEditMasterPcDialog & AddEditSlavePcDialog & AppSelectorDialog
+            override val masterPcInfoNote = "Im Master genügt der PC-Name. Keine MAC oder IP erforderlich! Der Slave sendet das Magic Packet."
+            override val masterPcNamePlaceholder = "z. B. Gaming-PC, Heimserver, Wohnzimmer"
+            override val mustMatchSlaveName = "Dieser Name muss mit dem im Slave übereinstimmen."
+            override val defaultPcSubtitle = "Standardmäßig auf der Haupttaste ausgewählt"
+            override val enterPcNameError = "Bitte einen PC-Namen eingeben."
+            override val configurePcSlaveTitle = "PC im Slave einrichten"
+            override val editPcSlaveTitle = "PC im Slave bearbeiten"
+            override val slavePcInfoNote = "Der Name muss mit dem Master übereinstimmen. Die lokale IP dient der Online/Offline-Prüfung."
+            override val exactPcNameLabel = "PC-Name (exakt)"
+            override val slavePcNamePlaceholder = "z. B. Gaming-PC, Heimserver"
+            override val nicMacAddressLabel = "MAC-Adresse der Netzwerkkarte"
+            override val macHexHint = "12 Hex-Zeichen für das Magic Packet"
+            override val formatMacBtn = "MAC formatieren"
+            override val exampleBtn = "Beispiel"
+            override val localPcIpLabel = "Lokale PC-IP (Online/Offline-Prüfung)"
+            override val localPcIpHint = "Lokale IP zum Prüfen des PC-Status"
+            override val wolBroadcastLabel = "Broadcast-IP (WoL)"
+            override val wolPortShortLabel = "WoL-Port"
+            override val remotePowerDesc = "Basis-URL des lokalen Agents (POST /shutdown, /reboot, /sleep). Leer lassen, wenn nicht genutzt."
+            override val remotePowerUrlLabel = "Basis-URL (z. B. http://192.168.1.100:8085)"
+            override val bearerTokenOptionalLabel = "Bearer-Token (Optional)"
+            override val autoLaunchTitle = "Aktion beim Start (App auto-öffnen)"
+            override val autoLaunchDesc = "Wechselt dieser PC nach einem Magic Packet von Offline zu Online, startet der Slave die gewählte App."
+            override val noneNoLaunch = "Keine (nichts öffnen)"
+            override val chooseAppBtn = "App wählen"
+            override val changeBtn = "Ändern"
+            override val removeAppDesc = "App entfernen"
+            override val invalidMacError = "Ungültige MAC-Adresse. Erwartetes Format: AA:BB:CC:DD:EE:FF"
+            override val saveOnSlaveBtn = "Im Slave speichern"
+            override val chooseAppTitle = "App auswählen"
+            override val searchInstalledAppPlaceholder = "Installierte App suchen..."
+            override val noneNoLaunchDesc = "Sendet nur WoL und prüft den Status"
+            override val noOtherAppsFound = "Keine weiteren Apps gefunden"
+            override val noAppsMatchPrefix = "Keine App passt zu"
+            // ScheduleDialog & WakeSchedule
+            override val scheduleDialogTitle = "Weck-Zeitplan"
+            override val scheduleDialogSubtitle = "Schalte deinen PC automatisch zu festen Zeiten ein (z. B. werktags um 08:30)."
+            override val newScheduleTitle = "Neuer Zeitplan"
+            override val selectPcLabel = "PC wählen:"
+            override val pcNameSameAsSlaveLabel = "PC-Name (wie im Slave)"
+            override val pcNameExamplePlaceholder = "z. B. Haupt-PC"
+            override val timeLabel = "Uhrzeit:"
+            override val repeatLabel = "Wiederholen:"
+            override val saveScheduleBtn = "Zeitplan speichern"
+            override val activeSchedulesTitle = "Aktive Zeitpläne"
+            override val enterPcNameScheduleToast = "Bitte PC-Namen für Zeitplan eingeben."
+            override val scheduleSavedToastPrefix = "Zeitplan gespeichert für"
+            override val scheduleOnce = "Einmalig"
+            override val scheduleEveryDay = "Täglich"
+            override val scheduleWeekdays = "Werktags (Mo-Fr)"
+            override val scheduleWeekends = "Wochenende (Sa-So)"
+            override val daySun = "So"
+            override val dayMon = "Mo"
+            override val dayTue = "Di"
+            override val dayWed = "Mi"
+            override val dayThu = "Do"
+            override val dayFri = "Fr"
+            override val daySat = "Sa"
+            // QrSyncDialog
+            override val qrSyncTitle = "QR-Code-Synchronisation"
+            override val qrTabGenerate = "QR erstellen (Export)"
+            override val qrTabScanPaste = "QR scannen / Einfügen"
+            override val qrExportDesc = "Kamera des anderen Geräts darauf richten, um MQTT-Broker und PC-Namen zu synchronisieren."
+            override val pcsIncludedLabel = "Enthaltene PCs:"
+            override val copyTextCodeBtn = "Textcode kopieren"
+            override val codeCopiedToast = "Code in Zwischenablage kopiert!"
+            override val pointCameraToQr = "Kamera auf den QR-Code des anderen Geräts richten"
+            override val cameraPermissionNeeded = "Kameraberechtigung wird benötigt, um den QR-Code zu scannen."
+            override val allowCameraBtn = "Kamera erlauben"
+            override val orPasteSyncCode = "Oder Sync-Code einfügen:"
+            override val copiedJsonCodeLabel = "Kopierter JSON-Code"
+            override val pasteDesc = "Einfügen"
+            override val pasteBeforeImportToast = "Bitte Code vor dem Import einfügen"
+            override val importConfigBtn = "Einstellungen importieren"
+            override val qrNoPcsToast = "Gescannter Code enthält keine PCs!"
+            override val qrSyncSuccessPrefix = "Erfolgreich synchronisiert!"
+            override val qrSyncSuccessSuffix = "PCs importiert."
+            override val qrInvalidFormatPrefix = "Ungültiges QR-Format:"
+            // NetworkScannerDialog
+            override val networkScannerTitle = "Netzwerk-Scan (ARP)"
+            override val networkScannerDesc = "Erkennt Computer im selben WLAN, um IP und MAC automatisch auszufüllen."
+            override val scanningSubnet = "Scanne lokales Subnetz..."
+            override val devicesFoundSuffix = "Geräte im Netzwerk gefunden"
+            override val rescanBtn = "Neu scannen"
+            override val noDevicesDetected = "Keine Geräte im Subnetz erkannt."
+            override val deviceIpPrefix = "Gerät IP"
+            override val waitingArp = "Warte auf ARP"
+            override val alreadyConfiguredDesc = "Bereits konfiguriert"
+            override val addedLabel = "Hinzugefügt"
+            override val useBtn = "Nutzen"
+            override val scanErrorPrefix = "Scan-Fehler:"
+            // PcStatsDialog
+            override val pcStatsTitle = "PC-Statistiken"
+            override val onlineFullUpper = "ONLINE"
+            override val notMeasuredYet = "Noch nicht gemessen"
+            override val latencyLabel = "Latenz / Antwortzeit"
+            override val unavailable = "Nicht verfügbar"
+            override val wolSuccessRateLabel = "Wake-on-LAN-Erfolgsrate"
+            override val requestsSuffix = "Anfragen"
+            override val zeroWakes = "0 Aufweckvorgänge"
+            override val lastSeenOnlineLabel = "Zuletzt online gesehen"
+            override val neverSeenOnline = "Nie online gesehen"
+            override val lastWakeSentLabel = "Letztes Wake gesendet"
+            override val neverSent = "Nie gesendet"
+            // WolGuideDialog
+            override val guideTitle = "Wake-on-LAN-Anleitung"
+            override val guideIntro = "Damit sich dein PC per Magic Packet einschalten lässt, sind diese Einstellungen nötig:"
+            override val guideStep1Title = "Mainboard BIOS / UEFI"
+            override val guideStep1Body = "• Starte den PC neu und öffne das BIOS (ENTF oder F2).\n• Suche nach: 'Power Management', 'APM Configuration' oder 'Advanced'.\n• Aktiviere: 'Wake on LAN', 'Power On by PCIe/PCI' oder 'PME Event Wake'.\n• Aktiviere S3/S4/S5 und deaktiviere 'EuP / ErP Ready'."
+            override val guideStep2Title = "Windows-Einstellungen"
+            override val guideStep2Body = "• Öffne den Geräte-Manager -> Netzwerkadapter -> Ethernet -> Eigenschaften.\n• Reiter 'Energieverwaltung': 'Gerät kann den Computer aus dem Ruhezustand aktivieren' und 'Nur Magic Packet' aktivieren.\n• Reiter 'Erweitert': 'Wake on Magic Packet' und 'Shutdown Wake-On-Lan' aktivieren.\n• WICHTIG: Deaktiviere den 'Schnellstart' (Fast Startup) in den Energieoptionen."
+            override val guideStep3Title = "Lokales Netzwerk & WLAN"
+            override val guideStep3Body = "• Verbinde den Ziel-PC per Ethernet-Kabel mit dem Router.\n• Das SLAVE-Handy muss im selben lokalen WLAN sein.\n• Das MASTER-Handy funktioniert weltweit mit Internet (4G, 5G, externes WLAN)."
+            override val guideStep4Title = "Master vs. Slave: Namenszuordnung"
+            override val guideStep4Body = "• Im MASTER: nur den PC-Namen angeben (z. B. 'Gaming-PC').\n• Im SLAVE: exakt denselben Namen samt MAC-Adresse und Broadcast-IP anlegen.\n• Beim Tipp auf 'Wake' sucht der Slave den PC und sendet das Magic Packet."
+            override val guideTip = "Tipp: Teste zuerst 'WoL testen' im Slave, um das lokale Aufwecken vor dem MQTT-Test zu prüfen."
+            // Widget, Quick Tile & Notifications
+            override val widgetConfigTitle = "WoL-Widget einrichten"
+            override val widgetConfigSubtitle = "Wähle, welchen PC dieses Widget wecken soll:"
+            override val widgetDefaultAutoTitle = "Standard-PC (Automatisch)"
+            override val widgetDefaultAutoDesc = "Folgt stets dem Standard-PC in der App"
+            override val widgetNoPcTitle = "Kein PC"
+            override val widgetOpenAppToConfigure = "App zum Einrichten öffnen"
+            override val widgetTapToWake = "Zum Wecken tippen"
+            override val widgetLastBootPrefix = "Letzter Boot:"
+            override val widgetCheckingStatus = "Prüfe PC-Status..."
+            override val widgetSendingWakePrefix = "Sende Wake an"
+            override val tileSending = "Sende..."
+            override val tileNoPc = "Kein PC"
+            override val tileSent = "Gesendet!"
+            override val tileMqttFailed = "MQTT-Fehler"
+            override val tileWolError = "WoL-Fehler"
+            override val tileConfigure = "Einrichten"
+            override val notifPcOnlineTitleSuffix = "ist ONLINE!"
+            override val notifPcOfflineTitleSuffix = "ist OFFLINE"
+            override val notifPcOnlineBody = "Der Computer hat im lokalen Netzwerk geantwortet."
+            override val notifPcOfflineBody = "Der Computer antwortet nicht mehr im Netzwerk."
+            override val notifTapToOpenPrefix = "Tippen zum Öffnen von"
+        }
+
+        val IT: AppStrings = object : AppStrings {
+            override val appName = "MQTT WoL"
+            override val masterRole = "MASTER"
+            override val slaveRole = "SLAVE"
+            override val roleSelection = "Configurazione Iniziale"
+            override val roleDescription = "Scegli come funzionerà questo dispositivo nella tua rete WoL:"
+            override val chooseMasterDesc = "Dispositivo di controllo: invia comandi remoti e monitora lo stato dei PC."
+            override val chooseSlaveDesc = "Dispositivo emettitore: resta nella rete locale, riceve ordini MQTT e invia Magic Packets."
+            override val masterModeTitle = "Pannello Master"
+            override val slaveModeTitle = "Servizio Slave"
+            override val settings = "Impostazioni"
+            override val schedules = "Orari"
+            override val qrSync = "Sincronia QR"
+            override val guide = "Guida"
+            override val screenAlwaysOn = "Schermo sempre acceso"
+            override val screenAlwaysOnActive = "Schermo acceso: Attivo"
+            override val screenOrientation = "Orientamento schermo"
+            override val orientationAuto = "Automatico"
+            override val orientationPortrait = "Verticale"
+            override val orientationLandscape = "Orizzontale"
+            override val wakePc = "ACCENDI PC"
+            override val wakeAll = "Sveglia tutti"
+            override val sendOrder = "Invia comando WoL"
+            override val waking = "INVIO COMANDO..."
+            override val online = "Online"
+            override val offline = "Offline"
+            override val unknown = "Sconosciuto"
+            override val checking = "Verifica..."
+            override val activityHistory = "CRONOLOGIA ATTIVITÀ"
+            override val liveTerminal = "TERMINALE EVENTI LIVE"
+            override val clear = "Pulisci"
+            override val copy = "Copia"
+            override val addPc = "Aggiungi nuovo PC"
+            override val editPc = "Modifica PC"
+            override val deletePc = "Elimina PC"
+            override val pcName = "Nome PC"
+            override val macAddress = "Indirizzo MAC"
+            override val ipAddress = "Indirizzo IP locale"
+            override val broadcastIp = "IP di broadcast"
+            override val checkPort = "Porta di verifica (0 = Auto)"
+            override val wolPort = "Porta WoL (Predefinita: 9)"
+            override val language = "Lingua dell'app"
+            override val colorTheme = "Tema colori"
+            override val testMagicPacket = "Test Magic Packet locale"
+            override val statusTiming = "Intervallo di verifica"
+            override val brokerConfig = "Configurazione Broker MQTT"
+            override val save = "Salva"
+            override val cancel = "Annulla"
+            override val close = "Chiudi"
+            override val serviceActive = "Background: Attivo (24/7)"
+            override val serviceStopped = "Servizio fermo"
+            override val slaveBattery = "Stato Slave"
+            override val moreOptions = "Altre opzioni"
+            override val scanNetwork = "Scansiona rete"
+            override val stats = "Statistiche di avvio"
+            override val bootTime = "Tempo di avvio"
+            override val totalWakes = "Totale accensioni"
+            override val successRate = "Tasso di successo"
+            override val lastSeen = "Visto l'ultima volta"
+            override val defaultPc = "PC predefinito"
+            override val setDefault = "Imposta come predefinito"
+            override val noPcsMaster = "Nessun PC registrato nel Master"
+            override val noPcsSlave = "Nessun PC configurato nello Slave"
+            override val selectPcToWake = "Seleziona il PC e premi il pulsante per inviare il Magic Packet."
+            override val mqttConnected = "MQTT connesso"
+            override val mqttConnecting = "Connessione al Broker..."
+            override val mqttDisconnected = "MQTT disconnesso"
+            override val mqttError = "Errore connessione MQTT"
+            override val checkNow = "Verifica ora"
+            override val manualMode = "Solo manuale"
+            override val seconds = "secondi"
+            override val notificationsOnStatusChange = "Notifica al cambio di stato"
+            override val quickActions = "Azioni rapide"
+            override val switchRole = "Cambia ruolo (Master / Slave)"
+            override val fullScreen = "Schermo intero (nascondi barra)"
+            override val backgroundSupport = "Ottimizzazione background"
+            override val backgroundGuide = "Avvio automatico"
+            override val openBatteryOpt = "Consenti background"
+            override val confirmDelete = "Conferma eliminazione"
+            override val confirmDeletePcMsg = "Sei sicuro di voler eliminare questo computer?"
+            override val confirmDeleteScheduleMsg = "Sei sicuro di voler eliminare questo orario?"
+            override val delete = "Elimina"
+            override val edit = "Modifica"
+            override val viewAllLogs = "Vedi tutti"
+            override val logsTitle = "Registro eventi"
+            override val filterAll = "Tutti"
+            override val noLogsYet = "Nessuna attività registrata."
+            override val slaveStation = "STAZIONE SLAVE"
+            override val slaveOnline = "Online"
+            override val slaveOffline = "Offline"
+            override val slaveWaiting = "In attesa"
+            override val pingSlave = "Ping Slave"
+            override val verify = "Verifica"
+            override val verifyAll = "Verifica tutti"
+            override val shortcut = "Scorciatoia"
+            override val history = "Cronologia"
+            override val securitySection = "SICUREZZA & MULTI-SLAVE"
+            override val sharedSecretLabel = "Segreto condiviso HMAC (Opzionale)"
+            override val deviceLabelTitle = "Nome di questo Slave (es: Casa)"
+            override val requireDeepLinkToken = "Richiedi token nei Deep Link"
+            override val backupSection = "BACKUP & RIPRISTINO"
+            override val exportBackup = "Copia backup JSON"
+            override val importBackup = "Ripristina backup"
+            override val remotePowerSection = "Controllo energia remoto (Opzionale)"
+            override val shutdown = "Spegni"
+            override val reboot = "Riavvia"
+            override val sleep = "Sospendi"
+            override val exactAlarmWarning = "Attiva gli allarmi esatti per eseguire gli orari con precisione in modalità Doze."
+            override val allowExactAlarms = "Consenti allarmi esatti"
+            override val arpRestrictedNotice = "Avviso: Android 10+ limita la lettura automatica degli indirizzi MAC. Seleziona l'IP e inserisci la MAC manualmente."
+            override val displayAndOrientation = "SCHERMO & ORIENTAMENTO"
+            override val backgroundServiceSection = "SERVIZIO IN BACKGROUND"
+            override val statusOnlineOfflineSection = "STATO ONLINE / OFFLINE"
+            override val deviceRoleSection = "RUOLO DISPOSITIVO"
+            override val confirmPowerActionMsg = "Inviare questo comando remoto al computer?"
+            override val confirmRoleMaster = "Conferma e avvia come MASTER"
+            override val confirmRoleSlave = "Conferma e avvia come SLAVE"
+            override val selectOptionAbove = "Seleziona un'opzione sopra"
+            override val noPcSelected = "Nessun PC configurato"
+            override val includeCredentials = "Includi credenziali MQTT (utente/password)"
+            override val includeFullSlavePcs = "Includi configurazione completa PC (MAC/IP)"
+            override val timeoutLabel = "Timeout per verifica:"
+            override val targetSlaveLabel = "Slave di destinazione (Opzionale)"
+            override val anySlave = "Qualsiasi Slave"
+            // Status badges & common labels
+            override val uncertain = "Sconosciuto"
+            override val checkingUpper = "VERIFICA"
+            override val onlineUpper = "ONLINE"
+            override val offlineUpper = "OFFLINE"
+            override val uncertainUpper = "SCONOSCIUTO"
+            override val logsCopiedToast = "Log copiati negli appunti!"
+            override val add = "Aggiungi"
+            override val newLabel = "Nuovo"
+            override val toggleSwitch = "Cambia"
+            override val fullScreenActive = "Schermo intero (Attivo)"
+            override val screenOnShort = "Schermo: ON"
+            override val screenAutoShort = "Schermo: Auto"
+            override val fullScreenShort = "Schermo intero"
+            override val fullScreenOnShort = "Schermo: Full"
+            // SettingsDialog
+            override val keepScreenOnSubtitle = "Impedisce al telefono di bloccarsi"
+            override val fullScreenSubtitle = "Nasconde la barra di stato superiore"
+            override val orientationAutoSensor = "Auto (Sensore)"
+            override val slaveBgTitle = "Slave in background (24/7)"
+            override val slaveBgActiveDesc = "Attivo: ascolta comandi WoL e sblocca lo schermo"
+            override val slaveBgStoppedDesc = "Disattivo: servizio fermo"
+            override val masterBgTitle = "Master in background (Push)"
+            override val masterBgActiveDesc = "Attivo: continua a ricevere lo stato dei PC"
+            override val masterBgStoppedDesc = "Disattivo: scollega MQTT uscendo dall'app"
+            override val continuousBgTitle = "Esecuzione continua in background"
+            override val continuousBgAllowedDesc = "Il sistema conferma che l'app può essere eseguita senza restrizioni."
+            override val continuousBgPromptDesc = "Per ascoltare gli ordini WoL 24/7 senza interruzioni:"
+            override val continuousBgConfirmedBadge = "Esecuzione confermata (Attiva)"
+            override val autoCheckTitle = "Verifica automatica"
+            override val autoCheckDesc = "Lo Slave controlla i PC e invia lo stato al Master"
+            override val checkIntervalLabel = "Intervallo tra verifiche:"
+            override val notifyStatusTitle = "Notifica cambio stato"
+            override val notifyStatusDesc = "Avvisa quando un PC si accende o si spegne"
+            override val currentModePrefix = "Modalità attuale:"
+            override val masterModeBrief = "Invia ordini per nome del PC"
+            override val slaveModeBrief = "Associa il nome alla MAC e invia WoL"
+            override val quickPresetsLabel = "Preset rapidi:"
+            override val brokerHostLabel = "Server / Host MQTT"
+            override val brokerHostPlaceholder = "es: broker.emqx.io o 192.168.1.100"
+            override val portLabel = "Porta"
+            override val generateNewIdDesc = "Genera nuovo ID"
+            override val usernameOptionalLabel = "Utente (Opzionale)"
+            override val passwordOptionalLabel = "Password (Opzionale)"
+            override val useSslTitle = "Usa connessione sicura SSL/TLS"
+            override val useSslSubtitle = "Di solito porta 8883"
+            override val topicDistributionHeader = "DISTRIBUZIONE TOPIC"
+            override val modeSlaveLabel = "MODALITÀ SLAVE"
+            override val modeMasterLabel = "MODALITÀ MASTER"
+            override val topicDistributionSlaveDesc = "• Topic comando: ascolta gli ordini del Master\n• Topic stato: pubblica ACK e cambi stato"
+            override val topicDistributionMasterDesc = "• Topic comando: pubblica ordini allo Slave\n• Topic stato: ascolta ACK e cambi stato"
+            override val cmdTopicSlaveLabel = "Topic comando (Ascolto: Master ➔ Slave)"
+            override val cmdTopicMasterLabel = "Topic comando (Invio: Master ➔ Slave)"
+            override val statusTopicSlaveLabel = "Topic stato (Invio: Slave ➔ Master)"
+            override val statusTopicMasterLabel = "Topic stato (Ascolto: Slave ➔ Master)"
+            override val sharedSecretPlaceholder = "Vuoto = nessuna firma HMAC"
+            override val generateSecretDesc = "Genera segreto"
+            override val deviceLabelPlaceholder = "es: Casa, Ufficio"
+            override val deepLinkProtectDesc = "Protegge i link wol://wake?pcName=...&token=..."
+            override val tokenCopiedToast = "Token copiato!"
+            override val backupCopiedToast = "Backup JSON copiato negli appunti!"
+            override val backupPasteLabel = "JSON di backup da ripristinare"
+            override val errorPrefix = "Errore"
+            override val testingBrokerPrefix = "Test connessione a"
+            override val testBrokerOk = "OK: Connesso con successo al broker MQTT!"
+            override val testBrokerFailed = "Connessione al broker fallita"
+            override val testingEllipsis = "Test in corso..."
+            override val testBrokerButton = "Testa Broker"
+            // SlaveScreen
+            override val slavePcsSection = "COMPUTER SULLO SLAVE"
+            override val slavePcsShortSection = "PC SLAVE"
+            override val scanShort = "Scansiona"
+            override val noPcsSlaveHint = "Aggiungi un PC con lo stesso nome configurato nel Master."
+            override val registerPcOnSlave = "Aggiungi PC sullo Slave"
+            override val addPcShort = "Aggiungi PC"
+            override val slaveMqttChannel = "CANALE MQTT SLAVE"
+            override val cmdTopicListenLabel = "Topic ordini (Ascolto):"
+            override val statusTopicAckLabel = "Topic stato / ACK:"
+            override val bgActiveShort = "Background attivo"
+            override val stoppedShort = "Fermo"
+            override val testWolAllPcs = "Testa WoL su tutti i PC"
+            override val slaveConsoleTitle = "CONSOLE SLAVE"
+            override val pcCheckStatusPrefix = "Verifica stato PC:"
+            override val everyPrefix = "Ogni"
+            override val sendsUpdatesToMasterSuffix = "(invia aggiornamenti al Master)"
+            override val wifiConnectedTitle = "Rete Wi-Fi locale connessa"
+            override val wifiDisconnectedWarning = "Avviso: nessun Wi-Fi"
+            override val refreshWifiDesc = "Aggiorna Wi-Fi"
+            override val phoneLocalIpLabel = "IP locale telefono:"
+            override val wolEventsTitle = "MESSAGGI & EVENTI WOL"
+            override val slaveChannelStatusTitle = "STATO CANALE SLAVE"
+            override val waitingMasterCommands = "In attesa di ordini WoL o verifiche dal Master..."
+            override val probeIpLabel = "IP locale di verifica:"
+            override val autoOpenOnWakePrefix = "Apri app all'accensione:"
+            override val selectedForVolumePrefix = "Selezionato per"
+            override val tapToIncludeVolumePrefix = "Tocca per includere nella scorciatoia"
+            override val screenOffTag = "(Schermo spento)"
+            override val probeIpButton = "Verifica IP"
+            override val firingEllipsis = "Invio..."
+            override val testWolButton = "Testa WoL"
+            override val waitingMqttOrders = "In attesa di ordini MQTT dal Master..."
+            override val copyLogsDesc = "Copia log"
+            override val clearLogsDesc = "Pulisci log"
+            // MasterScreen
+            override val pingSentToast = "Ping inviato allo Slave..."
+            override val wakeAllSentToast = "Comando Wake inviato a tutti i PC!"
+            override val devicesSection = "DISPOSITIVI"
+            override val devicesListSection = "ELENCO DISPOSITIVI"
+            override val noPcsMasterShortHint = "Nessun computer. Tocca '+' per aggiungere."
+            override val noPcsMasterTitle = "Nessun computer registrato"
+            override val noPcsMasterHint = "Tocca '+' in alto per aggiungere un PC."
+            override val noPcsHeroHint = "Nessun PC configurato. Aggiungi il tuo PC per inviare WoL via MQTT."
+            override val addComputerButton = "Aggiungi computer"
+            override val waitingEvents = "In attesa di eventi..."
+            override val wakeCommandPrefix = "WAKE:"
+            override val bootShortPrefix = "Boot:"
+            override val viewHistoryShort = "Statistiche"
+            override val slaveWarningTitle = "Avviso dallo Slave"
+            override val realtimeResponseTitle = "Risposta in tempo reale"
+            override val checkingRealStatus = "Verifica stato reale..."
+            override val offlineOnLan = "Offline sulla rete locale"
+            override val tapToSelect = "Tocca per selezionare"
+            override val createShortcutDesc = "Crea scorciatoia"
+            override val wakeShort = "Wake"
+            // VolumeShortcutCard
+            override val volumeShortcutTitle = "Scorciatoia tasto Volume"
+            override val volumeShortcutSubtitle = "Solo schermo spento e bloccato • Apre l'app"
+            override val triggerKeyLabel = "Tasto di attivazione:"
+            override val volumeUp = "Volume +"
+            override val volumeDown = "Volume -"
+            override val volumeBoth = "Volume + o -"
+            override val selectedDevicesLabel = "Dispositivo/i selezionato/i:"
+            override val ofConnector = "di"
+            override val addOnePcOnSlaveHint = "Aggiungi almeno 1 PC sullo Slave per selezionarlo."
+            override val selectAtLeastOneDeviceHint = "Seleziona almeno un dispositivo da accendere."
+            override val slaveServiceStoppedForVol = "Servizio Slave fermo (necessario a schermo spento)"
+            override val startButton = "Avvia"
+            override val screenOffVolActive = "Rilevamento volume a schermo spento attivo"
+            override val fullScreenIntentNotice = "Consenti 'Notifiche a schermo intero' per aprire l'app sopra la schermata di blocco."
+            override val allowOpenLockScreenBtn = "Consenti su schermata blocco"
+            override val accessibilityActiveNotice = "Servizio tasti (Accessibilità) attivo"
+            override val accessibilityOptionalNotice = "Opzionale: attiva 'MQTT WoL — Scorciatoia Volume' in Accessibilità per risposta immediata."
+            override val enableAccessibilityBtn = "Attiva Accessibilità"
+            override val testWolSelectedPcsPrefix = "Testa WoL su"
+            override val testWolSelectedPcsSuffix = "PC selezionato/i"
+            // InitRoleScreen
+            override val architectureTitle = "Come funziona l'architettura"
+            override val homeWifiSub = "Wi-Fi Casa"
+            override val targetPcLabel = "PC target"
+            override val changeRoleNote = "Nota: puoi cambiare ruolo nelle Impostazioni in qualsiasi momento."
+            override val masterFeature1 = "Senza MAC né IP (solo nome PC)"
+            override val masterFeature2 = "Accensione con 1 tocco per nome"
+            override val masterFeature3 = "Profili per più computer"
+            override val masterFeature4 = "Conferma (ACK) dallo Slave in tempo reale"
+            override val slaveFeature1 = "Mappa più PC (Nome ➔ MAC / IP / Porta)"
+            override val slaveFeature2 = "Servizio continuo in background (Foreground)"
+            override val slaveFeature3 = "Protezione WakeLock & WifiLock"
+            override val slaveFeature4 = "Test diretto Magic Packet in locale"
+            // AddEditMasterPcDialog & AddEditSlavePcDialog & AppSelectorDialog
+            override val masterPcInfoNote = "Sul Master basta il nome del PC. Nessun MAC o IP richiesto! Lo Slave invia il Magic Packet."
+            override val masterPcNamePlaceholder = "es: PC Gaming, Server, Salotto"
+            override val mustMatchSlaveName = "Questo nome deve coincidere con quello nello Slave."
+            override val defaultPcSubtitle = "Selezionato nel pulsante principale"
+            override val enterPcNameError = "Inserisci il nome del computer."
+            override val configurePcSlaveTitle = "Configura PC sullo Slave"
+            override val editPcSlaveTitle = "Modifica PC sullo Slave"
+            override val slavePcInfoNote = "Il nome deve coincidere con quello del Master. L'IP locale serve per verificare se il PC è acceso."
+            override val exactPcNameLabel = "Nome del computer (esatto)"
+            override val slavePcNamePlaceholder = "es: PC Gaming, Server"
+            override val nicMacAddressLabel = "Indirizzo MAC scheda di rete"
+            override val macHexHint = "12 cifre esadecimali per il Magic Packet"
+            override val formatMacBtn = "Formatta MAC"
+            override val exampleBtn = "Esempio"
+            override val localPcIpLabel = "IP locale PC (verifica Online/Offline)"
+            override val localPcIpHint = "IP locale per controllare lo stato reale del PC"
+            override val wolBroadcastLabel = "IP Broadcast (WoL)"
+            override val wolPortShortLabel = "Porta WoL"
+            override val remotePowerDesc = "URL base dell'agente locale (POST /shutdown, /reboot, /sleep). Lascia vuoto se non usato."
+            override val remotePowerUrlLabel = "URL base (es: http://192.168.1.100:8085)"
+            override val bearerTokenOptionalLabel = "Bearer Token (Opzionale)"
+            override val autoLaunchTitle = "Azione all'accensione (Apri app)"
+            override val autoLaunchDesc = "Se questo PC passa da offline a online dopo un Magic Packet, lo Slave apre automaticamente l'app scelta."
+            override val noneNoLaunch = "Nessuna (non aprire nulla)"
+            override val chooseAppBtn = "Scegli app"
+            override val changeBtn = "Cambia"
+            override val removeAppDesc = "Rimuovi app"
+            override val invalidMacError = "Indirizzo MAC non valido. Formato atteso: AA:BB:CC:DD:EE:FF"
+            override val saveOnSlaveBtn = "Salva sullo Slave"
+            override val chooseAppTitle = "Scegli applicazione"
+            override val searchInstalledAppPlaceholder = "Cerca app installata..."
+            override val noneNoLaunchDesc = "Invia solo WoL e monitora lo stato"
+            override val noOtherAppsFound = "Nessun'altra app rilevata"
+            override val noAppsMatchPrefix = "Nessuna app corrisponde a"
+            // ScheduleDialog & WakeSchedule
+            override val scheduleDialogTitle = "Programmazione accensione"
+            override val scheduleDialogSubtitle = "Accendi il PC automaticamente a orari stabiliti (es: feriali alle 08:30)."
+            override val newScheduleTitle = "Nuovo orario"
+            override val selectPcLabel = "Seleziona il PC:"
+            override val pcNameSameAsSlaveLabel = "Nome PC (uguale allo Slave)"
+            override val pcNameExamplePlaceholder = "es: PC principale"
+            override val timeLabel = "Ora:"
+            override val repeatLabel = "Ripetizione:"
+            override val saveScheduleBtn = "Salva orario"
+            override val activeSchedulesTitle = "Orari attivi"
+            override val enterPcNameScheduleToast = "Inserisci il nome del PC da programmare."
+            override val scheduleSavedToastPrefix = "Orario salvato per"
+            override val scheduleOnce = "Una volta"
+            override val scheduleEveryDay = "Ogni giorno"
+            override val scheduleWeekdays = "Feriali (Lun-Ven)"
+            override val scheduleWeekends = "Fine settimana (Sab-Dom)"
+            override val daySun = "Dom"
+            override val dayMon = "Lun"
+            override val dayTue = "Mar"
+            override val dayWed = "Mer"
+            override val dayThu = "Gio"
+            override val dayFri = "Ven"
+            override val daySat = "Sab"
+            // QrSyncDialog
+            override val qrSyncTitle = "Sincronizzazione QR"
+            override val qrTabGenerate = "Genera QR (Esporta)"
+            override val qrTabScanPaste = "Scansiona QR / Incolla"
+            override val qrExportDesc = "Inquadra con l'altro dispositivo per sincronizzare il broker MQTT e i nomi dei PC."
+            override val pcsIncludedLabel = "PC inclusi:"
+            override val copyTextCodeBtn = "Copia codice testo"
+            override val codeCopiedToast = "Codice copiato negli appunti!"
+            override val pointCameraToQr = "Inquadra il codice QR mostrato sull'altro telefono"
+            override val cameraPermissionNeeded = "Serve l'autorizzazione alla fotocamera per scansionare il QR Code."
+            override val allowCameraBtn = "Consenti fotocamera"
+            override val orPasteSyncCode = "Oppure incolla il codice di sincronia:"
+            override val copiedJsonCodeLabel = "Codice JSON copiato"
+            override val pasteDesc = "Incolla"
+            override val pasteBeforeImportToast = "Incolla il codice prima di importare"
+            override val importConfigBtn = "Importa configurazione"
+            override val qrNoPcsToast = "Codice scansionato senza PC specificati!"
+            override val qrSyncSuccessPrefix = "Sincronizzato con successo!"
+            override val qrSyncSuccessSuffix = "PC importati."
+            override val qrInvalidFormatPrefix = "Formato QR non valido:"
+            // NetworkScannerDialog
+            override val networkScannerTitle = "Scansione rete (ARP)"
+            override val networkScannerDesc = "Rileva i computer sulla stessa rete Wi-Fi per compilare IP e MAC automaticamente."
+            override val scanningSubnet = "Scansione sottorete locale..."
+            override val devicesFoundSuffix = "dispositivi trovati in rete"
+            override val rescanBtn = "Riscansiona"
+            override val noDevicesDetected = "Nessun dispositivo rilevato nella sottorete."
+            override val deviceIpPrefix = "Dispositivo IP"
+            override val waitingArp = "Attesa ARP"
+            override val alreadyConfiguredDesc = "Già configurato"
+            override val addedLabel = "Aggiunto"
+            override val useBtn = "Usa"
+            override val scanErrorPrefix = "Errore scansione:"
+            // PcStatsDialog
+            override val pcStatsTitle = "Statistiche PC"
+            override val onlineFullUpper = "ONLINE"
+            override val notMeasuredYet = "Non ancora misurato"
+            override val latencyLabel = "Latenza / Tempo di risposta"
+            override val unavailable = "Non disponibile"
+            override val wolSuccessRateLabel = "Tasso di successo WoL"
+            override val requestsSuffix = "richieste"
+            override val zeroWakes = "0 invii"
+            override val lastSeenOnlineLabel = "Ultima volta online"
+            override val neverSeenOnline = "Mai visto online"
+            override val lastWakeSentLabel = "Ultimo Wake inviato"
+            override val neverSent = "Mai inviato"
+            // WolGuideDialog
+            override val guideTitle = "Guida Wake-on-LAN"
+            override val guideIntro = "Per accendere il PC tramite Magic Packet sono necessarie queste impostazioni:"
+            override val guideStep1Title = "BIOS / UEFI della scheda madre"
+            override val guideStep1Body = "• Riavvia il PC ed entra nel BIOS (CANC o F2).\n• Cerca: 'Power Management', 'APM Configuration' o 'Advanced'.\n• Attiva: 'Wake on LAN', 'Power On by PCIe/PCI' o 'PME Event Wake'.\n• Attiva gli stati S3/S4/S5 e disattiva 'EuP / ErP Ready'."
+            override val guideStep2Title = "Configurazione Windows"
+            override val guideStep2Body = "• Apri Gestione dispositivi -> Schede di rete -> Ethernet -> Proprietà.\n• Scheda 'Risparmio energia': abilita 'Consenti al dispositivo di riattivare il computer' e 'Consenti solo Magic Packet'.\n• Scheda 'Avanzate': attiva 'Wake on Magic Packet' e 'Shutdown Wake-On-Lan'.\n• IMPORTANTE: disattiva l'Avvio rapido (Fast Startup)."
+            override val guideStep3Title = "Rete locale & Wi-Fi"
+            override val guideStep3Body = "• Collega il PC target al router via cavo Ethernet per maggiore affidabilità.\n• Il telefono SLAVE deve essere sulla stessa rete Wi-Fi locale.\n• Il telefono MASTER può trovarsi ovunque con Internet (4G, 5G, Wi-Fi esterno)."
+            override val guideStep4Title = "Master vs Slave: come funziona il nome"
+            override val guideStep4Body = "• Sul MASTER: inserisci solo il nome del PC (es: 'PC Gaming').\n• Sullo SLAVE: inserisci lo stesso nome insieme ad indirizzo MAC e IP di broadcast.\n• Quando tocchi 'Wake', lo Slave trova il PC e invia il Magic Packet."
+            override val guideTip = "Suggerimento: prova prima 'Testa WoL' sullo Slave per verificare il risveglio locale prima di testare via MQTT."
+            // Widget, Quick Tile & Notifications
+            override val widgetConfigTitle = "Configura widget WoL"
+            override val widgetConfigSubtitle = "Scegli quale PC deve svegliare questo widget:"
+            override val widgetDefaultAutoTitle = "PC predefinito (Automatico)"
+            override val widgetDefaultAutoDesc = "Segue sempre il PC predefinito nell'app"
+            override val widgetNoPcTitle = "Nessun PC"
+            override val widgetOpenAppToConfigure = "Apri l'app per configurare"
+            override val widgetTapToWake = "Tocca per accendere"
+            override val widgetLastBootPrefix = "Ultimo boot:"
+            override val widgetCheckingStatus = "Verifica stato PC..."
+            override val widgetSendingWakePrefix = "Invio Wake a"
+            override val tileSending = "Invio..."
+            override val tileNoPc = "Nessun PC"
+            override val tileSent = "Inviato!"
+            override val tileMqttFailed = "Errore MQTT"
+            override val tileWolError = "Errore WoL"
+            override val tileConfigure = "Configura"
+            override val notifPcOnlineTitleSuffix = "è ONLINE!"
+            override val notifPcOfflineTitleSuffix = "è OFFLINE"
+            override val notifPcOnlineBody = "Il computer ha risposto correttamente sulla rete locale."
+            override val notifPcOfflineBody = "Il computer non risponde più sulla rete."
+            override val notifTapToOpenPrefix = "Tocca per aprire"
+        }
 
         fun get(language: AppLanguage): AppStrings {
             return when (language) {
                 AppLanguage.PT_PT -> PT
                 AppLanguage.EN -> EN
+                AppLanguage.ES -> ES
+                AppLanguage.FR -> FR
+                AppLanguage.DE -> DE
+                AppLanguage.IT -> IT
             }
         }
     }

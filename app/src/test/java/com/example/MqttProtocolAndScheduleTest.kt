@@ -3,6 +3,7 @@ package com.example
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.AppPreferences
+import com.example.model.AppLanguage
 import com.example.model.MasterPc
 import com.example.model.RemotePowerAction
 import com.example.model.SlaveBatteryInfo
@@ -10,6 +11,7 @@ import com.example.model.SlavePc
 import com.example.model.WakeSchedule
 import com.example.mqtt.MqttProtocol
 import com.example.receiver.WolScheduleReceiver
+import com.example.util.AppStrings
 import com.example.util.SecurePrefsHelper
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -210,5 +212,63 @@ class MqttProtocolAndScheduleTest {
         assertEquals("s3cr3t!", restoredPrefs.getMqttConfig().password)
         assertEquals("http://192.168.1.50:8085", restoredPrefs.getSlavePcs().first().remotePowerBaseUrl)
         assertNotNull(restoredPrefs.getWakeSchedules().firstOrNull { it.id == "sch-1" })
+    }
+
+    @Test
+    fun `all 6 languages persist cleanly have no flag emojis and provide distinct translated strings`() {
+        val prefs = AppPreferences.getInstance(context)
+        val expectedLanguages = listOf(
+            AppLanguage.PT_PT,
+            AppLanguage.EN,
+            AppLanguage.ES,
+            AppLanguage.FR,
+            AppLanguage.DE,
+            AppLanguage.IT
+        )
+        assertEquals(6, AppLanguage.entries.size)
+        assertEquals(expectedLanguages, AppLanguage.entries)
+
+        val settingsTitles = mutableSetOf<String>()
+        val wakePcLabels = mutableSetOf<String>()
+        val guideTitles = mutableSetOf<String>()
+        val weekdaySchedule = WakeSchedule(pcName = "PC", hour = 8, minute = 30, daysOfWeek = setOf(2, 3, 4, 5, 6))
+        val customDaysSchedule = WakeSchedule(pcName = "PC", hour = 8, minute = 30, daysOfWeek = setOf(2, 4))
+
+        for (lang in AppLanguage.entries) {
+            // No regional-indicator flag emojis in display names
+            assertFalse(
+                "Language ${lang.name} displayName must not contain flag emojis",
+                lang.displayName.any { it.code in 0xD83C..0xD83C }
+            )
+
+            // Persistence round-trip
+            prefs.setLanguage(lang)
+            assertEquals(lang, prefs.getLanguage())
+            assertEquals(lang, prefs.languageFlow.value)
+
+            // All AppStrings properties non-blank
+            val strings = AppStrings.get(lang)
+            val getters = AppStrings::class.java.declaredMethods
+                .filter { it.name.startsWith("get") && it.parameterCount == 0 && it.returnType == String::class.java }
+            assertTrue("Expected >150 string getters, got ${getters.size}", getters.size > 150)
+            for (getter in getters) {
+                val value = getter.invoke(strings) as String
+                assertTrue("Getter ${getter.name} blank for ${lang.name}", value.isNotBlank())
+            }
+
+            // Localized schedule descriptions non-blank
+            assertTrue(weekdaySchedule.getDaysDescription(strings).isNotBlank())
+            assertTrue(customDaysSchedule.getDaysDescription(strings).isNotBlank())
+            assertTrue(customDaysSchedule.getDaysDescription(strings).contains(strings.dayMon))
+            assertTrue(customDaysSchedule.getDaysDescription(strings).contains(strings.dayWed))
+
+            settingsTitles.add(strings.settings)
+            wakePcLabels.add(strings.wakePc)
+            guideTitles.add(strings.guideTitle)
+        }
+
+        assertEquals("Each language should have a distinct settings title", 6, settingsTitles.size)
+        assertEquals("Each language should have a distinct wakePc label", 6, wakePcLabels.size)
+        assertEquals("Each language should have a distinct guideTitle", 6, guideTitles.size)
     }
 }

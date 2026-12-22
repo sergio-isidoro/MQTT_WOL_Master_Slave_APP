@@ -133,7 +133,7 @@ fun AddEditSlavePcDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (initialPc == null) "Configurar PC no Slave" else "Editar PC no Slave",
+                            text = if (initialPc == null) strings.configurePcSlaveTitle else strings.editPcSlaveTitle,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -144,7 +144,7 @@ fun AddEditSlavePcDialog(
                         onClick = onDismiss,
                         modifier = Modifier.testTag("close_add_slave_pc_button")
                     ) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Fechar", tint = Color.LightGray)
+                        Icon(imageVector = Icons.Default.Close, contentDescription = strings.close, tint = Color.LightGray)
                     }
                 }
 
@@ -169,7 +169,7 @@ fun AddEditSlavePcDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "O Nome deve coincidir com o nome no Master. O IP local é usado pelo Slave para verificar se o PC está Ligado ou Desligado.",
+                            text = strings.slavePcInfoNote,
                             fontSize = 11.sp,
                             color = Color(0xFFE8F5E9),
                             lineHeight = 16.sp
@@ -182,11 +182,11 @@ fun AddEditSlavePcDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nome do Computador (exato)") },
-                    placeholder = { Text("ex: PC Gamer, Servidor Casa") },
+                    label = { Text(strings.exactPcNameLabel) },
+                    placeholder = { Text(strings.slavePcNamePlaceholder) },
                     singleLine = true,
                     supportingText = {
-                        Text("Tem de coincidir com o nome configurado no Master", color = Color.Gray, fontSize = 11.sp)
+                        Text(strings.mustMatchSlaveName, color = Color.Gray, fontSize = 11.sp)
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -205,15 +205,15 @@ fun AddEditSlavePcDialog(
                         rawMac = it
                         errorMsg = null
                     },
-                    label = { Text("Endereço MAC da Placa de Rede") },
-                    placeholder = { Text("ex: 00:11:22:33:44:55") },
+                    label = { Text(strings.nicMacAddressLabel) },
+                    placeholder = { Text("00:11:22:33:44:55") },
                     singleLine = true,
                     isError = errorMsg != null,
                     supportingText = {
                         if (errorMsg != null) {
                             Text(text = errorMsg!!, color = StatusRed, fontSize = 11.sp)
                         } else {
-                            Text("12 dígitos hexadecimais para o Magic Packet", color = Color.Gray, fontSize = 11.sp)
+                            Text(strings.macHexHint, color = Color.Gray, fontSize = 11.sp)
                         }
                     },
                     modifier = Modifier
@@ -233,13 +233,13 @@ fun AddEditSlavePcDialog(
                         onClick = { rawMac = WakeOnLan.cleanMacAddress(rawMac) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Formatar MAC", fontSize = 11.sp)
+                        Text(strings.formatMacBtn, fontSize = 11.sp)
                     }
                     OutlinedButton(
                         onClick = { rawMac = "00:11:22:33:44:55" },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Exemplo", fontSize = 11.sp)
+                        Text(strings.exampleBtn, fontSize = 11.sp)
                     }
                 }
 
@@ -249,11 +249,11 @@ fun AddEditSlavePcDialog(
                 OutlinedTextField(
                     value = ipAddress,
                     onValueChange = { ipAddress = it },
-                    label = { Text("IP Local do PC (para verificação Ligado/Desligado)") },
-                    placeholder = { Text("ex: 192.168.1.100") },
+                    label = { Text(strings.localPcIpLabel) },
+                    placeholder = { Text("192.168.1.100") },
                     singleLine = true,
                     supportingText = {
-                        Text("IP da rede local para o Slave sondar o estado real do PC", color = Color.Gray, fontSize = 11.sp)
+                        Text(strings.localPcIpHint, color = Color.Gray, fontSize = 11.sp)
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -270,7 +270,7 @@ fun AddEditSlavePcDialog(
                     OutlinedTextField(
                         value = broadcastIp,
                         onValueChange = { broadcastIp = it },
-                        label = { Text("IP Broadcast (WoL)") },
+                        label = { Text(strings.wolBroadcastLabel) },
                         placeholder = { Text("255.255.255.255") },
                         singleLine = true,
                         modifier = Modifier
@@ -285,7 +285,7 @@ fun AddEditSlavePcDialog(
                     OutlinedTextField(
                         value = port,
                         onValueChange = { port = it },
-                        label = { Text("Porta WoL") },
+                        label = { Text(strings.wolPortShortLabel) },
                         placeholder = { Text("9") },
                         singleLine = true,
                         modifier = Modifier
@@ -331,7 +331,7 @@ fun AddEditSlavePcDialog(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "URL base do agente local (POST /shutdown, /reboot, /sleep). Deixe vazio se não usar.",
+                            text = strings.remotePowerDesc,
                             fontSize = 10.sp,
                             color = Color.LightGray
                         )
@@ -339,7 +339,7 @@ fun AddEditSlavePcDialog(
                         OutlinedTextField(
                             value = remotePowerBaseUrl,
                             onValueChange = { remotePowerBaseUrl = it },
-                            label = { Text("URL Base (ex: http://192.168.1.100:8085)") },
+                            label = { Text(strings.remotePowerUrlLabel) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -351,7 +351,7 @@ fun AddEditSlavePcDialog(
                         OutlinedTextField(
                             value = remotePowerToken,
                             onValueChange = { remotePowerToken = it },
-                            label = { Text("Bearer Token (Opcional)") },
+                            label = { Text(strings.bearerTokenOptionalLabel) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -384,7 +384,7 @@ fun AddEditSlavePcDialog(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Ação ao Ligar PC (Auto-abrir App)",
+                                text = strings.autoLaunchTitle,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
@@ -394,7 +394,7 @@ fun AddEditSlavePcDialog(
                         Spacer(modifier = Modifier.height(4.dp))
 
                         Text(
-                            text = "Se este PC receber ordem Magic Packet e passar de Desligado para Ligado, o Slave abre automaticamente a app escolhida (ou nenhuma).",
+                            text = strings.autoLaunchDesc,
                             fontSize = 10.sp,
                             color = Color.LightGray,
                             lineHeight = 14.sp
@@ -414,7 +414,7 @@ fun AddEditSlavePcDialog(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = if (!launchPackage.isNullOrBlank()) (launchAppName ?: launchPackage!!) else "Nenhuma (não abre nada)",
+                                    text = if (!launchPackage.isNullOrBlank()) (launchAppName ?: launchPackage!!) else strings.noneNoLaunch,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (!launchPackage.isNullOrBlank()) StatusGreen else Color.LightGray,
@@ -444,7 +444,7 @@ fun AddEditSlavePcDialog(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Close,
-                                            contentDescription = "Remover app",
+                                            contentDescription = strings.removeAppDesc,
                                             tint = Color.Gray,
                                             modifier = Modifier.size(16.dp)
                                         )
@@ -460,7 +460,7 @@ fun AddEditSlavePcDialog(
                                     border = BorderStroke(1.dp, StatusGreen.copy(alpha = 0.5f))
                                 ) {
                                     Text(
-                                        text = if (launchPackage.isNullOrBlank()) "Escolher App" else "Alterar",
+                                        text = if (launchPackage.isNullOrBlank()) strings.chooseAppBtn else strings.changeBtn,
                                         fontSize = 11.sp,
                                         color = StatusGreen
                                     )
@@ -475,12 +475,12 @@ fun AddEditSlavePcDialog(
                 Button(
                     onClick = {
                         if (name.trim().isEmpty()) {
-                            errorMsg = "Por favor, indique o nome do computador."
+                            errorMsg = strings.enterPcNameError
                             return@Button
                         }
                         val cleanedMac = WakeOnLan.cleanMacAddress(rawMac)
                         if (!WakeOnLan.isValidMacAddress(cleanedMac)) {
-                            errorMsg = "Endereço MAC inválido. Formato esperado: AA:BB:CC:DD:EE:FF"
+                            errorMsg = strings.invalidMacError
                             return@Button
                         }
 
@@ -519,7 +519,7 @@ fun AddEditSlavePcDialog(
                 ) {
                     Icon(imageVector = Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Salvar no Slave", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text(strings.saveOnSlaveBtn, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
             }
         }
@@ -546,6 +546,7 @@ fun AppSelectorDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val strings = LocalStrings.current
     var searchQuery by remember { mutableStateOf("") }
     val allApps = remember { NetworkUtils.getInstalledLauncherApps(context) }
     val filteredApps = remember(searchQuery, allApps) {
@@ -590,14 +591,14 @@ fun AppSelectorDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Escolher Aplicação",
+                            text = strings.chooseAppTitle,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Fechar", tint = Color.LightGray)
+                        Icon(imageVector = Icons.Default.Close, contentDescription = strings.close, tint = Color.LightGray)
                     }
                 }
 
@@ -606,7 +607,7 @@ fun AppSelectorDialog(
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
-                    placeholder = { Text("Pesquisar app instalada...", fontSize = 12.sp) },
+                    placeholder = { Text(strings.searchInstalledAppPlaceholder, fontSize = 12.sp) },
                     singleLine = true,
                     leadingIcon = {
                         Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(18.dp))
@@ -659,13 +660,13 @@ fun AppSelectorDialog(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
-                                        text = "Nenhuma (Não abrir nada)",
+                                        text = strings.noneNoLaunch,
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = if (currentPackage.isNullOrBlank()) StatusGreen else Color.White
                                     )
                                     Text(
-                                        text = "Apenas emite o WoL e monitoriza o status",
+                                        text = strings.noneNoLaunchDesc,
                                         fontSize = 10.sp,
                                         color = Color.Gray
                                     )
@@ -683,7 +684,7 @@ fun AppSelectorDialog(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = if (searchQuery.isBlank()) "Nenhuma outra app detetada no sistema" else "Nenhuma app coincide com '$searchQuery'",
+                                    text = if (searchQuery.isBlank()) strings.noOtherAppsFound else "${strings.noAppsMatchPrefix} '$searchQuery'",
                                     fontSize = 12.sp,
                                     color = Color.Gray
                                 )

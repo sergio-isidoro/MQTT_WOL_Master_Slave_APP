@@ -19,9 +19,13 @@ enum class ScreenOrientationMode {
     LANDSCAPE
 }
 
-enum class AppLanguage(val code: String, val displayName: String, val flag: String) {
-    PT_PT("pt-PT", "Português (PT)", "🇵🇹"),
-    EN("en", "English", "🇬🇧")
+enum class AppLanguage(val code: String, val displayName: String) {
+    PT_PT("pt-PT", "Português"),
+    EN("en", "English"),
+    ES("es", "Español"),
+    FR("fr", "Français"),
+    DE("de", "Deutsch"),
+    IT("it", "Italiano")
 }
 
 enum class AppColorTheme(val displayName: String, val primaryHex: Long) {
@@ -133,6 +137,23 @@ data class WakeSchedule(
 
     fun getDaysDescription(): String = getDaysDescription(isEnglish = false)
 
+    fun getDaysDescription(strings: com.example.util.AppStrings): String {
+        if (daysOfWeek.isEmpty()) return strings.scheduleOnce
+        if (daysOfWeek.size == 7) return strings.scheduleEveryDay
+        if (daysOfWeek == setOf(2, 3, 4, 5, 6)) return strings.scheduleWeekdays
+        if (daysOfWeek == setOf(1, 7)) return strings.scheduleWeekends
+        val dayNames = mapOf(
+            1 to strings.daySun,
+            2 to strings.dayMon,
+            3 to strings.dayTue,
+            4 to strings.dayWed,
+            5 to strings.dayThu,
+            6 to strings.dayFri,
+            7 to strings.daySat
+        )
+        return daysOfWeek.sorted().mapNotNull { dayNames[it] }.joinToString(", ")
+    }
+
     fun getDaysDescription(isEnglish: Boolean): String {
         if (daysOfWeek.isEmpty()) return if (isEnglish) "Once" else "Uma vez"
         if (daysOfWeek.size == 7) return if (isEnglish) "Every day" else "Todos os dias"
@@ -221,7 +242,13 @@ enum class LogLevel {
 enum class VolumeTriggerButton(val label: String) {
     VOLUME_UP("Volume +"),
     VOLUME_DOWN("Volume -"),
-    BOTH("Volume + ou -")
+    BOTH("Volume + ou -");
+
+    fun localizedLabel(strings: com.example.util.AppStrings): String = when (this) {
+        VOLUME_UP -> strings.volumeUp
+        VOLUME_DOWN -> strings.volumeDown
+        BOTH -> strings.volumeBoth
+    }
 }
 
 data class VolumeShortcutConfig(

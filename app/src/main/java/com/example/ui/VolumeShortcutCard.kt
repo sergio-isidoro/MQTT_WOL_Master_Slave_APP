@@ -62,6 +62,7 @@ import com.example.model.VolumeTriggerButton
 import com.example.service.WolSlaveService
 import com.example.ui.theme.StatusGreen
 import com.example.ui.theme.StatusYellow
+import com.example.util.LocalStrings
 import com.example.util.VolumeWakeCoordinator
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -74,6 +75,7 @@ fun VolumeShortcutCard(
     compact: Boolean = false
 ) {
     val context = LocalContext.current
+    val strings = LocalStrings.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val isSlaveServiceRunning by WolSlaveService.isRunning.collectAsState()
     var isAccessibilityActive by remember {
@@ -124,7 +126,7 @@ fun VolumeShortcutCard(
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
                         Text(
-                            text = "Atalho Botão de Volume",
+                            text = strings.volumeShortcutTitle,
                             fontSize = if (compact) 12.sp else 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -138,7 +140,7 @@ fun VolumeShortcutCard(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "Só com ecrã desligado e bloqueado • Abre app",
+                                text = strings.volumeShortcutSubtitle,
                                 fontSize = 10.sp,
                                 color = Color.LightGray
                             )
@@ -171,7 +173,7 @@ fun VolumeShortcutCard(
                 Column(modifier = Modifier.padding(top = 10.dp)) {
                     // 1. Trigger key selection (Volume +, Volume -, or Both)
                     Text(
-                        text = "Tecla de disparo:",
+                        text = strings.triggerKeyLabel,
                         fontSize = 11.sp,
                         color = Color.LightGray,
                         fontWeight = FontWeight.Medium
@@ -188,7 +190,7 @@ fun VolumeShortcutCard(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onConfigChange(config.copy(triggerButton = btn)) },
-                                label = { Text(btn.label, fontSize = 11.sp) },
+                                label = { Text(btn.localizedLabel(strings), fontSize = 11.sp) },
                                 leadingIcon = if (selected) {
                                     {
                                         Icon(
@@ -218,13 +220,13 @@ fun VolumeShortcutCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Dispositivo(s) selecionado(s):",
+                            text = strings.selectedDevicesLabel,
                             fontSize = 11.sp,
                             color = Color.LightGray,
                             fontWeight = FontWeight.Medium
                         )
                         Text(
-                            text = "${activeSelectedIds.size} de ${slavePcs.size}",
+                            text = "${activeSelectedIds.size} ${strings.ofConnector} ${slavePcs.size}",
                             fontSize = 10.sp,
                             color = if (activeSelectedIds.isNotEmpty()) StatusGreen else StatusYellow,
                             fontWeight = FontWeight.Bold
@@ -234,7 +236,7 @@ fun VolumeShortcutCard(
 
                     if (slavePcs.isEmpty()) {
                         Text(
-                            text = "Adicione pelo menos 1 PC no Slave para selecionar aqui.",
+                            text = strings.addOnePcOnSlaveHint,
                             fontSize = 11.sp,
                             color = StatusYellow
                         )
@@ -252,7 +254,7 @@ fun VolumeShortcutCard(
                                         val nextIds = if (allSelected) emptySet() else slavePcs.map { it.id }.toSet()
                                         onConfigChange(config.copy(selectedPcIds = nextIds))
                                     },
-                                    label = { Text("Todos", fontSize = 11.sp) },
+                                    label = { Text(strings.filterAll, fontSize = 11.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = StatusGreen.copy(alpha = 0.25f),
                                         selectedLabelColor = StatusGreen
@@ -301,7 +303,7 @@ fun VolumeShortcutCard(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "Selecione pelo menos um dispositivo para despertar.",
+                                    text = strings.selectAtLeastOneDeviceHint,
                                     fontSize = 10.sp,
                                     color = StatusYellow
                                 )
@@ -325,7 +327,7 @@ fun VolumeShortcutCard(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "Serviço Slave parado (necessário com ecrã desligado)",
+                                    text = strings.slaveServiceStoppedForVol,
                                     fontSize = 10.sp,
                                     color = StatusYellow,
                                     modifier = Modifier.weight(1f)
@@ -338,7 +340,7 @@ fun VolumeShortcutCard(
                                     border = BorderStroke(1.dp, StatusYellow),
                                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
                                 ) {
-                                    Text("Iniciar", fontSize = 10.sp, color = StatusYellow, fontWeight = FontWeight.Bold)
+                                    Text(strings.startButton, fontSize = 10.sp, color = StatusYellow, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -362,7 +364,7 @@ fun VolumeShortcutCard(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Deteção de volume com ecrã desligado ativa",
+                                    text = strings.screenOffVolActive,
                                     fontSize = 10.sp,
                                     color = StatusGreen,
                                     fontWeight = FontWeight.SemiBold
@@ -390,7 +392,7 @@ fun VolumeShortcutCard(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Permita 'Notificações em ecrã inteiro' para abrir a app automaticamente com o ecrã bloqueado.",
+                                        text = strings.fullScreenIntentNotice,
                                         fontSize = 10.sp,
                                         color = Color.LightGray,
                                         lineHeight = 13.sp
@@ -408,7 +410,7 @@ fun VolumeShortcutCard(
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
                                 ) {
                                     Text(
-                                        text = "Permitir Abrir no Ecrã Bloqueado",
+                                        text = strings.allowOpenLockScreenBtn,
                                         fontSize = 11.sp,
                                         color = StatusYellow,
                                         fontWeight = FontWeight.Bold
@@ -439,7 +441,7 @@ fun VolumeShortcutCard(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Serviço de Teclas (Acessibilidade) ativo",
+                                    text = strings.accessibilityActiveNotice,
                                     fontSize = 10.sp,
                                     color = StatusGreen,
                                     fontWeight = FontWeight.SemiBold
@@ -463,7 +465,7 @@ fun VolumeShortcutCard(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Opcional: Ative 'MQTT WoL — Atalho Volume' em Acessibilidade para resposta instantânea sobre o ecrã bloqueado.",
+                                        text = strings.accessibilityOptionalNotice,
                                         fontSize = 10.sp,
                                         color = Color.LightGray,
                                         lineHeight = 13.sp
@@ -481,7 +483,7 @@ fun VolumeShortcutCard(
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
                                 ) {
                                     Text(
-                                        text = "Ativar Acessibilidade",
+                                        text = strings.enableAccessibilityBtn,
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -515,7 +517,7 @@ fun VolumeShortcutCard(
                             )
                             Spacer(modifier = Modifier.width(5.dp))
                             Text(
-                                text = "Testar WoL nos ${activeSelectedIds.size} PC(s) selecionados",
+                                text = "${strings.testWolSelectedPcsPrefix} ${activeSelectedIds.size} ${strings.testWolSelectedPcsSuffix}",
                                 fontSize = 11.sp,
                                 color = StatusGreen,
                                 fontWeight = FontWeight.Bold

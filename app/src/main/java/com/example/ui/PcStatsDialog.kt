@@ -87,13 +87,13 @@ fun PcStatsDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Estatísticas do PC",
+                            text = strings.pcStatsTitle,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar")
+                        Icon(Icons.Default.Close, contentDescription = strings.close)
                     }
                 }
 
@@ -135,9 +135,9 @@ fun PcStatsDialog(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             val (statusText, statusColor) = when (pc.isOnline) {
-                                true -> "LIGADO (ONLINE)" to Color(0xFF4CAF50)
-                                false -> "DESLIGADO" to Color(0xFFEF5350)
-                                null -> "DESCONHECIDO" to Color(0xFF8D99AE)
+                                true -> strings.onlineFullUpper to Color(0xFF4CAF50)
+                                false -> strings.offlineUpper to Color(0xFFEF5350)
+                                null -> strings.uncertainUpper to Color(0xFF8D99AE)
                             }
                             Text(
                                 text = "● $statusText",
@@ -156,42 +156,42 @@ fun PcStatsDialog(
                     // Boot Duration
                     MetricRow(
                         icon = Icons.Default.Timer,
-                        label = "Tempo de Boot (Arranque)",
-                        value = if (pc.lastBootDurationSeconds != null) "${pc.lastBootDurationSeconds} segundos" else "Ainda não medido"
+                        label = strings.bootTime,
+                        value = if (pc.lastBootDurationSeconds != null) "${pc.lastBootDurationSeconds} ${strings.seconds}" else strings.notMeasuredYet
                     )
 
                     // Ping Latency
                     MetricRow(
                         icon = Icons.Default.Speed,
-                        label = "Latência / Tempo de Resposta",
-                        value = if (pc.responseTimeMs != null && pc.isOnline == true) "${pc.responseTimeMs} ms" else "Indisponível"
+                        label = strings.latencyLabel,
+                        value = if (pc.responseTimeMs != null && pc.isOnline == true) "${pc.responseTimeMs} ms" else strings.unavailable
                     )
 
                     // Success Rate & Wake Counts
                     val successRate = if (pc.totalWakeCount > 0) {
                         val rate = (pc.successfulWakeCount.toFloat() / pc.totalWakeCount * 100).toInt()
-                        "$rate% (${pc.successfulWakeCount}/${pc.totalWakeCount} pedidos)"
+                        "$rate% (${pc.successfulWakeCount}/${pc.totalWakeCount} ${strings.requestsSuffix})"
                     } else {
-                        "0 disparos"
+                        strings.zeroWakes
                     }
                     MetricRow(
                         icon = Icons.Default.Timeline,
-                        label = "Taxa de Sucesso Wake-on-LAN",
+                        label = strings.wolSuccessRateLabel,
                         value = successRate
                     )
 
                     // Last Seen Online
                     MetricRow(
                         icon = Icons.Default.Assessment,
-                        label = "Visto Online Pela Última Vez",
-                        value = if (pc.lastSeenOnlineTimestamp != null) dateFormat.format(Date(pc.lastSeenOnlineTimestamp)) else "Nunca visto online"
+                        label = strings.lastSeenOnlineLabel,
+                        value = if (pc.lastSeenOnlineTimestamp != null) dateFormat.format(Date(pc.lastSeenOnlineTimestamp)) else strings.neverSeenOnline
                     )
 
                     // Last Wake Sent
                     MetricRow(
                         icon = Icons.Default.Timer,
-                        label = "Último Wake Enviado",
-                        value = if (pc.lastWokenTimestamp != null) dateFormat.format(Date(pc.lastWokenTimestamp)) else "Nunca enviado"
+                        label = strings.lastWakeSentLabel,
+                        value = if (pc.lastWokenTimestamp != null) dateFormat.format(Date(pc.lastWokenTimestamp)) else strings.neverSent
                     )
                 }
 

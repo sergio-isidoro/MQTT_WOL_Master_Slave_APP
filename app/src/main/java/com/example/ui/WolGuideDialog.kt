@@ -36,11 +36,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.ui.theme.CyanPrimaryDark
 import com.example.ui.theme.StatusYellow
+import com.example.util.LocalStrings
 
 @Composable
 fun WolGuideDialog(onDismiss: () -> Unit) {
+    val strings = LocalStrings.current
+    val accent = MaterialTheme.colorScheme.primary
     val scrollState = rememberScrollState()
 
     Dialog(
@@ -71,12 +73,12 @@ fun WolGuideDialog(onDismiss: () -> Unit) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                             contentDescription = null,
-                            tint = CyanPrimaryDark,
+                            tint = accent,
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Guia Wake-on-LAN",
+                            text = strings.guideTitle,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -84,14 +86,14 @@ fun WolGuideDialog(onDismiss: () -> Unit) {
                     }
 
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Fechar", tint = Color.LightGray)
+                        Icon(imageVector = Icons.Default.Close, contentDescription = strings.close, tint = Color.LightGray)
                     }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    text = "Para o seu computador ligar através de Magic Packets, são necessárias 3 configurações:",
+                    text = strings.guideIntro,
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.LightGray
                 )
@@ -100,44 +102,32 @@ fun WolGuideDialog(onDismiss: () -> Unit) {
 
                 GuideSectionCard(
                     number = "1",
-                    title = "BIOS / UEFI da Placa-Mãe",
-                    content = "• Reinicie o PC e aceda à BIOS (DEL ou F2).\n" +
-                            "• Procure por: 'Power Management', 'APM Configuration' ou 'Advanced'.\n" +
-                            "• Ative: 'Wake on LAN', 'Power On by PCIe/PCI' ou 'PME Event Wake'.\n" +
-                            "• Ative suporte a estados S3/S4/S5 e desative 'EuP / ErP Ready' (para manter a placa de rede energizada quando desligado)."
+                    title = strings.guideStep1Title,
+                    content = strings.guideStep1Body
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 GuideSectionCard(
                     number = "2",
-                    title = "Configuração do Windows",
-                    content = "• Abra o 'Gestor de Dispositivos' -> Adaptadores de Rede -> Sua Placa Ethernet -> Propriedades.\n" +
-                            "• Separador 'Gestão de Energia': Marque 'Permitir que este dispositivo reactive o computador' e 'Permitir apenas Magic Packet'.\n" +
-                            "• Separador 'Avançadas': Ative 'Magic Packet para Reativar' (Wake on Magic Packet) e 'Shutdown Wake-On-Lan'.\n" +
-                            "• IMPORTANTE: Nas Opções de Energia do Windows, desative o 'Arranque Rápido' (Fast Startup), pois ele pode impedir o WoL."
+                    title = strings.guideStep2Title,
+                    content = strings.guideStep2Body
                 )
-
-                Spacer(modifier = Modifier.height(12.dp))
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 GuideSectionCard(
                     number = "3",
-                    title = "Rede Local & Wi-Fi",
-                    content = "• O PC alvo deve estar ligado por cabo de rede (Ethernet) ao router para maior fiabilidade.\n" +
-                            "• O telemóvel SLAVE deve estar ligado à mesma rede Wi-Fi local.\n" +
-                            "• O telemóvel MASTER pode estar em qualquer lugar com Internet (4G, 5G, Wi-Fi do trabalho)."
+                    title = strings.guideStep3Title,
+                    content = strings.guideStep3Body
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 GuideSectionCard(
                     number = "4",
-                    title = "Master vs Slave: Como o Nome Funciona",
-                    content = "• No MASTER: Basta cadastrar o Nome do PC (ex: 'PC Gamer'). Não necessita de MAC nem IP.\n" +
-                            "• No SLAVE: Cadastre o mesmo Nome ('PC Gamer') associado ao respetivo Endereço MAC e IP de Broadcast.\n" +
-                            "• Quando você toca em 'Wake' no Master, a ordem com o nome é enviada por MQTT. O Slave recebe o nome, faz o match na sua tabela e envia o Magic Packet!"
+                    title = strings.guideStep4Title,
+                    content = strings.guideStep4Body
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -155,7 +145,7 @@ fun WolGuideDialog(onDismiss: () -> Unit) {
                         Icon(imageVector = Icons.Default.Settings, contentDescription = null, tint = StatusYellow, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Dica: Teste primeiro o botão 'Testar Envio Local' no Slave para confirmar que o PC desperta na rede local antes de testar via MQTT.",
+                            text = strings.guideTip,
                             fontSize = 12.sp,
                             color = StatusYellow
                         )
@@ -172,6 +162,7 @@ private fun GuideSectionCard(
     title: String,
     content: String
 ) {
+    val accent = MaterialTheme.colorScheme.primary
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -182,11 +173,11 @@ private fun GuideSectionCard(
                 Surface(
                     modifier = Modifier.size(24.dp),
                     shape = RoundedCornerShape(6.dp),
-                    color = CyanPrimaryDark.copy(alpha = 0.2f),
-                    border = BorderStroke(1.dp, CyanPrimaryDark)
+                    color = accent.copy(alpha = 0.2f),
+                    border = BorderStroke(1.dp, accent)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text(text = number, color = CyanPrimaryDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        Text(text = number, color = accent, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
                 }
                 Spacer(modifier = Modifier.width(8.dp))

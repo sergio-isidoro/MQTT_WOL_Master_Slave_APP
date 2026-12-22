@@ -38,6 +38,25 @@ Both devices communicate exclusively through an MQTT broker (public brokers like
 
 ---
 
+## Screenshots
+
+*(Captured from a live device with personal PC names, MAC addresses, IP addresses, broker hostname, and MQTT topics redacted.)*
+
+| Slave Landscape Dashboard (3-Column AMOLED) | Hardware Volume Button Shortcut (Screen Off) |
+| :---: | :---: |
+| <img src="docs/screenshots/slave_dashboard.png" width="440" alt="Slave Landscape Dashboard" /> | <img src="docs/screenshots/slave_volume_shortcut.png" width="440" alt="Volume Button Shortcut" /> |
+
+| Color Themes (6 Dark / AMOLED Palettes) | Filterable Event Log Viewer (100 Entries) |
+| :---: | :---: |
+| <img src="docs/screenshots/settings_themes.png" width="440" alt="Color Themes Settings" /> | <img src="docs/screenshots/log_viewer.png" width="440" alt="Filterable Log Viewer" /> |
+
+<p align="center">
+  <img src="docs/screenshots/settings_language.png" width="520" alt="Language Settings (6 Languages)" /><br />
+  <sub>Settings — Language Selection (Português, English, Español, Français, Deutsch, Italiano)</sub>
+</p>
+
+---
+
 ## Core Features
 
 ### Master Mode
@@ -65,7 +84,7 @@ Both devices communicate exclusively through an MQTT broker (public brokers like
 - **QR Code & Text Sync (`QrSyncDialog`):** Transfers broker host, port, TLS (`useSsl`), topics, and HMAC `sharedSecret` between devices. Optional checkboxes allow including MQTT credentials and full Slave PC definitions (MAC/IP/ports/webhook/auto-launch).
 - **Full JSON Backup & Restore:** Copy a complete configuration backup (MQTT, timing, Master PCs, Slave PCs, schedules) to the clipboard and restore it in Settings.
 - **Themes & Display Controls:** 6 dark/AMOLED themes (`Cyber Cyan`, `Emerald Matrix`, `Sunset Amber`, `Electric Purple`, `Crimson Red`, `Midnight OLED`), **Keep Screen On**, Orientation lock (`Auto` / `Portrait` / `Landscape`), and Full-Screen mode.
-- **Localization:** Full **English** and **Portuguese (PT-PT)** UI support.
+- **Localization:** Full UI localization in **6 languages** (Português, English, Español, Français, Deutsch, Italiano) with instant runtime switching.
 - **100-Entry Event Log Viewer (`LogViewerDialog`):** Filterable by level (`INFO`, `SUCCESS`, `WARN`, `ERROR`) with one-tap clipboard export.
 - **Safety Confirmations:** Confirmation dialogs before deleting PCs, deleting schedules, or sending remote power commands.
 

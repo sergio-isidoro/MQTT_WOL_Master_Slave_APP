@@ -113,7 +113,6 @@ import com.example.model.MasterPc
 import com.example.model.MqttConnectionState
 import com.example.model.ScreenOrientationMode
 import com.example.mqtt.MqttManager
-import com.example.ui.theme.CyanPrimaryDark
 import com.example.ui.theme.StatusGreen
 import com.example.ui.theme.StatusRed
 import com.example.ui.theme.StatusYellow
@@ -212,13 +211,13 @@ fun MasterScreen(
     fun sendPingCommand() {
         vibratePhone()
         viewModel.sendPingCommand()
-        Toast.makeText(context, "Ping enviado ao Slave...", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, strings.pingSentToast, Toast.LENGTH_SHORT).show()
     }
 
     fun sendBroadcastWakeAll() {
         vibratePhone()
         viewModel.sendBroadcastWakeAll()
-        Toast.makeText(context, "Ordem de Wake enviada a todos os PCs!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, strings.wakeAllSentToast, Toast.LENGTH_SHORT).show()
     }
 
     fun copyLogsToClipboard() {
@@ -228,7 +227,7 @@ fun MasterScreen(
         }
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("Master Logs", text))
-        Toast.makeText(context, "Logs copiados para a área de transferência!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, strings.logsCopiedToast, Toast.LENGTH_SHORT).show()
     }
 
     Scaffold(
@@ -248,7 +247,7 @@ fun MasterScreen(
                     shape = CircleShape,
                     modifier = Modifier.testTag("add_master_pc_fab")
                 ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = "Adicionar PC")
+                    Icon(imageVector = Icons.Default.Add, contentDescription = strings.addPc)
                 }
             }
         }
@@ -310,10 +309,10 @@ fun MasterScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "DEVICES (${masterPcs.size})",
+                                    text = "${strings.devicesSection} (${masterPcs.size})",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = CyanPrimaryDark,
+                                    color = accent,
                                     letterSpacing = 1.sp
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -321,7 +320,7 @@ fun MasterScreen(
                                         onClick = { requestCheckStatus() },
                                         modifier = Modifier.size(28.dp).testTag("landscape_check_all_btn")
                                     ) {
-                                        Icon(Icons.Default.Sync, contentDescription = "Verificar Todos", tint = CyanPrimaryDark, modifier = Modifier.size(16.dp))
+                                        Icon(Icons.Default.Sync, contentDescription = strings.verifyAll, tint = accent, modifier = Modifier.size(16.dp))
                                     }
                                     IconButton(
                                         onClick = {
@@ -330,7 +329,7 @@ fun MasterScreen(
                                         },
                                         modifier = Modifier.size(28.dp).testTag("landscape_add_pc_btn")
                                     ) {
-                                        Icon(Icons.Default.Add, contentDescription = "Novo PC", tint = CyanPrimaryDark, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Default.Add, contentDescription = strings.addPc, tint = accent, modifier = Modifier.size(18.dp))
                                     }
                                 }
                             }
@@ -342,7 +341,7 @@ fun MasterScreen(
                                 if (masterPcs.isEmpty()) {
                                     item {
                                         Text(
-                                            text = "Nenhum computador cadastrado. Toque em '+' para adicionar.",
+                                            text = strings.noPcsMasterShortHint,
                                             fontSize = 11.sp,
                                             color = Color.Gray,
                                             modifier = Modifier.padding(12.dp)
@@ -546,7 +545,7 @@ fun MasterScreen(
                                         if (logs.isEmpty()) {
                                             item {
                                                 Text(
-                                                    text = "A aguardar eventos...",
+                                                    text = strings.waitingEvents,
                                                     fontSize = 10.sp,
                                                     color = Color.Gray,
                                                     fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
@@ -671,15 +670,15 @@ fun MasterScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "LISTA DE DISPOSITIVOS (${masterPcs.size})",
+                                    text = "${strings.devicesListSection} (${masterPcs.size})",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = CyanPrimaryDark,
+                                    color = accent,
                                     letterSpacing = 1.sp
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     TextButtonWithIcon(
-                                        text = "Verificar Todos",
+                                        text = strings.verifyAll,
                                         icon = Icons.Default.Sync,
                                         onClick = { requestCheckStatus() }
                                     )
@@ -691,7 +690,7 @@ fun MasterScreen(
                                         },
                                         modifier = Modifier.size(30.dp).testTag("master_add_pc_btn")
                                     ) {
-                                        Icon(Icons.Default.Add, contentDescription = "Novo PC", tint = CyanPrimaryDark, modifier = Modifier.size(20.dp))
+                                        Icon(Icons.Default.Add, contentDescription = strings.addPc, tint = accent, modifier = Modifier.size(20.dp))
                                     }
                                 }
                             }
@@ -711,12 +710,12 @@ fun MasterScreen(
                                             .padding(14.dp),
                                         horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
-                                        Icon(imageVector = Icons.Default.Computer, contentDescription = null, tint = CyanPrimaryDark, modifier = Modifier.size(26.dp))
+                                        Icon(imageVector = Icons.Default.Computer, contentDescription = null, tint = accent, modifier = Modifier.size(26.dp))
                                         Spacer(modifier = Modifier.height(6.dp))
-                                        Text("Nenhum Computador Cadastrado", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color.White)
+                                        Text(strings.noPcsMasterTitle, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color.White)
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
-                                            text = "Toque no botão '+' acima para adicionar o computador que o Slave acordará.",
+                                            text = strings.noPcsMasterHint,
                                             fontSize = 11.sp,
                                             color = Color.LightGray,
                                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -858,9 +857,14 @@ fun MasterScreen(
     }
 
     pendingPowerAction?.let { (pc, action) ->
+        val actionLabel = when (action) {
+            RemotePowerAction.SHUTDOWN -> strings.shutdown
+            RemotePowerAction.REBOOT -> strings.reboot
+            RemotePowerAction.SLEEP -> strings.sleep
+        }
         AlertDialog(
             onDismissRequest = { pendingPowerAction = null },
-            title = { Text("${action.name} • ${pc.name}") },
+            title = { Text("$actionLabel • ${pc.name}") },
             text = { Text(strings.confirmPowerActionMsg) },
             confirmButton = {
                 Button(
@@ -870,7 +874,7 @@ fun MasterScreen(
                         pendingPowerAction = null
                     }
                 ) {
-                    Text(action.wireName.uppercase())
+                    Text(actionLabel.uppercase())
                 }
             },
             dismissButton = {
@@ -1060,7 +1064,7 @@ private fun MasterHeader(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text(if (isFullScreen) "Ecrã Total (Ativo)" else strings.fullScreen) },
+                            text = { Text(if (isFullScreen) strings.fullScreenActive else strings.fullScreen) },
                             leadingIcon = { Icon(Icons.Default.ScreenRotation, contentDescription = null, tint = if (isFullScreen) MaterialTheme.colorScheme.primary else Color.LightGray) },
                             onClick = {
                                 showMoreMenu = false
@@ -1087,11 +1091,12 @@ private fun OnlineStatusBadge(
     isOnline: Boolean?,
     isChecking: Boolean
 ) {
+    val strings = LocalStrings.current
     val (color, text) = when {
-        isChecking -> Pair(StatusYellow, "A VERIFICAR")
-        isOnline == true -> Pair(StatusGreen, "LIGADO")
-        isOnline == false -> Pair(StatusRed, "DESLIGADO")
-        else -> Pair(Color.Gray, "INCERTO")
+        isChecking -> Pair(StatusYellow, strings.checkingUpper)
+        isOnline == true -> Pair(StatusGreen, strings.onlineUpper)
+        isOnline == false -> Pair(StatusRed, strings.offlineUpper)
+        else -> Pair(Color.Gray, strings.uncertainUpper)
     }
 
     Surface(
@@ -1127,13 +1132,16 @@ private fun MasterWakeHeroCard(
     onAddPc: () -> Unit,
     onCreateShortcut: () -> Unit
 ) {
+    val strings = LocalStrings.current
+    val accent = MaterialTheme.colorScheme.primary
+    val onAccent = MaterialTheme.colorScheme.onPrimary
     val isOnline = targetPc?.isOnline
     val haloColor = when {
-        targetPc == null -> CyanPrimaryDark
+        targetPc == null -> accent
         isTriggering || targetPc.isChecking -> StatusYellow
         isOnline == true -> StatusGreen
         isOnline == false -> StatusRed
-        else -> CyanPrimaryDark
+        else -> accent
     }
 
     val infiniteTransition = rememberInfiniteTransition(label = "pulse")
@@ -1173,7 +1181,7 @@ private fun MasterWakeHeroCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = targetPc?.name ?: "Nenhum PC configurado",
+                        text = targetPc?.name ?: strings.noPcSelected,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
@@ -1218,8 +1226,8 @@ private fun MasterWakeHeroCard(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.PowerSettingsNew,
-                                contentDescription = "Despertar Computador",
-                                tint = if (isTriggering) Color(0xFF003642) else if (isConnected) haloColor else Color.Gray,
+                                contentDescription = strings.wakePc,
+                                tint = if (isTriggering) onAccent else if (isConnected) haloColor else Color.Gray,
                                 modifier = Modifier.size(34.dp)
                             )
                         }
@@ -1229,7 +1237,7 @@ private fun MasterWakeHeroCard(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = if (isTriggering) "A ENVIAR ORDEM..." else "WAKE: ${targetPc.name.uppercase()}",
+                    text = if (isTriggering) strings.waking else "${strings.wakeCommandPrefix} ${targetPc.name.uppercase()}",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 0.8.sp,
@@ -1241,13 +1249,13 @@ private fun MasterWakeHeroCard(
                     Spacer(modifier = Modifier.height(4.dp))
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = CyanPrimaryDark.copy(alpha = 0.15f),
-                        border = BorderStroke(1.dp, CyanPrimaryDark.copy(alpha = 0.4f)),
+                        color = accent.copy(alpha = 0.15f),
+                        border = BorderStroke(1.dp, accent.copy(alpha = 0.4f)),
                         modifier = Modifier.clickable { onViewStats() }
                     ) {
                         Text(
-                            text = "⏱ Boot: ${targetPc.lastBootDurationSeconds}s • Ver histórico",
-                            color = CyanPrimaryDark,
+                            text = "⏱ ${strings.bootShortPrefix} ${targetPc.lastBootDurationSeconds}s • ${strings.viewHistoryShort}",
+                            color = accent,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -1273,7 +1281,7 @@ private fun MasterWakeHeroCard(
                         Icon(imageVector = Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(12.dp), tint = Color.LightGray)
                         Spacer(modifier = Modifier.width(3.dp))
                         Text(
-                            text = if (isCheckingStatus) "A verificar..." else "Verificar",
+                            text = if (isCheckingStatus) strings.checking else strings.verify,
                             fontSize = 11.sp,
                             color = Color.LightGray
                         )
@@ -1282,31 +1290,31 @@ private fun MasterWakeHeroCard(
                     OutlinedButton(
                         onClick = onViewStats,
                         shape = RoundedCornerShape(8.dp),
-                        border = BorderStroke(1.dp, CyanPrimaryDark.copy(alpha = 0.4f)),
+                        border = BorderStroke(1.dp, accent.copy(alpha = 0.4f)),
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                         modifier = Modifier.weight(0.9f).height(32.dp).testTag("view_stats_button")
                     ) {
-                        Icon(imageVector = Icons.Default.Assessment, contentDescription = null, modifier = Modifier.size(12.dp), tint = CyanPrimaryDark)
+                        Icon(imageVector = Icons.Default.Assessment, contentDescription = null, modifier = Modifier.size(12.dp), tint = accent)
                         Spacer(modifier = Modifier.width(3.dp))
-                        Text("Histórico", fontSize = 11.sp, color = CyanPrimaryDark)
+                        Text(strings.history, fontSize = 11.sp, color = accent)
                     }
 
                     OutlinedButton(
                         onClick = onCreateShortcut,
                         shape = RoundedCornerShape(8.dp),
-                        border = BorderStroke(1.dp, CyanPrimaryDark.copy(alpha = 0.4f)),
+                        border = BorderStroke(1.dp, accent.copy(alpha = 0.4f)),
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                         modifier = Modifier.weight(0.9f).height(32.dp).testTag("hero_create_shortcut_btn")
                     ) {
-                        Icon(imageVector = Icons.Default.AddHome, contentDescription = null, modifier = Modifier.size(12.dp), tint = CyanPrimaryDark)
+                        Icon(imageVector = Icons.Default.AddHome, contentDescription = null, modifier = Modifier.size(12.dp), tint = accent)
                         Spacer(modifier = Modifier.width(3.dp))
-                        Text("Atalho", fontSize = 11.sp, color = CyanPrimaryDark)
+                        Text(strings.shortcut, fontSize = 11.sp, color = accent)
                     }
                 }
             } else {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Nenhum computador pré-configurado. Adicione o seu PC para enviar ordens Wake-on-LAN via MQTT.",
+                    text = strings.noPcsHeroHint,
                     fontSize = 11.sp,
                     color = Color.LightGray,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -1316,12 +1324,12 @@ private fun MasterWakeHeroCard(
                 Button(
                     onClick = onAddPc,
                     shape = RoundedCornerShape(8.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = CyanPrimaryDark),
+                    colors = ButtonDefaults.buttonColors(containerColor = accent),
                     modifier = Modifier.height(34.dp).testTag("hero_add_first_pc_btn")
                 ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp), tint = Color(0xFF003642))
+                    Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp), tint = onAccent)
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Adicionar Computador", color = Color(0xFF003642), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    Text(strings.addComputerButton, color = onAccent, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                 }
             }
         }
@@ -1334,6 +1342,7 @@ private fun TextButtonWithIcon(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     onClick: () -> Unit
 ) {
+    val accent = MaterialTheme.colorScheme.primary
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
@@ -1341,9 +1350,9 @@ private fun TextButtonWithIcon(
             .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = CyanPrimaryDark, modifier = Modifier.size(14.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = accent, modifier = Modifier.size(14.dp))
         Spacer(modifier = Modifier.width(4.dp))
-        Text(text = text, color = CyanPrimaryDark, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = text, color = accent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -1354,6 +1363,7 @@ private fun MasterFeedbackCard(
     isError: Boolean,
     onClear: () -> Unit
 ) {
+    val strings = LocalStrings.current
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -1375,13 +1385,13 @@ private fun MasterFeedbackCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (isError) "Aviso do Slave" else "Resposta em Tempo Real",
+                        text = if (isError) strings.slaveWarningTitle else strings.realtimeResponseTitle,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                 }
-                Text("Limpar", fontSize = 11.sp, color = Color.Gray, modifier = Modifier.clickable(onClick = onClear))
+                Text(strings.clear, fontSize = 11.sp, color = Color.Gray, modifier = Modifier.clickable(onClick = onClear))
             }
 
             if (lastSentMessage != null) {
@@ -1413,6 +1423,9 @@ private fun MasterPcListItem(
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
+    val strings = LocalStrings.current
+    val accent = MaterialTheme.colorScheme.primary
+    val onAccent = MaterialTheme.colorScheme.onPrimary
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -1421,7 +1434,7 @@ private fun MasterPcListItem(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         border = BorderStroke(
             1.dp,
-            if (isSelected) CyanPrimaryDark.copy(alpha = 0.7f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
+            if (isSelected) accent.copy(alpha = 0.7f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
         )
     ) {
         Row(
@@ -1440,7 +1453,7 @@ private fun MasterPcListItem(
                     Icon(
                         imageVector = Icons.Default.Computer,
                         contentDescription = null,
-                        tint = if (isSelected) CyanPrimaryDark else Color.LightGray,
+                        tint = if (isSelected) accent else Color.LightGray,
                         modifier = Modifier.size(15.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -1460,13 +1473,13 @@ private fun MasterPcListItem(
                 Spacer(modifier = Modifier.height(1.dp))
 
                 val subText = when {
-                    pc.isChecking -> "A verificar estado real..."
+                    pc.isChecking -> strings.checkingRealStatus
                     pc.isOnline == true -> {
-                        val bootStr = if (pc.lastBootDurationSeconds != null) " • Boot: ${pc.lastBootDurationSeconds}s" else ""
-                        "Ligado (${pc.responseTimeMs ?: 0}ms)$bootStr"
+                        val bootStr = if (pc.lastBootDurationSeconds != null) " • ${strings.bootShortPrefix} ${pc.lastBootDurationSeconds}s" else ""
+                        "${strings.online} (${pc.responseTimeMs ?: 0}ms)$bootStr"
                     }
-                    pc.isOnline == false -> "Desligado na rede local"
-                    else -> "Toque para selecionar"
+                    pc.isOnline == false -> strings.offlineOnLan
+                    else -> strings.tapToSelect
                 }
                 Text(
                     text = subText,
@@ -1486,8 +1499,8 @@ private fun MasterPcListItem(
                 ) {
                     Icon(
                         imageVector = Icons.Default.AddHome,
-                        contentDescription = "Criar Atalho",
-                        tint = CyanPrimaryDark,
+                        contentDescription = strings.createShortcutDesc,
+                        tint = accent,
                         modifier = Modifier.size(15.dp)
                     )
                 }
@@ -1497,8 +1510,8 @@ private fun MasterPcListItem(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Assessment,
-                        contentDescription = "Estatísticas",
-                        tint = CyanPrimaryDark,
+                        contentDescription = strings.stats,
+                        tint = accent,
                         modifier = Modifier.size(15.dp)
                     )
                 }
@@ -1508,7 +1521,7 @@ private fun MasterPcListItem(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Editar",
+                        contentDescription = strings.edit,
                         tint = Color.LightGray,
                         modifier = Modifier.size(15.dp)
                     )
@@ -1519,7 +1532,7 @@ private fun MasterPcListItem(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Eliminar",
+                        contentDescription = strings.delete,
                         tint = Color.Gray,
                         modifier = Modifier.size(15.dp)
                     )
@@ -1529,8 +1542,8 @@ private fun MasterPcListItem(
                     onClick = onWake,
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = CyanPrimaryDark,
-                        contentColor = Color(0xFF003642)
+                        containerColor = accent,
+                        contentColor = onAccent
                     ),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                     modifier = Modifier.height(28.dp)
@@ -1541,7 +1554,7 @@ private fun MasterPcListItem(
                         modifier = Modifier.size(12.dp)
                     )
                     Spacer(modifier = Modifier.width(3.dp))
-                    Text("Wake", fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    Text(strings.wakeShort, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                 }
             }
         }
@@ -1550,6 +1563,7 @@ private fun MasterPcListItem(
 
 @Composable
 private fun MasterActivityLogCard(logs: List<com.example.model.LogEntry>) {
+    val strings = LocalStrings.current
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -1558,7 +1572,7 @@ private fun MasterActivityLogCard(logs: List<com.example.model.LogEntry>) {
         Column(modifier = Modifier.padding(12.dp)) {
             if (logs.isEmpty()) {
                 Text(
-                    text = "Nenhuma atividade registrada ainda.",
+                    text = strings.noLogsYet,
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray
                 )

@@ -112,7 +112,6 @@ import com.example.model.SlavePc
 import com.example.model.VolumeShortcutConfig
 import com.example.mqtt.MqttManager
 import com.example.service.WolSlaveService
-import com.example.ui.theme.CyanPrimaryDark
 import com.example.ui.theme.StatusGreen
 import com.example.ui.theme.StatusRed
 import com.example.ui.theme.StatusYellow
@@ -181,7 +180,7 @@ fun SlaveScreen(
         }
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         clipboard?.setPrimaryClip(ClipData.newPlainText("MQTT WoL Logs", text))
-        Toast.makeText(context, "Logs copiados para a área de transferência", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, strings.logsCopiedToast, Toast.LENGTH_SHORT).show()
     }
 
     fun testLocalMagicPacket(pc: SlavePc) = viewModel.testLocalMagicPacket(pc)
@@ -209,7 +208,7 @@ fun SlaveScreen(
                     shape = CircleShape,
                     modifier = Modifier.testTag("add_slave_pc_fab")
                 ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = "Adicionar PC no Slave")
+                    Icon(imageVector = Icons.Default.Add, contentDescription = strings.addPc)
                 }
             }
         }
@@ -269,7 +268,7 @@ fun SlaveScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "PCS NO SLAVE (${slavePcs.size})",
+                                    text = "${strings.slavePcsShortSection} (${slavePcs.size})",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = StatusGreen,
@@ -290,7 +289,7 @@ fun SlaveScreen(
                                         tint = StatusGreen
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Escanear", fontSize = 10.sp, color = StatusGreen)
+                                    Text(strings.scanShort, fontSize = 10.sp, color = StatusGreen)
                                 }
                             }
 
@@ -320,14 +319,14 @@ fun SlaveScreen(
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
-                                            text = "Nenhum PC configurado",
+                                            text = strings.noPcSelected,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = "Adicione um PC com o mesmo nome configurado no Master.",
+                                            text = strings.noPcsSlaveHint,
                                             fontSize = 10.sp,
                                             color = Color.Gray,
                                             textAlign = TextAlign.Center
@@ -381,7 +380,7 @@ fun SlaveScreen(
                             ) {
                                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("+ Adicionar PC", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text(strings.addPcShort, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
                         }
 
@@ -419,7 +418,7 @@ fun SlaveScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = "CANAL MQTT SLAVE",
+                                            text = strings.slaveMqttChannel,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = StatusGreen
@@ -429,7 +428,7 @@ fun SlaveScreen(
                                             color = if (effectiveConnectionState == MqttConnectionState.CONNECTED) StatusGreen.copy(alpha = 0.2f) else Color.Gray.copy(alpha = 0.2f)
                                         ) {
                                             Text(
-                                                text = if (effectiveConnectionState == MqttConnectionState.CONNECTED) "ONLINE" else "OFFLINE",
+                                                text = if (effectiveConnectionState == MqttConnectionState.CONNECTED) strings.onlineUpper else strings.offlineUpper,
                                                 color = if (effectiveConnectionState == MqttConnectionState.CONNECTED) StatusGreen else Color.LightGray,
                                                 fontSize = 9.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -445,7 +444,7 @@ fun SlaveScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Column {
-                                            Text("Tópico de Ordens (Escuta):", fontSize = 10.sp, color = Color.Gray)
+                                            Text(strings.cmdTopicListenLabel, fontSize = 10.sp, color = Color.Gray)
                                             Text(
                                                 text = mqttConfig.commandTopic,
                                                 fontSize = 11.sp,
@@ -455,11 +454,11 @@ fun SlaveScreen(
                                             )
                                         }
                                         Column(horizontalAlignment = Alignment.End) {
-                                            Text("Tópico de Status / ACK:", fontSize = 10.sp, color = Color.Gray)
+                                            Text(strings.statusTopicAckLabel, fontSize = 10.sp, color = Color.Gray)
                                             Text(
                                                 text = mqttConfig.statusTopic,
                                                 fontSize = 11.sp,
-                                                color = CyanPrimaryDark,
+                                                color = MaterialTheme.colorScheme.primary,
                                                 fontFamily = FontFamily.Monospace,
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -478,7 +477,7 @@ fun SlaveScreen(
                                             color = Color.LightGray
                                         )
                                         Text(
-                                            text = if (isServiceRunning) "2º Plano Ativo" else "Parado",
+                                            text = if (isServiceRunning) strings.bgActiveShort else strings.stoppedShort,
                                             fontSize = 10.sp,
                                             color = if (isServiceRunning) StatusGreen else StatusRed,
                                             fontWeight = FontWeight.Bold
@@ -512,7 +511,7 @@ fun SlaveScreen(
                                         tint = StatusGreen
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Testar WoL em Todos os PCs", fontSize = 11.sp, color = StatusGreen, fontWeight = FontWeight.Bold)
+                                    Text(strings.testWolAllPcs, fontSize = 11.sp, color = StatusGreen, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -531,7 +530,7 @@ fun SlaveScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("CONSOLE DO SLAVE", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = StatusGreen)
+                                    Text(strings.slaveConsoleTitle, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = StatusGreen)
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Surface(
                                         shape = CircleShape,
@@ -561,7 +560,7 @@ fun SlaveScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.ContentCopy,
-                                            contentDescription = "Copiar logs",
+                                            contentDescription = strings.copyLogsDesc,
                                             tint = Color.LightGray,
                                             modifier = Modifier.size(14.dp)
                                         )
@@ -574,7 +573,7 @@ fun SlaveScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.DeleteSweep,
-                                            contentDescription = "Limpar logs",
+                                            contentDescription = strings.clearLogsDesc,
                                             tint = Color.Gray,
                                             modifier = Modifier.size(14.dp)
                                         )
@@ -630,7 +629,7 @@ fun SlaveScreen(
                                     Icon(imageVector = Icons.Default.Sync, contentDescription = null, tint = StatusGreen, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
-                                        text = "Verificação de estado dos PCs: ${if (timingConfig.isAutoCheckEnabled) "A cada ${timingConfig.intervalSeconds}s (envia atualizações ao Master)" else "Manual"}",
+                                        text = "${strings.pcCheckStatusPrefix} ${if (timingConfig.isAutoCheckEnabled) "${strings.everyPrefix} ${timingConfig.intervalSeconds}s ${strings.sendsUpdatesToMasterSuffix}" else strings.manualMode}",
                                         fontSize = 11.sp,
                                         color = Color(0xFFE8F5E9)
                                     )
@@ -655,7 +654,7 @@ fun SlaveScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "COMPUTADORES NO SLAVE (${slavePcs.size})",
+                                    text = "${strings.slavePcsSection} (${slavePcs.size})",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = StatusGreen,
@@ -668,7 +667,7 @@ fun SlaveScreen(
                                 ) {
                                     Icon(Icons.Default.DeviceHub, contentDescription = null, modifier = Modifier.size(14.dp), tint = StatusGreen)
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Escanear Rede", fontSize = 11.sp, color = StatusGreen)
+                                    Text(strings.scanNetwork, fontSize = 11.sp, color = StatusGreen)
                                 }
                             }
                         }
@@ -689,7 +688,7 @@ fun SlaveScreen(
                                             .padding(24.dp),
                                         horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
-                                        Text("Nenhum PC configurado no Slave", color = Color.LightGray)
+                                        Text(strings.noPcsSlave, color = Color.LightGray)
                                         Spacer(modifier = Modifier.height(8.dp))
                                         Button(
                                             onClick = {
@@ -699,7 +698,7 @@ fun SlaveScreen(
                                             shape = RoundedCornerShape(10.dp),
                                             colors = ButtonDefaults.buttonColors(containerColor = StatusGreen, contentColor = Color(0xFF003314))
                                         ) {
-                                            Text("Cadastrar PC no Slave")
+                                            Text(strings.registerPcOnSlave)
                                         }
                                     }
                                 }
@@ -908,7 +907,7 @@ private fun SlaveHeader(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (isServiceRunning) "2º Plano: Ativo (24/7)" else strings.serviceStopped,
+                        text = if (isServiceRunning) strings.serviceActive else strings.serviceStopped,
                         fontSize = 11.sp,
                         color = Color.LightGray
                     )
@@ -985,7 +984,7 @@ private fun SlaveHeader(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text(if (isFullScreen) "Ecrã Total (Ativo)" else strings.fullScreen) },
+                            text = { Text(if (isFullScreen) strings.fullScreenActive else strings.fullScreen) },
                             leadingIcon = { Icon(Icons.Default.ScreenRotation, contentDescription = null, tint = if (isFullScreen) StatusGreen else Color.LightGray) },
                             onClick = {
                                 showMoreMenu = false
@@ -1057,7 +1056,7 @@ private fun SlaveHeader(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (keepScreenOn) "Ecrã: ON" else "Ecrã: Auto",
+                        text = if (keepScreenOn) strings.screenOnShort else strings.screenAutoShort,
                         fontSize = 12.sp,
                         color = if (keepScreenOn) StatusGreen else Color.LightGray
                     )
@@ -1113,7 +1112,7 @@ private fun SlaveHeader(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (isFullScreen) "Ecrã: Total" else "Ecrã Total",
+                        text = if (isFullScreen) strings.fullScreenOnShort else strings.fullScreenShort,
                         fontSize = 12.sp,
                         color = Color.White
                     )
@@ -1151,6 +1150,7 @@ private fun WifiStatusCard(
     wifiStatus: NetworkUtils.WifiStatus,
     onRefresh: () -> Unit
 ) {
+    val strings = LocalStrings.current
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -1177,7 +1177,7 @@ private fun WifiStatusCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (wifiStatus.isConnected) "Rede Local Wi-Fi Conectada" else "Aviso: Sem Conexão Wi-Fi",
+                        text = if (wifiStatus.isConnected) strings.wifiConnectedTitle else strings.wifiDisconnectedWarning,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 13.sp
@@ -1185,7 +1185,7 @@ private fun WifiStatusCard(
                 }
 
                 IconButton(onClick = onRefresh, modifier = Modifier.size(26.dp)) {
-                    Icon(imageVector = Icons.Default.Refresh, contentDescription = "Atualizar Wi-Fi", tint = Color.LightGray, modifier = Modifier.size(16.dp))
+                    Icon(imageVector = Icons.Default.Refresh, contentDescription = strings.refreshWifiDesc, tint = Color.LightGray, modifier = Modifier.size(16.dp))
                 }
             }
 
@@ -1196,12 +1196,12 @@ private fun WifiStatusCard(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column {
-                        Text("IP Local do Telemóvel:", fontSize = 10.sp, color = Color.Gray)
+                        Text(strings.phoneLocalIpLabel, fontSize = 10.sp, color = Color.Gray)
                         Text(wifiStatus.ipAddress, fontSize = 12.sp, color = Color.White, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("IP de Broadcast:", fontSize = 10.sp, color = Color.Gray)
-                        Text(wifiStatus.broadcastAddress, fontSize = 12.sp, color = CyanPrimaryDark, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+                        Text("${strings.broadcastIp}:", fontSize = 10.sp, color = Color.Gray)
+                        Text(wifiStatus.broadcastAddress, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -1214,6 +1214,7 @@ private fun SlaveFeedbackMessageCard(
     message: String?,
     onClear: () -> Unit
 ) {
+    val strings = LocalStrings.current
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -1221,7 +1222,7 @@ private fun SlaveFeedbackMessageCard(
         border = BorderStroke(
             1.dp,
             if (message != null) {
-                if (message.contains("Falha") || message.contains("inválido") || message.contains("não encontrado") || message.contains("Aviso"))
+                if (message.contains("Falha") || message.contains("inválido") || message.contains("não encontrado") || message.contains("Aviso") || message.contains("Error", ignoreCase = true) || message.contains("Failed", ignoreCase = true))
                     StatusRed.copy(alpha = 0.5f)
                 else
                     StatusGreen.copy(alpha = 0.5f)
@@ -1245,7 +1246,7 @@ private fun SlaveFeedbackMessageCard(
                     imageVector = if (message != null) Icons.Default.Bolt else Icons.Default.DeviceHub,
                     contentDescription = null,
                     tint = if (message != null) {
-                        if (message.contains("Falha") || message.contains("inválido") || message.contains("não encontrado") || message.contains("Aviso"))
+                        if (message.contains("Falha") || message.contains("inválido") || message.contains("não encontrado") || message.contains("Aviso") || message.contains("Error", ignoreCase = true) || message.contains("Failed", ignoreCase = true))
                             StatusRed
                         else
                             StatusGreen
@@ -1257,7 +1258,7 @@ private fun SlaveFeedbackMessageCard(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = if (message != null) "MENSAGENS & EVENTOS WOL" else "ESTADO DO CANAL SLAVE",
+                        text = if (message != null) strings.wolEventsTitle else strings.slaveChannelStatusTitle,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (message != null) StatusGreen else Color.LightGray,
@@ -1265,7 +1266,7 @@ private fun SlaveFeedbackMessageCard(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = message ?: "A aguardar ordens WoL ou verificações do Master...",
+                        text = message ?: strings.waitingMasterCommands,
                         fontSize = 12.sp,
                         fontWeight = if (message != null) FontWeight.SemiBold else FontWeight.Normal,
                         color = if (message != null) Color.White else Color.Gray,
@@ -1283,7 +1284,7 @@ private fun SlaveFeedbackMessageCard(
                     modifier = Modifier.height(30.dp),
                     border = BorderStroke(1.dp, Color.Gray.copy(alpha = 0.6f))
                 ) {
-                    Text("Limpar", fontSize = 11.sp, color = Color.White)
+                    Text(strings.clear, fontSize = 11.sp, color = Color.White)
                 }
             }
         }
@@ -1303,6 +1304,8 @@ private fun SlavePcCard(
     onDelete: () -> Unit
 ) {
     val context = LocalContext.current
+    val strings = LocalStrings.current
+    val accent = MaterialTheme.colorScheme.primary
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -1336,13 +1339,13 @@ private fun SlavePcCard(
                         },
                         modifier = Modifier.size(28.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.AddHome, contentDescription = "Criar Atalho", tint = StatusGreen, modifier = Modifier.size(16.dp))
+                        Icon(imageVector = Icons.Default.AddHome, contentDescription = strings.createShortcutDesc, tint = StatusGreen, modifier = Modifier.size(16.dp))
                     }
                     IconButton(onClick = onEdit, modifier = Modifier.size(28.dp)) {
-                        Icon(imageVector = Icons.Default.Edit, contentDescription = "Editar PC", tint = Color.LightGray, modifier = Modifier.size(16.dp))
+                        Icon(imageVector = Icons.Default.Edit, contentDescription = strings.editPc, tint = Color.LightGray, modifier = Modifier.size(16.dp))
                     }
                     IconButton(onClick = onDelete, modifier = Modifier.size(28.dp)) {
-                        Icon(imageVector = Icons.Default.Delete, contentDescription = "Eliminar PC", tint = Color.Gray, modifier = Modifier.size(16.dp))
+                        Icon(imageVector = Icons.Default.Delete, contentDescription = strings.deletePc, tint = Color.Gray, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -1354,11 +1357,11 @@ private fun SlavePcCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text("MAC Address:", fontSize = 10.sp, color = Color.Gray)
+                    Text("${strings.macAddress}:", fontSize = 10.sp, color = Color.Gray)
                     Text(pc.macAddress, fontSize = 12.sp, color = StatusGreen, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("IP Local de Sondagem:", fontSize = 10.sp, color = Color.Gray)
+                    Text(strings.probeIpLabel, fontSize = 10.sp, color = Color.Gray)
                     Text(pc.ipAddress, fontSize = 12.sp, color = Color.LightGray, fontFamily = FontFamily.Monospace)
                 }
             }
@@ -1369,20 +1372,20 @@ private fun SlavePcCard(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CyanPrimaryDark.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
+                        .background(accent.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Launch,
                         contentDescription = null,
-                        tint = CyanPrimaryDark,
+                        tint = accent,
                         modifier = Modifier.size(13.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Auto-abrir ao ligar: ${pc.launchAppName ?: pc.launchPackageOnWake}",
+                        text = "${strings.autoOpenOnWakePrefix} ${pc.launchAppName ?: pc.launchPackageOnWake}",
                         fontSize = 11.sp,
-                        color = CyanPrimaryDark,
+                        color = accent,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         fontWeight = FontWeight.Medium
@@ -1392,6 +1395,7 @@ private fun SlavePcCard(
 
             if (volumeShortcutConfig.enabled) {
                 val isVolTarget = pc.id in volumeShortcutConfig.selectedPcIds
+                val btnLabel = volumeShortcutConfig.triggerButton.localizedLabel(strings)
                 Spacer(modifier = Modifier.height(6.dp))
                 Surface(
                     modifier = Modifier
@@ -1420,9 +1424,9 @@ private fun SlavePcCard(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = if (isVolTarget)
-                                    "Selecionado para ${volumeShortcutConfig.triggerButton.label} (Ecrã Desligado)"
+                                    "${strings.selectedForVolumePrefix} $btnLabel ${strings.screenOffTag}"
                                 else
-                                    "Toque para incluir no atalho ${volumeShortcutConfig.triggerButton.label}",
+                                    "${strings.tapToIncludeVolumePrefix} $btnLabel",
                                 fontSize = 10.sp,
                                 color = if (isVolTarget) StatusGreen else Color.LightGray,
                                 fontWeight = if (isVolTarget) FontWeight.Bold else FontWeight.Normal
@@ -1453,7 +1457,7 @@ private fun SlavePcCard(
                 ) {
                     Icon(imageVector = Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(if (isChecking) "A verificar..." else "Sondar IP", fontSize = 11.sp)
+                    Text(if (isChecking) strings.checking else strings.probeIpButton, fontSize = 11.sp)
                 }
 
                 Button(
@@ -1471,7 +1475,7 @@ private fun SlavePcCard(
                 ) {
                     Icon(imageVector = Icons.Default.PowerSettingsNew, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(if (isTesting) "A disparar..." else "Testar WoL", fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    Text(if (isTesting) strings.firingEllipsis else strings.testWolButton, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                 }
             }
         }
@@ -1480,11 +1484,12 @@ private fun SlavePcCard(
 
 @Composable
 private fun SlaveStatusBadge(isOnline: Boolean?, isChecking: Boolean) {
+    val strings = LocalStrings.current
     val (color, text) = when {
-        isChecking -> Pair(StatusYellow, "A VERIFICAR")
-        isOnline == true -> Pair(StatusGreen, "LIGADO")
-        isOnline == false -> Pair(StatusRed, "DESLIGADO")
-        else -> Pair(Color.Gray, "INCERTO")
+        isChecking -> Pair(StatusYellow, strings.checkingUpper)
+        isOnline == true -> Pair(StatusGreen, strings.onlineUpper)
+        isOnline == false -> Pair(StatusRed, strings.offlineUpper)
+        else -> Pair(Color.Gray, strings.uncertainUpper)
     }
 
     Surface(
@@ -1527,9 +1532,10 @@ private fun TerminalLogCard(
                 .padding(10.dp)
         ) {
             val displayLogs = logs.take(5)
+            val strings = LocalStrings.current
             if (displayLogs.isEmpty()) {
                 Text(
-                    text = "Aguardando ordens MQTT do Master...",
+                    text = strings.waitingMqttOrders,
                     color = Color.DarkGray,
                     fontSize = 10.sp,
                     fontFamily = FontFamily.Monospace

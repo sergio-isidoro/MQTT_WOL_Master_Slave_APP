@@ -93,7 +93,7 @@ fun NetworkScannerDialog(
                     dev.copy(isAlreadyConfigured = alreadyAdded)
                 }
             } catch (e: Exception) {
-                Toast.makeText(context, "Erro na varredura: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "${strings.scanErrorPrefix} ${e.message}", Toast.LENGTH_SHORT).show()
             } finally {
                 isScanning = false
             }
@@ -135,20 +135,20 @@ fun NetworkScannerDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Varredura de Rede (ARP)",
+                            text = strings.networkScannerTitle,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar")
+                        Icon(Icons.Default.Close, contentDescription = strings.close)
                     }
                 }
 
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "Deteta automaticamente computadores na mesma rede Wi-Fi para preencher o MAC e IP sem digitação manual.",
+                    text = strings.networkScannerDesc,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -163,7 +163,7 @@ fun NetworkScannerDialog(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "A sondar sub-rede local...",
+                                text = strings.scanningSubnet,
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -187,7 +187,7 @@ fun NetworkScannerDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${discoveredDevices.size} dispositivos encontrados na rede",
+                            text = "${discoveredDevices.size} ${strings.devicesFoundSuffix}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
@@ -198,7 +198,7 @@ fun NetworkScannerDialog(
                         ) {
                             Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Reescanear")
+                            Text(strings.rescanBtn)
                         }
                     }
                 }
@@ -239,7 +239,7 @@ fun NetworkScannerDialog(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Nenhum dispositivo detetado na sub-rede.",
+                                text = strings.noDevicesDetected,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -273,6 +273,7 @@ private fun DiscoveredDeviceCard(
     device: DiscoveredDevice,
     onSelect: () -> Unit
 ) {
+    val strings = LocalStrings.current
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -314,7 +315,7 @@ private fun DiscoveredDeviceCard(
 
                 Column {
                     Text(
-                        text = if (device.hostname.isNotBlank()) device.hostname else "Dispositivo IP ${device.ip}",
+                        text = if (device.hostname.isNotBlank()) device.hostname else "${strings.deviceIpPrefix} ${device.ip}",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -333,7 +334,7 @@ private fun DiscoveredDeviceCard(
                         )
                     } else {
                         Text(
-                            text = "MAC: Aguardar ARP",
+                            text = "MAC: ${strings.waitingArp}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.outline
                         )
@@ -347,13 +348,13 @@ private fun DiscoveredDeviceCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         Icons.Default.CheckCircle,
-                        contentDescription = "Já configurado",
+                        contentDescription = strings.alreadyConfiguredDesc,
                         tint = Color(0xFF4CAF50),
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "Adicionado",
+                        text = strings.addedLabel,
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFF4CAF50)
                     )
@@ -363,7 +364,7 @@ private fun DiscoveredDeviceCard(
                     onClick = onSelect,
                     modifier = Modifier.testTag("select_device_${device.ip.replace(".", "_")}")
                 ) {
-                    Text("Usar", fontSize = 12.sp)
+                    Text(strings.useBtn, fontSize = 12.sp)
                 }
             }
         }

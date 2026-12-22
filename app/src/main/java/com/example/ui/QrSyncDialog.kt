@@ -190,13 +190,13 @@ fun QrSyncDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Sincronização QR Code",
+                            text = strings.qrSyncTitle,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar")
+                        Icon(Icons.Default.Close, contentDescription = strings.close)
                     }
                 }
 
@@ -216,13 +216,13 @@ fun QrSyncDialog(
                     Tab(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        text = { Text("Gerar QR (Exportar)", fontWeight = FontWeight.SemiBold) },
+                        text = { Text(strings.qrTabGenerate, fontWeight = FontWeight.SemiBold) },
                         icon = { Icon(Icons.Default.QrCode, contentDescription = null, modifier = Modifier.size(18.dp)) }
                     )
                     Tab(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
-                        text = { Text("Ler QR / Colar", fontWeight = FontWeight.SemiBold) },
+                        text = { Text(strings.qrTabScanPaste, fontWeight = FontWeight.SemiBold) },
                         icon = { Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp)) }
                     )
                 }
@@ -238,7 +238,7 @@ fun QrSyncDialog(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Aponte a câmara do outro dispositivo para sincronizar instantaneamente o broker MQTT e todos os nomes dos PCs.",
+                            text = strings.qrExportDesc,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -256,7 +256,7 @@ fun QrSyncDialog(
                             ) {
                                 Image(
                                     bitmap = bmp.asImageBitmap(),
-                                    contentDescription = "QR Code de Sincronização",
+                                    contentDescription = strings.qrSyncTitle,
                                     modifier = Modifier.fillMaxSize()
                                 )
                             }
@@ -265,7 +265,7 @@ fun QrSyncDialog(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         Text(
-                            text = "PCs incluídos: ${pcNames.joinToString(", ")}",
+                            text = "${strings.pcsIncludedLabel} ${pcNames.joinToString(", ")}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -312,20 +312,20 @@ fun QrSyncDialog(
                                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 val clip = ClipData.newPlainText("MQTT_WOL_SYNC", qrJsonString)
                                 cm.setPrimaryClip(clip)
-                                Toast.makeText(context, "Código copiado para a área de transferência!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, strings.codeCopiedToast, Toast.LENGTH_SHORT).show()
                             },
                             modifier = Modifier.fillMaxWidth().testTag("copy_sync_code_button")
                         ) {
                             Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Copiar Código Texto")
+                            Text(strings.copyTextCodeBtn)
                         }
                     }
                 } else {
                     // TAB 1: SCAN QR CODE / PASTE
                     QrScanView(
                         onQrScanned = { payloadStr ->
-                            parseAndImport(payloadStr, context, onImportSyncData, onDismiss)
+                            parseAndImport(payloadStr, context, strings, onImportSyncData, onDismiss)
                         }
                     )
                 }
@@ -339,6 +339,7 @@ private fun QrScanView(
     onQrScanned: (String) -> Unit
 ) {
     val context = LocalContext.current
+    val strings = LocalStrings.current
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
@@ -378,7 +379,7 @@ private fun QrScanView(
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "Aponte a câmara para o QR Code exibido no outro telemóvel",
+                text = strings.pointCameraToQr,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -400,7 +401,7 @@ private fun QrScanView(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Permissão de câmara necessária para ler o QR Code diretamente.",
+                        text = strings.cameraPermissionNeeded,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -408,7 +409,7 @@ private fun QrScanView(
                     Button(onClick = { launcher.launch(Manifest.permission.CAMERA) }) {
                         Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Permitir Câmara")
+                        Text(strings.allowCameraBtn)
                     }
                 }
             }
@@ -424,7 +425,7 @@ private fun QrScanView(
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = "Ou colar código de sincronização:",
+                    text = strings.orPasteSyncCode,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -432,7 +433,7 @@ private fun QrScanView(
                 OutlinedTextField(
                     value = manualCodeText,
                     onValueChange = { manualCodeText = it },
-                    label = { Text("Código JSON copiado") },
+                    label = { Text(strings.copiedJsonCodeLabel) },
                     modifier = Modifier.fillMaxWidth().testTag("paste_code_input"),
                     maxLines = 3,
                     trailingIcon = {
@@ -445,7 +446,7 @@ private fun QrScanView(
                                 }
                             }
                         ) {
-                            Icon(Icons.Default.ContentPaste, contentDescription = "Colar")
+                            Icon(Icons.Default.ContentPaste, contentDescription = strings.pasteDesc)
                         }
                     },
                     colors = OutlinedTextFieldDefaults.colors(
@@ -459,7 +460,7 @@ private fun QrScanView(
                         if (manualCodeText.isNotBlank()) {
                             onQrScanned(manualCodeText)
                         } else {
-                            Toast.makeText(context, "Cole o código antes de importar", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, strings.pasteBeforeImportToast, Toast.LENGTH_SHORT).show()
                         }
                     },
                     modifier = Modifier.fillMaxWidth().testTag("import_sync_button"),
@@ -467,7 +468,7 @@ private fun QrScanView(
                 ) {
                     Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Importar Configurações")
+                    Text(strings.importConfigBtn)
                 }
             }
         }
@@ -653,6 +654,7 @@ private fun rotateYData(
 private fun parseAndImport(
     raw: String,
     context: Context,
+    strings: com.example.util.AppStrings,
     onImport: (QrSyncData) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -700,7 +702,7 @@ private fun parseAndImport(
         }
 
         if (pcs.isEmpty() && fullSlavePcs.isEmpty()) {
-            Toast.makeText(context, "Código lido sem PCs especificados!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, strings.qrNoPcsToast, Toast.LENGTH_SHORT).show()
         }
 
         val data = QrSyncData(
@@ -717,10 +719,10 @@ private fun parseAndImport(
             fullSlavePcs = fullSlavePcs
         )
         onImport(data)
-        Toast.makeText(context, "Sincronizado com sucesso! ${if (fullSlavePcs.isNotEmpty()) fullSlavePcs.size else pcs.size} PCs importados.", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, "${strings.qrSyncSuccessPrefix} ${if (fullSlavePcs.isNotEmpty()) fullSlavePcs.size else pcs.size} ${strings.qrSyncSuccessSuffix}", Toast.LENGTH_LONG).show()
         onDismiss()
     } catch (e: Exception) {
-        Toast.makeText(context, "Formato QR inválido: ${e.message}", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "${strings.qrInvalidFormatPrefix} ${e.message}", Toast.LENGTH_SHORT).show()
     }
 }
 

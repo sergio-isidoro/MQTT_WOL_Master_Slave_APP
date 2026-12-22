@@ -151,20 +151,20 @@ fun ScheduleDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Agendamento de Despertar",
+                            text = strings.scheduleDialogTitle,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Fechar")
+                        Icon(Icons.Default.Close, contentDescription = strings.close)
                     }
                 }
 
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "Ligue o seu computador automaticamente a horas específicas (ex: dias úteis às 08:30).",
+                    text = strings.scheduleDialogSubtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -180,7 +180,7 @@ fun ScheduleDialog(
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text(
-                                text = if (editingScheduleId != null) strings.edit else "Novo Horário",
+                                text = if (editingScheduleId != null) strings.edit else strings.newScheduleTitle,
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -188,14 +188,14 @@ fun ScheduleDialog(
                             Spacer(modifier = Modifier.height(10.dp))
 
                             // PC Selection Chips or Custom Name when empty
-                            Text("Selecione o PC:", style = MaterialTheme.typography.labelMedium)
+                            Text(strings.selectPcLabel, style = MaterialTheme.typography.labelMedium)
                             Spacer(modifier = Modifier.height(6.dp))
                             if (masterPcs.isEmpty()) {
                                 OutlinedTextField(
                                     value = selectedPcName,
                                     onValueChange = { selectedPcName = it },
-                                    label = { Text("Nome do PC (igual ao Slave)") },
-                                    placeholder = { Text("ex: PC Principal") },
+                                    label = { Text(strings.pcNameSameAsSlaveLabel) },
+                                    placeholder = { Text(strings.pcNameExamplePlaceholder) },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
                                 )
@@ -235,7 +235,7 @@ fun ScheduleDialog(
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
-                                    Text("Hora:", style = MaterialTheme.typography.bodyMedium)
+                                    Text(strings.timeLabel, style = MaterialTheme.typography.bodyMedium)
                                 }
                                 Text(
                                     text = String.format("%02d:%02d", selectedHour, selectedMinute),
@@ -248,11 +248,17 @@ fun ScheduleDialog(
                             Spacer(modifier = Modifier.height(12.dp))
 
                             // Days of Week Selection
-                            Text("Repetição:", style = MaterialTheme.typography.labelMedium)
+                            Text(strings.repeatLabel, style = MaterialTheme.typography.labelMedium)
                             Spacer(modifier = Modifier.height(6.dp))
 
                             val days = listOf(
-                                2 to "Seg", 3 to "Ter", 4 to "Qua", 5 to "Qui", 6 to "Sex", 7 to "Sáb", 1 to "Dom"
+                                2 to strings.dayMon,
+                                3 to strings.dayTue,
+                                4 to strings.dayWed,
+                                5 to strings.dayThu,
+                                6 to strings.dayFri,
+                                7 to strings.daySat,
+                                1 to strings.daySun
                             )
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -296,7 +302,7 @@ fun ScheduleDialog(
                             ) {
                                 if (schedules.isNotEmpty()) {
                                     TextButton(onClick = { isAddingNew = false }) {
-                                        Text("Cancelar")
+                                        Text(strings.cancel)
                                     }
                                     Spacer(modifier = Modifier.width(8.dp))
                                 }
@@ -304,7 +310,7 @@ fun ScheduleDialog(
                                     onClick = {
                                         val cleanName = selectedPcName.trim()
                                         if (cleanName.isEmpty()) {
-                                            Toast.makeText(context, "Indique o nome do PC para agendar.", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, strings.enterPcNameScheduleToast, Toast.LENGTH_SHORT).show()
                                             return@Button
                                         }
                                         val newSchedule = WakeSchedule(
@@ -317,14 +323,14 @@ fun ScheduleDialog(
                                         )
                                         onSaveSchedule(newSchedule)
                                         WolScheduleReceiver.scheduleNextAlarm(context, newSchedule)
-                                        Toast.makeText(context, "Horário agendado para $cleanName!", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "${strings.scheduleSavedToastPrefix} $cleanName!", Toast.LENGTH_SHORT).show()
                                         editingScheduleId = null
                                         isAddingNew = false
                                     },
                                     enabled = selectedPcName.isNotBlank(),
                                     modifier = Modifier.testTag("save_schedule_button")
                                 ) {
-                                    Text("Guardar Horário")
+                                    Text(strings.saveScheduleBtn)
                                 }
                             }
                         }
@@ -337,7 +343,7 @@ fun ScheduleDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Horários Ativos (${schedules.size})",
+                            text = "${strings.activeSchedulesTitle} (${schedules.size})",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -347,7 +353,7 @@ fun ScheduleDialog(
                         ) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Adicionar")
+                            Text(strings.add)
                         }
                     }
 
@@ -413,6 +419,7 @@ private fun ScheduleItemCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
+    val strings = LocalStrings.current
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -434,7 +441,7 @@ private fun ScheduleItemCard(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "${schedule.pcName} • ${schedule.getDaysDescription()}",
+                    text = "${schedule.pcName} • ${schedule.getDaysDescription(strings)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -449,7 +456,7 @@ private fun ScheduleItemCard(
                 IconButton(onClick = onEdit) {
                     Icon(
                         Icons.Default.Edit,
-                        contentDescription = "Editar",
+                        contentDescription = strings.edit,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
@@ -457,7 +464,7 @@ private fun ScheduleItemCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "Eliminar",
+                        contentDescription = strings.delete,
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(20.dp)
                     )

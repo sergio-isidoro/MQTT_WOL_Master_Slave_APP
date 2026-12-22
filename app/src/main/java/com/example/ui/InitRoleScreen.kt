@@ -157,10 +157,10 @@ fun InitRoleScreen(
                 icon = Icons.AutoMirrored.Filled.Send,
                 description = strings.chooseMasterDesc,
                 features = listOf(
-                    "Não precisa de MAC nem IP (apenas Nome do PC)",
-                    "Acionamento com 1 toque por nome",
-                    "Configuração de múltiplos computadores",
-                    "Confirmação (ACK) do Slave em tempo real"
+                    strings.masterFeature1,
+                    strings.masterFeature2,
+                    strings.masterFeature3,
+                    strings.masterFeature4
                 ),
                 testTag = "role_card_master"
             )
@@ -178,10 +178,10 @@ fun InitRoleScreen(
                 icon = Icons.Default.Router,
                 description = strings.chooseSlaveDesc,
                 features = listOf(
-                    "Mapeia múltiplos PCs (Nome ➔ MAC / IP / Porta)",
-                    "Serviço em 2º plano contínuo (Foreground Service)",
-                    "WakeLock & WifiLock anti-hibernação",
-                    "Teste direto de Magic Packet na rede local"
+                    strings.slaveFeature1,
+                    strings.slaveFeature2,
+                    strings.slaveFeature3,
+                    strings.slaveFeature4
                 ),
                 testTag = "role_card_slave"
             )
@@ -230,7 +230,7 @@ fun InitRoleScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "Nota: Pode alternar o papel nas Definições a qualquer momento.",
+                text = strings.changeRoleNote,
                 style = MaterialTheme.typography.bodySmall,
                 color = Color.Gray,
                 textAlign = TextAlign.Center
@@ -243,6 +243,7 @@ fun InitRoleScreen(
 
 @Composable
 private fun ArchitectureExplanationCard() {
+    val strings = LocalStrings.current
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -259,7 +260,7 @@ private fun ArchitectureExplanationCard() {
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Como funciona a arquitetura",
+                    text = strings.architectureTitle,
                     style = MaterialTheme.typography.labelLarge,
                     color = Color.White,
                     fontWeight = FontWeight.Bold
@@ -290,7 +291,7 @@ private fun ArchitectureExplanationCard() {
                 DiagramStep(
                     icon = Icons.Default.Router,
                     label = "Slave",
-                    sub = "Wi-Fi Casa",
+                    sub = strings.homeWifiSub,
                     tint = StatusGreen
                 )
 
@@ -303,7 +304,7 @@ private fun ArchitectureExplanationCard() {
 
                 DiagramStep(
                     icon = Icons.Default.PowerSettingsNew,
-                    label = "PC Alvo",
+                    label = strings.targetPcLabel,
                     sub = "Ethernet",
                     tint = Color(0xFFFFD600)
                 )

@@ -9,6 +9,7 @@ import com.example.model.AppRole
 import com.example.model.LogLevel
 import com.example.mqtt.MqttProtocol
 import com.example.mqtt.SharedMqttHub
+import com.example.util.AppStrings
 import com.example.util.WakeOnLan
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,11 +34,12 @@ class WolQuickSettingsTileService : TileService() {
         super.onClick()
         val tile = qsTile ?: return
         val appPrefs = AppPreferences.getInstance(this)
+        val strings = AppStrings.get(appPrefs.getLanguage())
         val role = appPrefs.getRole()
 
         tile.state = Tile.STATE_ACTIVE
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            tile.subtitle = "A enviar..."
+            tile.subtitle = strings.tileSending
         }
         tile.updateTile()
 
@@ -48,7 +50,7 @@ class WolQuickSettingsTileService : TileService() {
                     val pc = appPrefs.getMasterPcs().firstOrNull { it.isDefault }
                         ?: appPrefs.getMasterPcs().firstOrNull()
                     if (pc == null) {
-                        "Sem PC"
+                        strings.tileNoPc
                     } else {
                         val cfg = appPrefs.getMqttConfig()
                         val payload = MqttProtocol.buildWakeCommand(
@@ -67,29 +69,29 @@ class WolQuickSettingsTileService : TileService() {
                         if (ok) {
                             appPrefs.updateMasterPcLastWoken(pc.name)
                             appPrefs.addLog(LogLevel.SUCCESS, "Quick Tile: Wake enviado para '${pc.name}'", "TILE")
-                            "Enviado!"
+                            strings.tileSent
                         } else {
                             appPrefs.addLog(LogLevel.ERROR, "Quick Tile: Falha MQTT para '${pc.name}'", "TILE")
-                            "Falha MQTT"
+                            strings.tileMqttFailed
                         }
                     }
                 }
                 AppRole.SLAVE -> {
                     val pc = appPrefs.getSlavePcs().firstOrNull()
                     if (pc == null) {
-                        "Sem PC"
+                        strings.tileNoPc
                     } else {
                         val result = WakeOnLan.sendMagicPacket(pc.macAddress, pc.broadcastIp, pc.port)
                         if (result.success) {
                             appPrefs.updateSlavePcLastWoken(pc.name)
                             appPrefs.addLog(LogLevel.SUCCESS, "Quick Tile: Magic Packet para '${pc.name}'", "TILE")
-                            "Enviado!"
+                            strings.tileSent
                         } else {
-                            "Erro WoL"
+                            strings.tileWolError
                         }
                     }
                 }
-                AppRole.UNSET -> "Configurar"
+                AppRole.UNSET -> strings.tileConfigure
             }
 
             qsTile?.let { t ->
@@ -111,6 +113,7 @@ class WolQuickSettingsTileService : TileService() {
     private fun refreshTile() {
         val tile = qsTile ?: return
         val appPrefs = AppPreferences.getInstance(this)
+        val strings = AppStrings.get(appPrefs.getLanguage())
         when (appPrefs.getRole()) {
             AppRole.MASTER -> {
                 val pc = appPrefs.getMasterPcs().firstOrNull { it.isDefault }
@@ -118,8 +121,8 @@ class WolQuickSettingsTileService : TileService() {
                 tile.label = pc?.name ?: "MQTT WoL"
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     tile.subtitle = when (pc?.isOnline) {
-                        true -> "Ligado"
-                        false -> "Desligado"
+                        true -> strings.online
+                        false -> strings.offline
                         null -> "Master"
                     }
                 }
@@ -136,7 +139,7 @@ class WolQuickSettingsTileService : TileService() {
             AppRole.UNSET -> {
                 tile.label = "MQTT WoL"
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    tile.subtitle = "Configurar"
+                    tile.subtitle = strings.tileConfigure
                 }
                 tile.state = Tile.STATE_INACTIVE
             }
