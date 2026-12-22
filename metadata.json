@@ -1,0 +1,6 @@
+{
+  "name": "MQTT WoL",
+  "description": "Wake-on-LAN via MQTT bridge with Master and Slave roles for remote PC wake up.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">MQTT WoL</string>
+    <string name="widget_description">Controlo rápido Wake-on-LAN e estado do PC</string>
+    <string name="channel_alerts_name">Alertas de Estado do PC</string>
+    <string name="channel_alerts_desc">Notificações quando um PC liga ou desliga</string>
+    <string name="accessibility_service_label">MQTT WoL — Atalho Volume</string>
+    <string name="accessibility_service_description">Deteta cliques em Volume + ou - apenas com o ecrã bloqueado e desligado para enviar Wake-on-LAN aos PCs selecionados no modo Slave e abrir a aplicação.</string>
+</resources>
