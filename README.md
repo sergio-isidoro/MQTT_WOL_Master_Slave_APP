@@ -40,7 +40,15 @@ Both devices communicate exclusively through an MQTT broker (public brokers like
 
 ## Screenshots
 
-*(Captured from a live device with personal PC names, MAC addresses, IP addresses, broker hostname, and MQTT topics redacted.)*
+*(Captured from live devices with personal PC names, Slave model names, MAC addresses, IP addresses, broker hostnames, and MQTT topics redacted.)*
+
+### Master Mode
+
+| Master Dashboard (Hero Wake & Live Presence) | PC Boot Statistics & Remote Power Control | Wake Schedules (AlarmManager) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/master_dashboard.png" width="260" alt="Master Dashboard" /> | <img src="docs/screenshots/master_stats.png" width="260" alt="PC Statistics and Remote Power Control" /> | <img src="docs/screenshots/master_schedules.png" width="260" alt="Wake Schedules" /> |
+
+### Slave Mode & Settings
 
 | Slave Landscape Dashboard (3-Column AMOLED) | Hardware Volume Button Shortcut (Screen Off) |
 | :---: | :---: |
